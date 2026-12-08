@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>DNSSettings</key>
+      <dict>
+        <key>DNSProtocol</key>
+        <string>HTTPS</string>
+        <key>ServerAddresses</key>
+        <array>
+          <string>9.9.9.9</string>
+          <string>149.112.112.112</string>
+          <string>2620:fe::fe</string>
+          <string>2620:fe::9</string>
+        </array>
+        <key>ServerURL</key>
+        <string>https://dns.quad9.net/dns-query</string>
+      </dict>
+      <key>OnDemandRules</key>
+      <array><dict><key>Action</key><string>Connect</string></dict></array>
+      <key>PayloadDescription</key>
+      <string>Quad9 (DoH): protección avanzada contra phishing/botnets con privacidad sin registro de IP.</string>
+      <key>PayloadDisplayName</key>
+      <string>Quad9 Seguridad + Privacidad (DoH)</string>
+      <key>PayloadIdentifier</key>
+      <string>com.androios.dns.quad9.settings</string>
+      <key>PayloadType</key>
+      <string>com.apple.dnsSettings.managed</string>
+      <key>PayloadUUID</key>
+      <string>AC7B5E4D-3F6E-4D2B-C854-444400004444</string>
+      <key>PayloadVersion</key>
+      <integer>1</integer>
+    </dict>
+  </array>
+  <key>PayloadDescription</key>
+  <string>DNS cifrado Quad9 para iOS: bloquea amenazas conocidas en tiempo real sin registrar tu dirección IP.</string>
+  <key>PayloadDisplayName</key>
+  <string>Quad9 Seguridad (ANDRO-IOS)</string>
+  <key>PayloadIdentifier</key>
+  <string>com.androios.dns.quad9</string>
+  <key>PayloadOrganization</key>
+  <string>ANDRO-IOS Studio</string>
+  <key>PayloadRemovalDisallowed</key>
+  <false/>
+  <key>PayloadType</key>
+  <string>Configuration</string>
+  <key>PayloadUUID</key>
+  <string>AC7B5E4D-3F6E-4D2B-C854-444400000004</string>
+  <key>PayloadVersion</key>
+  <integer>1</integer>
+</dict>
+</plist>

@@ -149,7 +149,8 @@ export function useDeviceStream(
           }
 
           isPolling = false;
-          timeoutId = setTimeout(poll, POLL_INTERVAL_MS);
+          const nextDelay = serial?.startsWith('apple-') ? 150 : POLL_INTERVAL_MS;
+          timeoutId = setTimeout(poll, nextDelay);
         } else {
           isPolling = false;
           setError(true);

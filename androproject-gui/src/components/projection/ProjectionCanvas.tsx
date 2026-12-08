@@ -140,7 +140,7 @@ export const ProjectionCanvas: React.FC<ProjectionCanvasProps> = ({
               if (im.naturalWidth && im.naturalHeight) onVideoResize?.(im.naturalWidth, im.naturalHeight);
             }}
             onError={() => setImgError(true)}
-            className={`w-full h-full object-fill pointer-events-none transition-transform duration-75 ${imgError ? 'hidden' : ''}`}
+            className={`w-full h-full object-contain pointer-events-none transition-transform duration-75 ${imgError ? 'hidden' : ''}`}
             style={{ transform: `scale(${zoom.scale})`, transformOrigin: `${zoom.ox * 100}% ${zoom.oy * 100}%` }}
           />
         )}

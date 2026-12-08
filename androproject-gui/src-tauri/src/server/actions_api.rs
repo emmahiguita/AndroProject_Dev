@@ -41,6 +41,11 @@ fn json_ok(val: Value) -> (StatusCode, Json<Value>) {
 pub async fn post_actions(Json(body): Json<Value>) -> impl IntoResponse {
     let action = body["action"].as_str().unwrap_or("").trim();
     let serial = safe_serial(body["serial"].as_str().unwrap_or(""));
+    if super::ios_device::is_ios_serial(&serial) {
+        if let Some(res) = super::ios_live_session::dispatch_action(action, &body).await {
+            return json_ok(res);
+        }
+    }
 
     match action {
         "get_adb_status" => json_ok(handle_get_adb_status().await),
@@ -98,8 +103,7 @@ pub async fn post_actions(Json(body): Json<Value>) -> impl IntoResponse {
         }
         "tap" | "input_tap" => {
             if serial.is_empty() { return (StatusCode::BAD_REQUEST, Json(json!({ "success": false, "error": "Serial inválido" }))); }
-            let x = body["x"].as_f64().unwrap_or(0.0).round() as i32;
-            let y = body["y"].as_f64().unwrap_or(0.0).round() as i32;
+            let (x, y) = (body["x"].as_f64().unwrap_or(0.0).round() as i32, body["y"].as_f64().unwrap_or(0.0).round() as i32);
             let (ok, _, err) = adb_shell(&serial, &format!("input tap {} {}", x.max(0), y.max(0)), 2500).await;
             json_ok(json!({ "success": ok, "error": err }))
         }

@@ -25,7 +25,13 @@ pub async fn get_airplay() -> Json<Value> {
 /// `POST /api/airplay` — Control básico del receptor AirPlay 2.
 pub async fn post_airplay(Json(body): Json<Value>) -> Json<Value> {
     let action = body["action"].as_str().unwrap_or("status");
-    Json(if action == "status" { super::airplay_process::status().await } else { super::airplay_process::action(action).await })
+    // `serverName` para start/set_name; `pin` para set_pin (viaja en el mismo parámetro).
+    let name = if action == "set_pin" {
+        body["pin"].as_str().map(str::trim).filter(|s| !s.is_empty())
+    } else {
+        body["serverName"].as_str().or_else(|| body["name"].as_str()).map(str::trim).filter(|s| !s.is_empty())
+    };
+    Json(if action == "status" { super::airplay_process::status().await } else { super::airplay_process::action_named(action, name).await })
 }
 
 /// `GET /api/ios` — Estado de dispositivos iOS USB y AirPlay.

@@ -25,7 +25,25 @@ pub async fn post_apps(Json(body): Json<Value>) -> impl IntoResponse {
 
     // Evita ejecutar acciones sobre otro dispositivo o paquete al recibir datos incompletos.
     if serial.is_empty() || serial != raw_serial {
-        return (StatusCode::BAD_REQUEST, Json(json!({ "success": false, "error": "Serial Android inválido" })));
+        return (StatusCode::BAD_REQUEST, Json(json!({ "success": false, "error": "Serial inválido" })));
+    }
+    if super::ios_device::is_ios_serial(&serial) {
+        return match action {
+            "list" => (StatusCode::OK, Json(super::ios_device::list_apps().await)),
+            "launch" => {
+                let _ = super::ios_device::run_pmd3(&["mounter", "auto-mount"], 8).await;
+                let (ok, out, err) = super::ios_device::run_pmd3(&["developer", "core-device", "launch-application", &pkg], 15).await;
+                (StatusCode::OK, Json(json!({ "success": ok, "message": out, "error": err })))
+            }
+            "uninstall" => {
+                if body["confirmed"] != true {
+                    return (StatusCode::BAD_REQUEST, Json(json!({ "success": false, "error": "Esta operación requiere confirmación explícita" })));
+                }
+                let (ok, out, err) = super::ios_device::run_pmd3(&["apps", "uninstall", &pkg], 30).await;
+                (StatusCode::OK, Json(json!({ "success": ok, "message": out, "error": err })))
+            }
+            _ => (StatusCode::OK, Json(json!({ "success": false, "error": "Acción no disponible en iOS USB" }))),
+        };
     }
     if action != "list" && (pkg.is_empty() || pkg != raw_pkg || !pkg.contains('.')) {
         return (StatusCode::BAD_REQUEST, Json(json!({ "success": false, "error": "Nombre de paquete inválido" })));

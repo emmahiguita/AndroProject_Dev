@@ -43,7 +43,7 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = ({
   minimized: propMinimized, onToggleMinimize,
 }) => {
   const { run } = useActions();
-  const isIos = device.platform === 'ios' || device.serial?.startsWith('airplay-');
+  const isIos = device.platform === 'ios' || device.serial?.startsWith('airplay-') || device.serial?.startsWith('apple-');
   const useMjpegStream = !isIos;
   const [currentFps, setCurrentFps] = useState(0);
   const [localMinimized, setLocalMinimized] = useState(false);

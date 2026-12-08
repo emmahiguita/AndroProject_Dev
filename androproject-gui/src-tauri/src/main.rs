@@ -40,13 +40,30 @@ fn open_device_popout(app: tauri::AppHandle, serial: String) -> Result<(), Strin
 }
 
 fn main() {
-    // La ventana solo se abre después de reservar el puerto de nuestra API.
+    // Si otra instancia de ANDRO-IOS ya ocupa el puerto 3000:
+    // 1) Si tiene ventana visible, la trae al frente y sale limpio.
+    // 2) Si es un proceso zombi sin ventana, lo cierra y reintenta arrancar sin error 10048.
     if let Err(error) = server::start_embedded_server() {
-        let message = format!("No se pudo iniciar la API local (127.0.0.1:3000). {error}");
-        eprintln!("{message}");
-        #[cfg(windows)]
-        report_startup_error(&message);
-        std::process::exit(1);
+        if error.kind() == std::io::ErrorKind::AddrInUse {
+            if focus_existing_window() {
+                std::process::exit(0);
+            }
+            if cleanup_zombie_andro_ios() && server::start_embedded_server().is_ok() {
+                // Recuperado limpiamente del proceso zombi.
+            } else {
+                let message = format!("No se pudo iniciar la API local (127.0.0.1:3000). {error}");
+                eprintln!("{message}");
+                #[cfg(windows)]
+                report_startup_error(&message);
+                std::process::exit(1);
+            }
+        } else {
+            let message = format!("No se pudo iniciar la API local (127.0.0.1:3000). {error}");
+            eprintln!("{message}");
+            #[cfg(windows)]
+            report_startup_error(&message);
+            std::process::exit(1);
+        }
     }
 
     tauri::Builder::default()
@@ -78,11 +95,50 @@ fn main() {
             // El receptor iniciado por esta aplicación no debe quedar abierto al salir.
             if matches!(event, tauri::RunEvent::Exit) {
                 tauri::async_runtime::block_on(async {
-                    tokio::join!(server::recording::shutdown(), server::screen_process::shutdown(), server::airplay_process::action("stop"), server::scrcpy_hub::shutdown());
+                    tokio::join!(server::recording::shutdown(), server::screen_process::shutdown(), server::airplay_process::action("stop"), server::scrcpy_hub::shutdown(), server::ios_live_session::shutdown(), server::ios_devtools::shutdown());
                 });
             }
         });
 }
+
+/// Si ya existe una ventana abierta de ANDRO-IOS, la restaura y la trae al frente.
+#[cfg(windows)]
+fn focus_existing_window() -> bool {
+    #[link(name = "user32")]
+    extern "system" {
+        fn FindWindowW(class_name: *const u16, window_name: *const u16) -> isize;
+        fn ShowWindow(hwnd: isize, cmd_show: i32) -> i32;
+        fn SetForegroundWindow(hwnd: isize) -> i32;
+    }
+    let title: Vec<u16> = "ANDRO-IOS v3.3.0 — Native Studio".encode_utf16().chain(Some(0)).collect();
+    let hwnd = unsafe { FindWindowW(std::ptr::null(), title.as_ptr()) };
+    if hwnd != 0 {
+        unsafe { ShowWindow(hwnd, 9); SetForegroundWindow(hwnd); }
+        return true;
+    }
+    false
+}
+
+#[cfg(not(windows))]
+fn focus_existing_window() -> bool { false }
+
+/// Si quedó un proceso zombi `ANDRO-IOS.exe` sin ventana reteniendo el puerto 3000, lo limpia en silencio.
+#[cfg(windows)]
+fn cleanup_zombie_andro_ios() -> bool {
+    use std::os::windows::process::CommandExt;
+    let me = std::process::id();
+    let ok = std::process::Command::new("taskkill")
+        .args(["/F", "/FI", &format!("PID ne {me}"), "/IM", "ANDRO-IOS.exe"])
+        .creation_flags(0x08000000)
+        .output()
+        .map(|o| o.status.success())
+        .unwrap_or(false);
+    if ok { std::thread::sleep(std::time::Duration::from_millis(350)); }
+    ok
+}
+
+#[cfg(not(windows))]
+fn cleanup_zombie_andro_ios() -> bool { false }
 
 /// El ejecutable gráfico carece de consola visible en Windows.
 #[cfg(windows)]

@@ -23,6 +23,7 @@ import { useTheme } from '@/hooks/useTheme';
 import { useActions } from '@/hooks/useActions';
 import { ViewShell } from '@/components/ViewShell';
 import { DriverManagerPanel } from './tools/DriverManagerPanel';
+import { IosStudioPanel } from './tools/IosStudioPanel';
 import { DeviceInfo } from './types';
 
 interface ToolsViewProps {
@@ -184,6 +185,7 @@ export function ToolsView({ device, addLog: propAddLog }: ToolsViewProps = {}) {
           )}
         </div>
 
+        <IosStudioPanel onLog={log} />
         <DriverManagerPanel onLog={log} />
       </div>
     </ViewShell>

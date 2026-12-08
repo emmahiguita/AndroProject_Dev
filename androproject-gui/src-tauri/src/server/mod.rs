@@ -28,6 +28,11 @@ pub mod local_llm;
 pub mod flasher_actions;
 pub mod flash_image_api;
 pub mod gpu_driver;
+pub mod ios_device;
+pub mod ios_devtools;
+pub mod ios_live_session;
+pub mod ios_studio;
+pub mod ios_vphone;
 pub mod optimizer_actions;
 pub mod origin_guard;
 pub mod paths;
@@ -91,7 +96,8 @@ pub fn build_router() -> Router {
         .route("/api/flash-image", post(flash_image_api::run).layer(axum::extract::DefaultBodyLimit::max(8_usize * 1024 * 1024 * 1024)))
         .route("/api/ai-cli", get(cli_api::discover).post(cli_api::execute))
         .route("/api/ui-automation", get(ui_automation::inspect_ui).post(ui_automation::run_ui_action))
-        .route("/api/gpu-driver", get(gpu_driver::get_gpu_info).post(gpu_driver::post_gpu_action));
+        .route("/api/gpu-driver", get(gpu_driver::get_gpu_info).post(gpu_driver::post_gpu_action))
+        .route("/api/ios-studio", get(ios_studio::get_status).post(ios_studio::post_action));
 
     // Una API inexistente debe responder 404, no la página HTML de inicio.
     router = router.route("/api/*path", any(|| async {

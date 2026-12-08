@@ -55,8 +55,8 @@
     "semantic_hash": ""
   },
   "androproject-gui/src/components/layout/Header.tsx": {
-    "mtime": 1795391485.7667189,
-    "ast_hash": "d1e5b580aa4a6c2b63d8cc7c18a122e7",
+    "mtime": 1796533623.6080172,
+    "ast_hash": "655400af9a5760fd1fc7553891e041c5",
     "semantic_hash": ""
   },
   "androproject-gui/src/components/layout/Sidebar.tsx": {
@@ -110,8 +110,8 @@
     "semantic_hash": ""
   },
   "androproject-gui/src/features/ToolsView.tsx": {
-    "mtime": 1795637281.591714,
-    "ast_hash": "000f2eb25e3aa80be92b3bd81cde9b53",
+    "mtime": 1796672862.2825432,
+    "ast_hash": "160b85b2dbf9c81feb3bb0cd478cbd82",
     "semantic_hash": ""
   },
   "androproject-gui/src/features/types.ts": {
@@ -230,8 +230,8 @@
     "semantic_hash": ""
   },
   "androproject-gui/src/components/layout/DeviceFrame.tsx": {
-    "mtime": 1795807829.2714903,
-    "ast_hash": "0839950c4e7ee927e0643c666c43f66a",
+    "mtime": 1796678148.4333367,
+    "ast_hash": "4851328d205540abf6266d923400cc36",
     "semantic_hash": ""
   },
   "androproject-gui/src/components/layout/WirelessConnectModal.tsx": {
@@ -320,8 +320,8 @@
     "semantic_hash": ""
   },
   "androproject-gui/src/hooks/useDeviceStream.ts": {
-    "mtime": 1795406329.456887,
-    "ast_hash": "f9d50d1b6d0f2c22ce6856032eb597c8",
+    "mtime": 1796679571.6848116,
+    "ast_hash": "eaf37bbe16f094ebd159077168672f88",
     "semantic_hash": ""
   },
   "androproject-gui/src/components/projection/DeviceInfoPanel.tsx": {
@@ -365,8 +365,8 @@
     "semantic_hash": ""
   },
   "androproject-gui/src/components/projection/ProjectionCanvas.tsx": {
-    "mtime": 1795811524.447288,
-    "ast_hash": "2476643de95c02cb27b851323afb4633",
+    "mtime": 1796680126.249118,
+    "ast_hash": "4d2c2291453a40b9fba451f6f6ae5864",
     "semantic_hash": ""
   },
   "androproject-gui/public/logo.png": {
@@ -385,8 +385,8 @@
     "semantic_hash": ""
   },
   "androproject-gui/src/hooks/useRescueSync.ts": {
-    "mtime": 1795638016.6160479,
-    "ast_hash": "51c41bb2557a0a95d85bd7580d6edc98",
+    "mtime": 1796533623.6361184,
+    "ast_hash": "7a961fbec09524601f1fc91cf9334387",
     "semantic_hash": ""
   },
   "androproject-gui/public/projection_header_banner.png": {
@@ -415,8 +415,8 @@
     "semantic_hash": ""
   },
   "androproject-gui/src/app/ios-mirror/page.tsx": {
-    "mtime": 1795637491.0602734,
-    "ast_hash": "1a683b3f6195363c017c4d83ddea592a",
+    "mtime": 1796682331.0148857,
+    "ast_hash": "b04f7d50a263d2f2da65aaaffe6d32f6",
     "semantic_hash": ""
   },
   "package.json": {
@@ -425,8 +425,8 @@
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/main.rs": {
-    "mtime": 1795750052.5227983,
-    "ast_hash": "8f3b4ed17016ee110bad8ed6c26b4591",
+    "mtime": 1796687716.3909082,
+    "ast_hash": "66b17e2629897bca5dca708fb654a450",
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/tauri.conf.json": {
@@ -440,8 +440,8 @@
     "semantic_hash": ""
   },
   "androproject-gui/src/components/projection/MultiScreenGrid.tsx": {
-    "mtime": 1795367137.5674763,
-    "ast_hash": "e83dc3bfc3cd04fab64d2a27ee049bdb",
+    "mtime": 1796680126.3985088,
+    "ast_hash": "a90ee5029c2e964b63bb4988c82d7e50",
     "semantic_hash": ""
   },
   "androproject-gui/src/hooks/useLogcatStream.ts": {
@@ -1345,23 +1345,23 @@
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/actions_api.rs": {
-    "mtime": 1795809780.8273048,
-    "ast_hash": "9cef4498e95935c812f24a1bb297893d",
+    "mtime": 1796679607.8078096,
+    "ast_hash": "c9c3630956e5bd9b8070e94879257b6a",
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/apps_api.rs": {
-    "mtime": 1795809784.2455702,
-    "ast_hash": "db4ca68cf4473240ae356bfcc0e28c6e",
+    "mtime": 1796678148.3756528,
+    "ast_hash": "23d07e0c3689cffeed5352f6da73e4de",
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/device_api.rs": {
-    "mtime": 1795638016.6180599,
-    "ast_hash": "94aaccebc99709b928472ce4526c1bb8",
+    "mtime": 1796680650.1923149,
+    "ast_hash": "4b529511ddb3ce721a2191c615e9592c",
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/mod.rs": {
-    "mtime": 1795808599.8712428,
-    "ast_hash": "392e61792e03c05cd95dab8cf410640a",
+    "mtime": 1796687716.3721147,
+    "ast_hash": "64b131d6a06af45c5cdc66513a59a3fb",
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/paths.rs": {
@@ -1380,8 +1380,8 @@
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/system_api.rs": {
-    "mtime": 1795754052.5970802,
-    "ast_hash": "1579e6c3e879662caacb232d52ad6714",
+    "mtime": 1796695112.9221177,
+    "ast_hash": "1d989881bbc9ed71668682e87eb35297",
     "semantic_hash": ""
   },
   "androproject-gui/src/features/logcat-types.ts": {
@@ -1390,8 +1390,8 @@
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/extra_actions.rs": {
-    "mtime": 1795637639.0577843,
-    "ast_hash": "59dad644a1c97169325444f67722a435",
+    "mtime": 1796532608.855003,
+    "ast_hash": "1aae7c28eb65796d09d17394b8008ec6",
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/telemetry.rs": {
@@ -1410,8 +1410,8 @@
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/screen_process.rs": {
-    "mtime": 1795637915.8802826,
-    "ast_hash": "b107279e9941419df02d2e475cab5c73",
+    "mtime": 1796532608.876201,
+    "ast_hash": "54747d30807bfbca04598c8b05c582fc",
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/cli_api.rs": {
@@ -1470,8 +1470,8 @@
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/airplay_process.rs": {
-    "mtime": 1795406329.3933601,
-    "ast_hash": "c1e2db59bd05a03decf1274e842a86b1",
+    "mtime": 1796695167.1286328,
+    "ast_hash": "c4da90c22657952793a6eb9132d6f9f9",
     "semantic_hash": ""
   },
   "androproject-gui/src/lib/api-url.ts": {
@@ -1520,8 +1520,8 @@
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/scrcpy_transport.rs": {
-    "mtime": 1795637825.7642012,
-    "ast_hash": "46db5c194c2c77cc2702c288e69238ea",
+    "mtime": 1796533623.6629093,
+    "ast_hash": "7dada17678e850494573346ea2b864df",
     "semantic_hash": ""
   },
   "androproject-gui/src/features/config/ConfigRows.tsx": {
@@ -1602,6 +1602,56 @@
   "androproject-gui/src/features/optimizer/GpuDriverPanel.tsx": {
     "mtime": 1795808601.5354393,
     "ast_hash": "17204fcabd61943f29382f88b2a20c5f",
+    "semantic_hash": ""
+  },
+  "androproject-gui/src/components/layout/A30WifiRadio.tsx": {
+    "mtime": 1796533623.5825784,
+    "ast_hash": "11e89de8ffd6bb2a78baebf54d9a24b3",
+    "semantic_hash": ""
+  },
+  "ios-profiles/index.html": {
+    "mtime": 1796439700.3838973,
+    "ast_hash": "c87bdedc8bf1b15b7269635137a1aa7e",
+    "semantic_hash": ""
+  },
+  "androproject-gui/src-tauri/src/server/ios_studio.rs": {
+    "mtime": 1796690018.9776976,
+    "ast_hash": "d99938fc814276bfca5b3caac4483877",
+    "semantic_hash": ""
+  },
+  "androproject-gui/src/features/tools/IosStudioPanel.tsx": {
+    "mtime": 1796690019.00804,
+    "ast_hash": "e390a0fb028e6af55fa6f7200c569c52",
+    "semantic_hash": ""
+  },
+  "androproject-gui/src-tauri/src/server/ios_vphone.rs": {
+    "mtime": 1796690293.441715,
+    "ast_hash": "96920905a9884c96804a6ede1db42f58",
+    "semantic_hash": ""
+  },
+  "androproject-gui/src-tauri/src/server/ios_device.rs": {
+    "mtime": 1796684017.4294431,
+    "ast_hash": "768c8ac105198b0b698b38adc1f2e472",
+    "semantic_hash": ""
+  },
+  "androproject-gui/src-tauri/src/server/ios_live_session.rs": {
+    "mtime": 1796684479.8367512,
+    "ast_hash": "4a2f34b9478736b07e5140b1a3609fb8",
+    "semantic_hash": ""
+  },
+  "androproject-gui/src-tauri/src/server/ios_worker.py": {
+    "mtime": 1796680649.9918358,
+    "ast_hash": "148a7e8c1cd96df6a4ff8dbdefe8dd87",
+    "semantic_hash": ""
+  },
+  "androproject-gui/src-tauri/src/server/ios_devtools.rs": {
+    "mtime": 1796687716.3568,
+    "ast_hash": "39f3f8b78fb62cbd73eaa32db2ec5053",
+    "semantic_hash": ""
+  },
+  "docs/audit/2026-12-07-auditoria-ios-airplay.md": {
+    "mtime": 1796695211.660223,
+    "ast_hash": "52449cbfff4c53af88697bf610f20ff0",
     "semantic_hash": ""
   }
 }

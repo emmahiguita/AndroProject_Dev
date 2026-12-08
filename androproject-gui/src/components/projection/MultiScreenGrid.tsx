@@ -69,7 +69,7 @@ const DeviceScreenTile = React.memo<DeviceScreenTileProps>(function DeviceScreen
           <span className={`px-1.5 py-0.5 rounded text-[9px] font-mono shrink-0 ${
             dark ? 'bg-zinc-800 border border-zinc-700 text-zinc-300' : 'bg-slate-100 border border-slate-200 text-slate-600'
           }`}>
-            {isIos ? 'iOS · 60 FPS' : `${fps} FPS`}
+            {isIos ? `iOS USB · ${fps} FPS` : `${fps} FPS`}
           </span>
         </div>
 

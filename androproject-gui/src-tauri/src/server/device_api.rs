@@ -96,14 +96,20 @@ pub async fn list_adb_devices() -> Result<Vec<Value>, String> {
     Ok(list)
 }
 
-/// `GET /api/device` — Lista dispositivos conectados y telemetría del activo.
+/// `GET /api/device` — Lista dispositivos Android + iPhone USB y telemetría del activo.
 pub async fn get_device(Query(q): Query<SerialQuery>) -> Json<Value> {
-    let devices = match list_adb_devices().await {
-        Ok(devices) => devices,
-        Err(error) => return Json(json!({"success": false, "error": error, "devices": [], "activeDevice": null, "connected": false})),
+    let (adb_res, mut ios_devices) = tokio::join!(list_adb_devices(), super::ios_device::list_devices());
+    let (mut devices, adb_err) = match adb_res {
+        Ok(list) => (list, None),
+        Err(err) => (Vec::new(), Some(err)),
     };
+    devices.append(&mut ios_devices);
+    if devices.is_empty() {
+        if let Some(err) = adb_err {
+            return Json(json!({"success": false, "error": err, "devices": [], "activeDevice": null, "connected": false}));
+        }
+    }
     let req_serial = q.serial.as_deref().map(safe_serial).unwrap_or_default();
-    // Si se pidió un serial, no se muestran los datos de otro teléfono al desconectarse.
     let chosen = if req_serial.is_empty() {
         devices.iter().find(|d| d["state"].as_str() == Some("device")).or_else(|| devices.first())
     } else {
@@ -113,8 +119,12 @@ pub async fn get_device(Query(q): Query<SerialQuery>) -> Json<Value> {
     let active = if let Some(dev) = chosen {
         let ser = dev["serial"].as_str().unwrap_or("");
         let st = dev["state"].as_str().unwrap_or("");
-        if st == "device" && !ser.is_empty() {
-            Some(fetch_telemetry(ser, dev["model"].as_str().unwrap_or(ser), dev["connectionType"].as_str().unwrap_or("USB")).await)
+        let mdl = dev["model"].as_str().unwrap_or(ser);
+        let conn = dev["connectionType"].as_str().unwrap_or("USB");
+        if st == "device" && super::ios_device::is_ios_serial(ser) {
+            Some(super::ios_device::fetch_telemetry(ser, mdl, conn).await)
+        } else if st == "device" && !ser.is_empty() {
+            Some(fetch_telemetry(ser, mdl, conn).await)
         } else {
             Some(dev.clone())
         }
@@ -131,11 +141,21 @@ pub async fn get_device(Query(q): Query<SerialQuery>) -> Json<Value> {
     }))
 }
 
-/// `GET /api/device-image` — Captura PNG instantánea vía `adb exec-out screencap -p`.
+/// `GET /api/device-image` — Captura PNG instantánea (Android `adb exec-out` o iPhone CoreDevice USB).
 pub async fn get_device_image(Query(q): Query<SerialQuery>) -> Response {
     let serial = q.serial.as_deref().map(safe_serial).unwrap_or_default();
-    if serial.is_empty() || serial.starts_with("airplay-") {
-        return (StatusCode::BAD_REQUEST, "Selecciona un dispositivo Android").into_response();
+    if serial.is_empty() {
+        return (StatusCode::BAD_REQUEST, "Selecciona un dispositivo").into_response();
+    }
+    if super::ios_device::is_ios_serial(&serial) {
+        if let Some(bytes) = super::ios_live_session::capture_frame().await {
+            let mime = if bytes.starts_with(b"\xFF\xD8") { "image/jpeg" } else { "image/png" };
+            return (StatusCode::OK, [(header::CONTENT_TYPE, mime), (header::CACHE_CONTROL, "no-store")], bytes).into_response();
+        }
+        if let Some(bytes) = super::ios_device::capture_screen_png().await {
+            return (StatusCode::OK, [(header::CONTENT_TYPE, "image/png"), (header::CACHE_CONTROL, "no-store")], bytes).into_response();
+        }
+        return (StatusCode::BAD_GATEWAY, "No se pudo capturar pantalla iPhone USB").into_response();
     }
     let mut cmd = silent_cmd(adb_bin());
     // Al vencer el tiempo de captura se termina ADB para no dejar procesos huérfanos.
