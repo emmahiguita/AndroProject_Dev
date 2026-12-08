@@ -110,11 +110,12 @@ async fn handle_usb(action: &str, body: &Value) -> Value {
             json!({ "success": ok, "output": out.chars().take(6000).collect::<String>(), "error": err })
         }
         "tap" => {
-            let x = body["x"].as_str().unwrap_or("0.5").trim();
-            let y = body["y"].as_str().unwrap_or("0.5").trim();
-            let _ = run_pmd3(&["mounter", "auto-mount"], 10).await;
-            let (ok, out, err) = run_pmd3(&["developer", "core-device", "hid", "tap", x, y], 15).await;
-            json!({ "success": ok, "output": if out.is_empty() { format!("Toque HID enviado a ({x}, {y})") } else { out }, "error": err })
+            // El CLI `hid tap` del fork puede fallar en silencio (exit 0 con
+            // ConnectionTerminatedError): se usa el worker vivo con verificación real.
+            let x = body["x"].as_str().unwrap_or("0.5").trim().parse::<f64>().unwrap_or(0.5);
+            let y = body["y"].as_str().unwrap_or("0.5").trim().parse::<f64>().unwrap_or(0.5);
+            let (ok, err) = super::ios_live_session::tap_norm(x, y).await;
+            json!({ "success": ok, "output": if ok { format!("Toque HID enviado a ({x}, {y})") } else { String::new() }, "error": err })
         }
         "crashes" => {
             let out_dir = captures_dir().join("ios_crashes");

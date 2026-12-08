@@ -123,7 +123,11 @@ pub async fn capture_frame() -> Option<Vec<u8>> {
     }
     let file = captures_dir().join("iphone_stream_live.jpg");
     let val = request(json!({"cmd": "frame", "out": file.to_string_lossy(), "jpeg": true}), 12).await.ok()?;
-    if val["ok"] != true { return cached.as_ref().map(|(_, b)| b.clone()); }
+    if val["ok"] != true {
+        // Si la captura del worker falla, no sirvas frames obsoletos por siempre:
+        // tras 10s se devuelve None y el llamador cae a la captura CLI (túnel fresco).
+        return cached.as_ref().filter(|(at, _)| at.elapsed() < Duration::from_secs(10)).map(|(_, b)| b.clone());
+    }
     let bytes = tokio::fs::read(&file).await.ok()?;
     *cached = Some((Instant::now(), bytes.clone()));
     Some(bytes)
@@ -136,6 +140,11 @@ async fn send_hid(p: Value) -> (bool, String) {
 pub async fn tap(x_px: f64, y_px: f64) -> (bool, String) {
     let (w, h) = (LAST_W.load(Ordering::Relaxed) as f64, LAST_H.load(Ordering::Relaxed) as f64);
     send_hid(json!({"cmd": "tap", "x": (x_px / w).clamp(0.0, 1.0), "y": (y_px / h).clamp(0.0, 1.0)})).await
+}
+
+/// Toque con coordenadas ya normalizadas 0..1 (paneles que no manejan píxeles).
+pub async fn tap_norm(x: f64, y: f64) -> (bool, String) {
+    send_hid(json!({"cmd": "tap", "x": x.clamp(0.0, 1.0), "y": y.clamp(0.0, 1.0)})).await
 }
 
 pub async fn swipe(x1: f64, y1: f64, x2: f64, y2: f64, dur_ms: u64) -> (bool, String) {

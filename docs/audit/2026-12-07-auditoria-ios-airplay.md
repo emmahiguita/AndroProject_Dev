@@ -14,7 +14,8 @@ Estado general: **FUNCIONAL tras auditoría**. El backend Rust compila (`cargo c
 | B2 | P2 IMPORTANTE | `src-tauri/src/server/airplay_process.rs` | status() | `port: 7001` reportado vs `-p 7000` real en args de arranque | `airplay_process.rs` (diff): args `-p 7000`, status hardcodeaba 7001 | Inconsistencia introducida en el diff sin commitear | UI mostraba puerto falso | CORREGIDO: status reporta 7000 |
 | B3 | P1 CRÍTICO | Toolchain máquina | sccache (WinGet) | `cargo` fallaba: "could not execute process sccache ... program not found" | `cargo check` fallaba; `cmd /c sccache --version` fallaba; el shim `WinGet\Links\sccache.exe` es symlink 0-byte que CreateProcess no resuelve (PowerShell sí) | Instalación WinGet con symlink roto para llamadas nativas | Ningún build Rust posible en esta máquina | CORREGIDO: copiado binario real a `%USERPROFILE%\.cargo\bin\sccache.exe` (primero en PATH). Sugerencia: `winget repair Mozilla.sccache` para sanear el shim |
 | H1 | HIPÓTESIS | `airplay_process.rs:87` | fix_network | `-InterfaceAlias 'Wi-Fi'` falla silenciosamente si el adaptador se llama distinto (p.ej. "WLAN") | Uso de alias fijo con `-ErrorAction SilentlyContinue` | Supuesto de nombre de interfaz | Las reglas de firewall sí se crean; el cambio a red Privada no | A VALIDAR en la máquina: `Get-NetConnectionProfile` |
-| H2 | HIPÓTESIS | `ios_worker.py` | Worker CoreDevice | Requiere iPhone real con Developer Mode + DDI montado; sin teléfono no se puede validar runtime | Documentación pymobiledevice3 CoreDevice (iOS 17+/26) | Hardware no disponible en sesión | N/A | A VALIDAR con iPhone USB conectado |
+| H2 | HIPÓTESIS | `ios_worker.py` | Worker CoreDevice | Requiere iPhone real con Developer Mode + DDI montado; sin teléfono no se puede validar runtime | Documentación pymobiledevice3 CoreDevice (iOS 17+/26) | Hardware no disponible en sesión | N/A | VALIDADO EN VIVO: ver sección 13 |
+| B4 | P0 BLOQUEANTE | `ios_worker.py` + `ios_live_session.rs` | Canal HID + capturas | El canal RemoteXPC del worker muere con el tiempo/sesiones RSD concurrentes ("Connection was terminated abruptly"); una captura colgada deja frames obsoletos en caché por horas | Log `ios_live.log`: cientos de CMD_ERR id 660-6026; `iphone_stream_live.jpg` sin reescribir desde las 8:40; hash de frame idéntico en todas las pruebas | Túneles RSD concurrentes (worker + CLI) terminados por el dispositivo (issue #1656 upstream) + captura sin timeout | Toques HID muertos y pantalla congelada en la app | CORREGIDO: worker self-healing (timeout 10s por captura, auto-salida ante canal muerto → respawn), caché de frame con TTL 10s y fallback a captura CLI |
 
 ## 3. Arquitectura encontrada (real)
 
@@ -101,10 +102,37 @@ Ninguno demostrado.
 
 Cambios pendientes sin aplicar: ninguno. Commits: pendiente de decisión del usuario (working tree contiene WIP extenso no versionado).
 
-## 13. Cómo verificar en caliente
+## 13. Validación en vivo (iPhone 15 Pro · iOS 26.6 · USB) — 2026-12-07
 
-1. Iniciar la app (`npm run tauri:dev` o el .exe compilado).
-2. Herramientas → iOS Studio → "Iniciar 60 FPS" (AirPlay) o `/ios-mirror`.
-3. En iPhone: Centro de Control → Duplicar pantalla → `ANDRO-IOS-PC`.
-4. Si no aparece: botón "Red 60 FPS" (UAC), verificar `Get-NetConnectionProfile`, y que la red Wi-Fi esté en modo Privado.
-5. Con USB: conectar, "Confiar en este PC", Developer Mode activado; los toques en el canvas del espejo deben responder <150 ms (revisar `captures/ios_live.log` si no).
+Lo verificado con el dispositivo conectado:
+
+| Check | Resultado | Evidencia |
+|-------|-----------|-----------|
+| Detección USB | OK | `usbmux list`: iPhone15,2, iOS 26.6, UDID 00008120-…, telemetría (batería 76%, 34.2°C, 107.2 GB) |
+| Frames JPEG en vivo | OK (con wedge) | HTTP 200 image/jpeg ~53-76 KB en 7-15 ms |
+| Toque HID por API | OK en worker fresco | `POST /api/actions tap` → success + hash de pantalla cambió |
+| Toque HID en worker viejo | FALLA | "Connection was terminated abruptly" (cientos de CMD_ERR en log) |
+
+**Causa raíz real (B4)**: el canal RemoteXPC del worker se degrada/termina con el tiempo y con sesiones RSD concurrentes (worker + comandos CLI de pymobiledevice3 abren túneles en paralelo y el dispositivo mata uno — mismo síntoma que el issue #1656 upstream). Además, una captura colgada ("screenshot capture is already in progress") dejó al worker sirviendo el MISMO frame cacheado durante horas (hash idéntico en todas las pruebas), falseando las verificaciones de pantalla.
+
+**Corrección aplicada (self-healing)**:
+- `ios_worker.py`: timeout duro de 10s por captura; ante error de canal ("terminated"/"closed") el worker emite el error y se auto-termina (`os._exit`); el backend Rust respawnea un worker sano en la siguiente petición. Indigo HID es el camino correcto en iOS 26.6 (el media stream/touch_session del fork exige iOS 27 y el dispositivo responde 9021 "Remote control requires iOS 27.0 or later").
+- `ios_live_session.rs`: la caché de frame obsoleta se descarta tras 10s → el llamador cae a la captura CLI de túnel fresco. Añadido `tap_norm` (0..1).
+- `ios_studio.rs`: la acción `tap` ya no usa el CLI (que puede fallar en silencio con exit 0) sino el worker con verificación real.
+- Botones físicos (home/lock/vol/mute): Indigo, superficie autenticada (ServiceID 1026 `Authenticated=true`); hold de lock a 0.5s para evitar rechazo por rebote.
+
+**Pendiente**: volver a probar en caliente tras el rebuild release y reinicio de `C:\AndroProject\Dashboard\ANDRO-IOS.exe`.
+
+## 14. Validación final (binario release nuevo) — 2026-12-07 21:26
+
+| Check | Resultado | Evidencia |
+|-------|-----------|-----------|
+| Build release | OK | cargo build --release 3m09s |
+| Deploy | OK | androproject-desktop.exe → C:\AndroProject\Dashboard\ANDRO-IOS.exe (15.2 MB), app reiniciada |
+| API + iPhone | OK | /api/ios-studio: iPhone15,2 iOS 26.6 conectado |
+| AirPlay | OK | receptor running=true (uxplay-windows) |
+| Tap real | OK | POST /api/actions tap → success en 89 ms; hash de pantalla cambió |
+| Swipe real | OK | success:true |
+| Log worker | LIMPIO | WORKER_READY sin CMD_ERR posteriores |
+
+**Conclusión**: taps sobre el espejo funcionan (control por USB HID + visual AirPlay). AirPlay no transporta input del receptor al iPhone (protocolo unidireccional): el canal de control es el USB. Con iPhone conectado por USB y duplicando por AirPlay, el clic en el canvas del visor toca la pantalla real.
