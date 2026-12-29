@@ -11,10 +11,10 @@
 // ============================================================================
 
 use serde_json::{json, Value};
-use std::{path::PathBuf, process::Stdio, time::Duration};
+use std::path::PathBuf;
 
 use super::paths::{captures_dir, silent_cmd};
-use super::{vphone_ops, vphone_vsock};
+use super::{vphone_boot, vphone_ops, vphone_vsock};
 
 fn has_scripts(dir: &PathBuf) -> bool {
     dir.join("vphone.ps1").is_file() && dir.join("vphoned.py").is_file()
@@ -81,17 +81,6 @@ pub fn status() -> Value {
     })
 }
 
-async fn exec_silent(program: &str, args: &[&str], cwd: &PathBuf, secs: u64) -> (bool, String, String) {
-    let mut cmd = silent_cmd(program);
-    cmd.args(args).current_dir(cwd).kill_on_drop(true)
-        .stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
-    match tokio::time::timeout(Duration::from_secs(secs), cmd.output()).await {
-        Ok(Ok(out)) => (out.status.success(), String::from_utf8_lossy(&out.stdout).trim().into(), String::from_utf8_lossy(&out.stderr).trim().into()),
-        Ok(Err(e)) => (false, String::new(), e.to_string()),
-        Err(_) => (false, String::new(), format!("Timeout tras {secs}s")),
-    }
-}
-
 fn rpc_json(res: Result<Value, String>) -> Value {
     match res {
         Ok(v) => json!({ "success": true, "output": serde_json::to_string_pretty(&v).unwrap_or_default(), "data": v }),
@@ -106,15 +95,21 @@ pub async fn handle(action: &str, body: &Value) -> Value {
     if !has_scripts(&dir) {
         return json!({ "success": false, "error": format!("vphone-windows no encontrado en {}", root.display()) });
     }
-    let ps1 = dir.join("vphone.ps1").to_string_lossy().to_string();
     if action == "stop" {
-        let _ = vphone_vsock::rpc("system.shutdown", json!({ "force": true }), 4_000).await;
-        let (ok, out, err) = exec_silent("powershell", &["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", &ps1, "-Stop"], &dir, 25).await;
-        return json!({ "success": ok, "output": out, "error": err });
+        return match vphone_boot::stop_fast().await {
+            Ok(out) => json!({ "success": true, "output": out }),
+            Err(e) => json!({ "success": false, "error": e }),
+        };
     }
     if action == "start" {
         let smp = recommended_smp();
         let mem = sanitize_mem(body["mem"].as_str());
+        if let Some(vm) = resolve_vm_folder() {
+            if let Ok(msg) = vphone_boot::launch_direct(&dir, &vm, smp, mem) {
+                return json!({ "success": true, "output": msg });
+            }
+        }
+        let ps1 = dir.join("vphone.ps1").to_string_lossy().to_string();
         let mut args = vec![
             "-NoProfile".into(), "-ExecutionPolicy".into(), "Bypass".into(), "-WindowStyle".into(), "Hidden".into(),
             "-File".into(), ps1, "-Gui".into(), "-Smp".into(), smp.into(), "-Mem".into(), mem.into(),
@@ -122,9 +117,9 @@ pub async fn handle(action: &str, body: &Value) -> Value {
         if let Some(vm) = resolve_vm_folder() { args.extend(["-VM".into(), vm.to_string_lossy().to_string()]); }
         let mut cmd = silent_cmd("powershell");
         cmd.env("VPHONE_TB_RECYCLE", "1").env("VPHONE_CPUS", "tiered")
-            .args(&args).current_dir(&dir).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
+            .args(&args).current_dir(&dir).stdin(std::process::Stdio::null()).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null());
         return match cmd.spawn() {
-            Ok(_) => json!({ "success": true, "output": format!("vphone-windows iniciado (SMP {smp}, RAM {mem}, TB Recycle + Tiered)") }),
+            Ok(_) => json!({ "success": true, "output": format!("vphone-windows iniciado (SMP {smp}, RAM {mem})") }),
             Err(e) => json!({ "success": false, "error": e.to_string() }),
         };
     }

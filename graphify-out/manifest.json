@@ -1360,8 +1360,8 @@
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/mod.rs": {
-    "mtime": 1798557317.4499924,
-    "ast_hash": "1afd49b54868e0e8f238a5fb3cc4d8af",
+    "mtime": 1798557818.1184695,
+    "ast_hash": "aecb99806bf9374fe26753bd2cd3bb10",
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/paths.rs": {
@@ -1625,8 +1625,8 @@
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/ios_vphone.rs": {
-    "mtime": 1798557317.4671612,
-    "ast_hash": "a94e1fa184ddaf816f0b1d11953df99d",
+    "mtime": 1798557818.1327605,
+    "ast_hash": "fca1311fb98985c481260b36a62cc73b",
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/ios_device.rs": {
@@ -1662,6 +1662,11 @@
   "androproject-gui/src-tauri/src/server/vphone_ops.rs": {
     "mtime": 1798557317.4138653,
     "ast_hash": "6f5708dba3c5ff387092b9d6a31a13e8",
+    "semantic_hash": ""
+  },
+  "androproject-gui/src-tauri/src/server/vphone_boot.rs": {
+    "mtime": 1798557854.928996,
+    "ast_hash": "65e4fa6111809f827e1dfe8fde6deeed",
     "semantic_hash": ""
   }
 }
