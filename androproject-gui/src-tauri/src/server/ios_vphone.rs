@@ -154,12 +154,15 @@ pub async fn handle(action: &str, body: &Value) -> Value {
             return rpc_json(vphone_vsock::rpc("services.profile.apply", json!({ "profile": profile, "allow": ["com.apple.generativeexperiencesd", "com.apple.weatherd"], "force": true }), 60_000).await);
         }
         "turbo" => {
-            let (lp, tr) = tokio::join!(
+            let (lp, rm, rt, tr) = tokio::join!(
                 vphone_vsock::rpc("power.low_power_mode", json!({ "enabled": true }), 12_000),
+                vphone_vsock::rpc("settings.set", json!({ "domain": "com.apple.Accessibility", "key": "ReduceMotionEnabled", "value": true }), 10_000),
+                vphone_vsock::rpc("settings.set", json!({ "domain": "com.apple.Accessibility", "key": "EnhancedBackgroundContrastEnabled", "value": true }), 10_000),
                 vphone_vsock::rpc("services.profile.apply", json!({ "profile": "trimmed", "allow": ["com.apple.generativeexperiencesd", "com.apple.weatherd"], "force": true }), 60_000),
             );
-            let ok = lp.is_ok() || tr.is_ok();
-            let out = format!("LowPower: {:?}\nServicesTrim: {:?}", lp.as_ref().map(|v| v.to_string()), tr.as_ref().map(|v| v.to_string()));
+            let ok = lp.is_ok() || rm.is_ok() || rt.is_ok() || tr.is_ok();
+            let out = format!("LowPower: {:?}\nReduceMotion: {:?}\nReduceTransparency: {:?}\nServicesTrim: {:?}",
+                lp.as_ref().map(|v| v.to_string()), rm.as_ref().map(|v| v.to_string()), rt.as_ref().map(|v| v.to_string()), tr.as_ref().map(|v| v.to_string()));
             return json!({ "success": ok, "output": out });
         }
         "rpc" => {
