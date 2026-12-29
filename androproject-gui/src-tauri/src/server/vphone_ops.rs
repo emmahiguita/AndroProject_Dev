@@ -43,7 +43,7 @@ pub async fn save_screenshot(out_path: &Path) -> Result<Value, String> {
 }
 
 async fn list_proc_map() -> Result<HashMap<i64, (String, f64)>, String> {
-    let r = vphone_vsock::rpc("processes.list", json!({ "limit": 500 }), 12_000).await?;
+    let r = vphone_vsock::rpc("processes.list", json!({ "limit": 200 }), 25_000).await?;
     let mut map = HashMap::new();
     if let Some(arr) = r["processes"].as_array() {
         for p in arr {

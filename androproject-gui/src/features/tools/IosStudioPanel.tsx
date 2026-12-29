@@ -62,6 +62,9 @@ export const IosStudioPanel: React.FC<{ onLog?: (msg: string, type?: 'info' | 's
       setOutput(`[${engine}:${action}] ${text}`);
       onLog?.(`iOS ${engine}:${action} — ${data.success ? 'OK' : text}`, data.success ? 'success' : 'error');
       if (engine === 'airplay') void refresh();
+      if (engine === 'vphone' && (action === 'start' || action === 'stop')) {
+        setTimeout(() => { void refresh(); }, 1200);
+      }
     } catch { setOutput(`[${engine}:${action}] Error de red contra /api/ios-studio`); }
     finally { setBusy(false); }
   };

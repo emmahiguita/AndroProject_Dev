@@ -29,9 +29,11 @@ async fn attend_boot() {
         tokio::time::sleep(Duration::from_secs(2)).await;
         if vphone_vsock::http_json("GET", "/v1/health", None, 2_500).await.is_ok() {
             let now = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs_f64()).unwrap_or(0.0);
-            let _ = vphone_vsock::rpc("time.clock", json!({ "time": now }), 5_000).await;
-            let _ = vphone_vsock::rpc("screen.unlock", json!({}), 5_000).await;
-            let _ = vphone_vsock::rpc("power.low_power_mode", json!({ "enabled": true }), 5_000).await;
+            let _ = vphone_vsock::rpc("time.clock", json!({ "time": now }), 8_000).await;
+            let _ = vphone_vsock::rpc("power.low_power_mode", json!({ "enabled": true }), 8_000).await;
+            if vphone_vsock::rpc("screen.unlock", json!({}), 12_000).await.is_err() {
+                let _ = vphone_vsock::rpc("input.button", json!({ "name": "home" }), 8_000).await;
+            }
             return;
         }
     }
@@ -51,8 +53,9 @@ pub fn launch_direct(dir: &Path, vm: &Path, smp: &str, mem: &str) -> Result<Stri
     let vm_s = vm.to_string_lossy().replace('\\', "/");
     let smp_n: u32 = smp.parse().unwrap_or(8);
     let machine = format!("vresearch101,ecid={ecid},sep-rom={vm_s}/{seprom},gfx-device=apple-gfx-mmio,memory-backend=ram0,gfx-modes={res}@60");
+    let tb = if mem == "4G" { "1024" } else { "2048" };
     let mut args = vec![
-        "-M".into(), machine, "-accel".into(), "tcg,tb-size=2048".into(),
+        "-M".into(), machine, "-accel".into(), format!("tcg,tb-size={tb}"),
         "-smp".into(), format!("{smp_n},maxcpus={}", smp_n + 1), "-m".into(), mem.into(),
         "-bios".into(), format!("{vm_s}/{rom}"),
         "-drive".into(), format!("file={vm_s}/nvram.bin,if=pflash,format=raw,offset=16384,file.locking=off"),

@@ -620,7 +620,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_gen_schemas_desktop_schema",
-      "community": 2,
+      "community": 97,
       "norm_label": "desktop-schema.json"
     },
     {
@@ -630,7 +630,7 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_gen_schemas_desktop_schema_schema",
-      "community": 2,
+      "community": 97,
       "norm_label": "$schema"
     },
     {
@@ -640,7 +640,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_gen_schemas_desktop_schema_title",
-      "community": 2,
+      "community": 97,
       "norm_label": "title"
     },
     {
@@ -650,7 +650,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_gen_schemas_desktop_schema_description",
-      "community": 2,
+      "community": 97,
       "norm_label": "description"
     },
     {
@@ -660,7 +660,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_gen_schemas_desktop_schema_anyof",
-      "community": 2,
+      "community": 97,
       "norm_label": "anyof"
     },
     {
@@ -1150,7 +1150,7 @@
       "source_location": "L122",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_gen_schemas_desktop_schema_definitions_permissionentry",
-      "community": 118,
+      "community": 2,
       "norm_label": "permissionentry"
     },
     {
@@ -1160,7 +1160,7 @@
       "source_location": "L123",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_gen_schemas_desktop_schema_permissionentry_description",
-      "community": 118,
+      "community": 2,
       "norm_label": "description"
     },
     {
@@ -1170,7 +1170,7 @@
       "source_location": "L124",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_gen_schemas_desktop_schema_permissionentry_anyof",
-      "community": 118,
+      "community": 2,
       "norm_label": "anyof"
     },
     {
@@ -1290,7 +1290,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_gen_schemas_windows_schema",
-      "community": 97,
+      "community": 11,
       "norm_label": "windows-schema.json"
     },
     {
@@ -1300,7 +1300,7 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_gen_schemas_windows_schema_schema",
-      "community": 97,
+      "community": 11,
       "norm_label": "$schema"
     },
     {
@@ -1310,7 +1310,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_gen_schemas_windows_schema_title",
-      "community": 97,
+      "community": 11,
       "norm_label": "title"
     },
     {
@@ -1320,7 +1320,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_gen_schemas_windows_schema_description",
-      "community": 97,
+      "community": 11,
       "norm_label": "description"
     },
     {
@@ -1330,7 +1330,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_gen_schemas_windows_schema_anyof",
-      "community": 97,
+      "community": 11,
       "norm_label": "anyof"
     },
     {
@@ -1820,7 +1820,7 @@
       "source_location": "L122",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_gen_schemas_windows_schema_definitions_permissionentry",
-      "community": 11,
+      "community": 118,
       "norm_label": "permissionentry"
     },
     {
@@ -1830,7 +1830,7 @@
       "source_location": "L123",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_gen_schemas_windows_schema_permissionentry_description",
-      "community": 11,
+      "community": 118,
       "norm_label": "description"
     },
     {
@@ -1840,7 +1840,7 @@
       "source_location": "L124",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_gen_schemas_windows_schema_permissionentry_anyof",
-      "community": 11,
+      "community": 118,
       "norm_label": "anyof"
     },
     {
@@ -2850,7 +2850,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apk_extract",
-      "community": 141,
+      "community": 86,
       "norm_label": "apk_extract.rs"
     },
     {
@@ -2860,7 +2860,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apk_extract_extraction",
-      "community": 141,
+      "community": 86,
       "norm_label": "extraction"
     },
     {
@@ -2870,7 +2870,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apk_extract_rs_pathbuf",
-      "community": 141,
+      "community": 86,
       "norm_label": "pathbuf"
     },
     {
@@ -2880,7 +2880,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apk_extract_rs_vec",
-      "community": 141,
+      "community": 86,
       "norm_label": "vec"
     },
     {
@@ -2890,7 +2890,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apk_extract_rs_drop",
-      "community": 141,
+      "community": 86,
       "norm_label": "drop"
     },
     {
@@ -2900,7 +2900,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apk_extract_extraction_drop",
-      "community": 141,
+      "community": 86,
       "norm_label": ".drop()"
     },
     {
@@ -2910,7 +2910,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apk_extract_extract",
-      "community": 141,
+      "community": 86,
       "norm_label": "extract()"
     },
     {
@@ -2920,7 +2920,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apk_extract_rs_value",
-      "community": 141,
+      "community": 86,
       "norm_label": "value"
     },
     {
@@ -5620,7 +5620,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_paths_rs_string",
-      "community": 29,
+      "community": 121,
       "norm_label": "string"
     },
     {
@@ -5640,7 +5640,7 @@
       "source_location": "L151",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_paths_safe_serial",
-      "community": 29,
+      "community": 121,
       "norm_label": "safe_serial()"
     },
     {
@@ -7297,7 +7297,7 @@
       "label": "launch_direct()",
       "file_type": "code",
       "source_file": "androproject-gui/src-tauri/src/server/vphone_boot.rs",
-      "source_location": "L41",
+      "source_location": "L43",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_vphone_boot_launch_direct",
       "community": 91,
@@ -7327,7 +7327,7 @@
       "label": "stop_fast()",
       "file_type": "code",
       "source_file": "androproject-gui/src-tauri/src/server/vphone_boot.rs",
-      "source_location": "L91",
+      "source_location": "L94",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_vphone_boot_stop_fast",
       "community": 91,
@@ -12120,7 +12120,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_userescuesync",
-      "community": 147,
+      "community": 139,
       "norm_label": "userescuesync.ts"
     },
     {
@@ -12150,7 +12150,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_userescuesync_default_config",
-      "community": 147,
+      "community": 139,
       "norm_label": "default_config"
     },
     {
@@ -12160,7 +12160,7 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_userescuesync_postaction",
-      "community": 147,
+      "community": 139,
       "norm_label": "postaction()"
     },
     {
@@ -12170,7 +12170,7 @@
       "source_location": "L36",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_userescuesync_extractip",
-      "community": 147,
+      "community": 139,
       "norm_label": "extractip()"
     },
     {
@@ -12180,7 +12180,7 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_userescuesync_loadconfig",
-      "community": 147,
+      "community": 139,
       "norm_label": "loadconfig()"
     },
     {
@@ -12190,7 +12190,7 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_userescuesync_userescuesync",
-      "community": 147,
+      "community": 139,
       "norm_label": "userescuesync()"
     },
     {
@@ -26632,7 +26632,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "androproject-gui/src-tauri/src/server/vphone_boot.rs",
-      "source_location": "L76",
+      "source_location": "L79",
       "weight": 1.0,
       "source": "androproject_gui_src_tauri_src_server_vphone_boot_launch_direct",
       "target": "androproject_gui_src_tauri_src_server_paths_silent_cmd"
@@ -26643,7 +26643,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "androproject-gui/src-tauri/src/server/vphone_boot.rs",
-      "source_location": "L94",
+      "source_location": "L97",
       "weight": 1.0,
       "source": "androproject_gui_src_tauri_src_server_vphone_boot_stop_fast",
       "target": "androproject_gui_src_tauri_src_server_paths_silent_cmd"
@@ -29770,7 +29770,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "androproject-gui/src-tauri/src/server/vphone_boot.rs",
-      "source_location": "L41",
+      "source_location": "L43",
       "weight": 1.0,
       "source": "androproject_gui_src_tauri_src_server_vphone_boot",
       "target": "androproject_gui_src_tauri_src_server_vphone_boot_launch_direct",
@@ -29790,7 +29790,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "androproject-gui/src-tauri/src/server/vphone_boot.rs",
-      "source_location": "L91",
+      "source_location": "L94",
       "weight": 1.0,
       "source": "androproject_gui_src_tauri_src_server_vphone_boot",
       "target": "androproject_gui_src_tauri_src_server_vphone_boot_stop_fast",
@@ -29801,7 +29801,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "androproject-gui/src-tauri/src/server/vphone_boot.rs",
-      "source_location": "L47",
+      "source_location": "L49",
       "weight": 1.0,
       "source": "androproject_gui_src_tauri_src_server_vphone_boot_launch_direct",
       "target": "androproject_gui_src_tauri_src_server_vphone_boot_plist_value",
@@ -29822,7 +29822,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "androproject-gui/src-tauri/src/server/vphone_boot.rs",
-      "source_location": "L41",
+      "source_location": "L43",
       "weight": 1.0,
       "context": "generic_arg",
       "source": "androproject_gui_src_tauri_src_server_vphone_boot_launch_direct",
@@ -29833,7 +29833,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "androproject-gui/src-tauri/src/server/vphone_boot.rs",
-      "source_location": "L91",
+      "source_location": "L94",
       "weight": 1.0,
       "context": "generic_arg",
       "source": "androproject_gui_src_tauri_src_server_vphone_boot_stop_fast",
@@ -29845,7 +29845,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "androproject-gui/src-tauri/src/server/vphone_boot.rs",
-      "source_location": "L86",
+      "source_location": "L89",
       "weight": 1.0,
       "source": "androproject_gui_src_tauri_src_server_vphone_boot_launch_direct",
       "target": "androproject_gui_src_tauri_src_server_vphone_boot_attend_boot",
@@ -29855,7 +29855,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "androproject-gui/src-tauri/src/server/vphone_boot.rs",
-      "source_location": "L41",
+      "source_location": "L43",
       "weight": 1.0,
       "context": "parameter_type",
       "source": "androproject_gui_src_tauri_src_server_vphone_boot_launch_direct",
@@ -29866,7 +29866,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "androproject-gui/src-tauri/src/server/vphone_boot.rs",
-      "source_location": "L41",
+      "source_location": "L43",
       "weight": 1.0,
       "context": "return_type",
       "source": "androproject_gui_src_tauri_src_server_vphone_boot_launch_direct",
@@ -29877,7 +29877,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "androproject-gui/src-tauri/src/server/vphone_boot.rs",
-      "source_location": "L91",
+      "source_location": "L94",
       "weight": 1.0,
       "context": "return_type",
       "source": "androproject_gui_src_tauri_src_server_vphone_boot_stop_fast",
@@ -49731,5 +49731,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "db5deb84b239379cc98ecaaeb16704350d1df247"
+  "built_at_commit": "558309a2126dd007a4b1eff0fe6c8f9e6de50acc"
 }

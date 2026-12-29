@@ -1,16 +1,16 @@
 # Graph Report - AndroProject_Dev  (2026-12-29)
 
 ## Corpus Check
-- 251 files · ~407,705 words
+- 251 files · ~407,754 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1633 nodes · 3140 edges · 153 communities (135 shown, 18 thin omitted)
+- 1633 nodes · 3140 edges · 151 communities (133 shown, 18 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 137 edges (avg confidence: 0.79)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `db5deb84`
+- Built from commit: `558309a2`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -129,13 +129,11 @@
 - Header.tsx
 - AppShell.tsx
 - useAdbConnection.ts
-- extract
 - useSystemLogs.ts
 - tauri-bridge.ts
 - A30WifiRadio.tsx
 - get_or_start_session
 - IosStudioPanel.tsx
-- useRescueSync.ts
 - telemetry.rs
 - ProjectionToolbar.tsx
 - useProjectionActions.ts
@@ -169,7 +167,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (153 total, 18 thin omitted)
+## Communities (151 total, 18 thin omitted)
 
 ### Community 0 - "types.ts"
 Cohesion: 0.11
@@ -180,8 +178,8 @@ Cohesion: 0.23
 Nodes (13): DeviceInfoPanel(), DeviceInfoPanelProps, ToggleRow(), ToolButton(), formatTime(), ProjectionToolsCard(), ProjectionToolsCardProps, VisionNanoStudioCard() (+5 more)
 
 ### Community 2 - "devDependencies"
-Cohesion: 0.13
-Nodes (14): anyOf, definitions, Number, Target, Value, description, anyOf, description (+6 more)
+Cohesion: 0.15
+Nodes (13): definitions, Number, PermissionEntry, Target, Value, anyOf, description, anyOf (+5 more)
 
 ### Community 3 - "config.ts"
 Cohesion: 0.19
@@ -216,8 +214,8 @@ Cohesion: 0.10
 Nodes (38): Badge(), Button(), ButtonProps, ButtonSize, ButtonVariant, sizeClasses, variantClasses, Card() (+30 more)
 
 ### Community 11 - "main.js"
-Cohesion: 0.15
-Nodes (13): definitions, Number, PermissionEntry, Target, Value, anyOf, description, anyOf (+5 more)
+Cohesion: 0.13
+Nodes (14): anyOf, definitions, Number, Target, Value, description, anyOf, description (+6 more)
 
 ### Community 12 - "route.ts"
 Cohesion: 0.21
@@ -260,8 +258,8 @@ Cohesion: 0.15
 Nodes (13): Acceso Directo Manual, 🔄 Actualización, ⌨️ Comandos Rápidos (Aliases), 🤝 Contribuciones, 📱 Crear Accesos Directos en Android, Kali Linux en Termux - Instalación Automatizada, ⚖️ Licencia, ⚠️ Notas Importantes (+5 more)
 
 ### Community 29 - "AppShell.tsx"
-Cohesion: 0.19
-Nodes (14): FileListQuery, get_app_icon(), get_upload_file(), post_apps(), IntoResponse, Json, Option, Query (+6 more)
+Cohesion: 0.22
+Nodes (12): FileListQuery, get_app_icon(), get_upload_file(), post_apps(), IntoResponse, Json, Option, Query (+4 more)
 
 ### Community 30 - "INSTALL-OPPO-DIRECTO.sh"
 Cohesion: 0.32
@@ -412,8 +410,8 @@ Cohesion: 0.15
 Nodes (13): BadgeProps, BadgeSize, BadgeTone, sizeClasses, toneClasses, Input(), InputProps, DriverScanReport (+5 more)
 
 ### Community 86 - "🔧 Solución de Problemas"
-Cohesion: 0.43
-Nodes (7): control(), disconnect(), discover(), enumerate(), String, Value, run_adb()
+Cohesion: 0.17
+Nodes (13): control(), disconnect(), discover(), enumerate(), String, Value, extract(), Extraction (+5 more)
 
 ### Community 87 - "scrcpy-engine.ts"
 Cohesion: 0.25
@@ -488,8 +486,8 @@ Cohesion: 0.19
 Nodes (10): groups, NavItemDef, Sidebar(), SidebarProps, UseStreamTrackerProps, ViewShellProps, DashboardViewProps, NavSection (+2 more)
 
 ### Community 121 - "🔧 Solución de Problemas"
-Cohesion: 0.39
-Nodes (7): detect_gpu_family(), get_gpu_info(), post_gpu_action(), Json, Query, StatusCode, Value
+Cohesion: 0.31
+Nodes (9): detect_gpu_family(), get_gpu_info(), post_gpu_action(), Json, Query, StatusCode, Value, String (+1 more)
 
 ### Community 122 - "apps_catalog.rs"
 Cohesion: 0.31
@@ -552,16 +550,12 @@ Cohesion: 0.36
 Nodes (8): DeviceManagerDropdown(), DeviceManagerDropdownProps, Header(), HeaderProps, useAppTheme(), RegisteredDevice, RescueSyncConfig, RescueSyncStatus
 
 ### Community 139 - "AppShell.tsx"
-Cohesion: 0.31
-Nodes (6): AppShell(), AutoDetectionToast(), AutoDetectionToastProps, useStreamTracker(), WirelessConnectModal(), WirelessConnectModalProps
+Cohesion: 0.21
+Nodes (11): AppShell(), AutoDetectionToast(), AutoDetectionToastProps, useStreamTracker(), WirelessConnectModal(), WirelessConnectModalProps, DEFAULT_CONFIG, extractIp() (+3 more)
 
 ### Community 140 - "useAdbConnection.ts"
 Cohesion: 0.54
 Nodes (6): AdbDevice, AdbStatusResponse, loadRegisteredDevices(), postAdbAction(), saveRegisteredDevices(), useAdbConnection()
-
-### Community 141 - "extract"
-Cohesion: 0.25
-Nodes (6): extract(), Extraction, Drop, PathBuf, Value, Vec
 
 ### Community 142 - "useSystemLogs.ts"
 Cohesion: 0.38
@@ -582,10 +576,6 @@ Nodes (26): ControlPayload, post_control(), Json, Option, Query, Response, Strin
 ### Community 146 - "IosStudioPanel.tsx"
 Cohesion: 0.53
 Nodes (4): IosStudioState, Props, VphoneQuickControls(), VphoneState
-
-### Community 147 - "useRescueSync.ts"
-Cohesion: 0.53
-Nodes (5): DEFAULT_CONFIG, extractIp(), loadConfig(), postAction(), useRescueSync()
 
 ### Community 148 - "telemetry.rs"
 Cohesion: 0.33
@@ -623,5 +613,5 @@ _Questions this graph is uniquely positioned to answer:_
   _392 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `types.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
-- **Should `devDependencies` be split into smaller, more focused modules?**
-  _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._
+- **Should `webrtc.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.0595959595959596 - nodes in this community are weakly interconnected._

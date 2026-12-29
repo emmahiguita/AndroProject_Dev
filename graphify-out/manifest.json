@@ -1620,8 +1620,8 @@
     "semantic_hash": ""
   },
   "androproject-gui/src/features/tools/IosStudioPanel.tsx": {
-    "mtime": 1798558686.2538638,
-    "ast_hash": "a1d0b3dea643e21b502ca73220236a74",
+    "mtime": 1798559360.071808,
+    "ast_hash": "c1324ba2da378f7cc0a2caa82bb4f836",
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/ios_vphone.rs": {
@@ -1660,13 +1660,13 @@
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/vphone_ops.rs": {
-    "mtime": 1798557317.4138653,
-    "ast_hash": "6f5708dba3c5ff387092b9d6a31a13e8",
+    "mtime": 1798559360.0060968,
+    "ast_hash": "357759827e8b81e96ccd7d9a5b83d559",
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/vphone_boot.rs": {
-    "mtime": 1798557854.928996,
-    "ast_hash": "65e4fa6111809f827e1dfe8fde6deeed",
+    "mtime": 1798559360.0405042,
+    "ast_hash": "e31561818ed092fc175532cd63eff24f",
     "semantic_hash": ""
   },
   "androproject-gui/src/features/tools/VphoneQuickControls.tsx": {
