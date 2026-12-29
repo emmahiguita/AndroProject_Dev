@@ -53,7 +53,7 @@ pub fn launch_direct(dir: &Path, vm: &Path, smp: &str, mem: &str) -> Result<Stri
     let vm_s = vm.to_string_lossy().replace('\\', "/");
     let smp_n: u32 = smp.parse().unwrap_or(8);
     let machine = format!("vresearch101,ecid={ecid},sep-rom={vm_s}/{seprom},gfx-device=apple-gfx-mmio,memory-backend=ram0,gfx-modes={res}@60");
-    let tb = if mem == "4G" { "1024" } else { "2048" };
+    let tb = if mem == "4G" { "4096" } else { "6144" };
     let mut args = vec![
         "-M".into(), machine, "-accel".into(), format!("tcg,tb-size={tb}"),
         "-smp".into(), format!("{smp_n},maxcpus={}", smp_n + 1), "-m".into(), mem.into(),
@@ -80,14 +80,14 @@ pub fn launch_direct(dir: &Path, vm: &Path, smp: &str, mem: &str) -> Result<Stri
     cmd.env("PATH", format!("{};{old_path}", bin.display()))
         .env("HOME", home)
         .env("REIMS_VGPU_WINDOW", "1").env("REIMS_VGPU_WINDOW_TITLE", "vphone-windows")
-        .env("VPHONE_TB_RECYCLE", "1").env("VPHONE_CPUS", "tiered")
+        .env("VPHONE_CPUS", "tiered").env("VPHONE_LONG_TB", "3").env("VPHONE_TB_ARENA", "1")
         .env("VPHONE_TARGET_PAGE_BITS", "14").env("VPHONE_TLB_RANGE_PAGES", "1")
-        .env("VPHONE_XPAGE_LINKS", "1").env("VPHONE_RET_PREFETCH", "2")
+        .env("VPHONE_XPAGE_LINKS", "1").env("VPHONE_RET_PREFETCH", "0")
         .env("QEMU_TLB_UNSYNCED", "2").env("VPHONE_XHCI_NONREMOVABLE", "0x1fe")
         .args(&args).current_dir(dir).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
     let child = cmd.spawn().map_err(|e| format!("Error iniciando QEMU directo: {e}"))?;
     tokio::spawn(attend_boot());
-    Ok(format!("vphone 16 iniciado directo en Rust (PID {}, SMP {smp}, RAM {mem}, TB Recycle + Tiered)", child.id().unwrap_or(0)))
+    Ok(format!("vphone 16 iniciado directo en Rust (PID {}, SMP {smp}, RAM {mem}, TB {tb}M + LongTB3)", child.id().unwrap_or(0)))
 }
 
 /// Apaga `vphone` vía vsock RPC y fuerza cierre limpio si QEMU sigue activo.

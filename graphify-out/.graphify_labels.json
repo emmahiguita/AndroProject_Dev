@@ -140,6 +140,7 @@
   "138": "Header.tsx",
   "139": "AppShell.tsx",
   "140": "useAdbConnection.ts",
+  "141": "windows-schema.json",
   "142": "useSystemLogs.ts",
   "143": "tauri-bridge.ts",
   "144": "A30WifiRadio.tsx",

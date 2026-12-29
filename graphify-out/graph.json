@@ -1290,7 +1290,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_gen_schemas_windows_schema",
-      "community": 11,
+      "community": 141,
       "norm_label": "windows-schema.json"
     },
     {
@@ -1300,7 +1300,7 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_gen_schemas_windows_schema_schema",
-      "community": 11,
+      "community": 141,
       "norm_label": "$schema"
     },
     {
@@ -1310,7 +1310,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_gen_schemas_windows_schema_title",
-      "community": 11,
+      "community": 141,
       "norm_label": "title"
     },
     {
@@ -1320,7 +1320,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_gen_schemas_windows_schema_description",
-      "community": 11,
+      "community": 141,
       "norm_label": "description"
     },
     {
@@ -1330,7 +1330,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_gen_schemas_windows_schema_anyof",
-      "community": 11,
+      "community": 141,
       "norm_label": "anyof"
     },
     {
@@ -1820,7 +1820,7 @@
       "source_location": "L122",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_gen_schemas_windows_schema_definitions_permissionentry",
-      "community": 118,
+      "community": 11,
       "norm_label": "permissionentry"
     },
     {
@@ -1830,7 +1830,7 @@
       "source_location": "L123",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_gen_schemas_windows_schema_permissionentry_description",
-      "community": 118,
+      "community": 11,
       "norm_label": "description"
     },
     {
@@ -1840,7 +1840,7 @@
       "source_location": "L124",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_gen_schemas_windows_schema_permissionentry_anyof",
-      "community": 118,
+      "community": 11,
       "norm_label": "anyof"
     },
     {
@@ -2850,7 +2850,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apk_extract",
-      "community": 86,
+      "community": 118,
       "norm_label": "apk_extract.rs"
     },
     {
@@ -2860,7 +2860,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apk_extract_extraction",
-      "community": 86,
+      "community": 118,
       "norm_label": "extraction"
     },
     {
@@ -2870,7 +2870,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apk_extract_rs_pathbuf",
-      "community": 86,
+      "community": 118,
       "norm_label": "pathbuf"
     },
     {
@@ -2880,7 +2880,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apk_extract_rs_vec",
-      "community": 86,
+      "community": 118,
       "norm_label": "vec"
     },
     {
@@ -2890,7 +2890,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apk_extract_rs_drop",
-      "community": 86,
+      "community": 118,
       "norm_label": "drop"
     },
     {
@@ -2900,7 +2900,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apk_extract_extraction_drop",
-      "community": 86,
+      "community": 118,
       "norm_label": ".drop()"
     },
     {
@@ -2910,7 +2910,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apk_extract_extract",
-      "community": 86,
+      "community": 118,
       "norm_label": "extract()"
     },
     {
@@ -2920,7 +2920,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apk_extract_rs_value",
-      "community": 86,
+      "community": 118,
       "norm_label": "value"
     },
     {
@@ -4120,7 +4120,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_flasher_actions",
-      "community": 91,
+      "community": 63,
       "norm_label": "flasher_actions.rs"
     },
     {
@@ -4130,7 +4130,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_flasher_actions_info",
-      "community": 91,
+      "community": 63,
       "norm_label": "info()"
     },
     {
@@ -4140,7 +4140,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_flasher_actions_rs_value",
-      "community": 91,
+      "community": 63,
       "norm_label": "value"
     },
     {
@@ -4150,7 +4150,7 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_flasher_actions_run",
-      "community": 91,
+      "community": 63,
       "norm_label": "run()"
     },
     {
@@ -5067,7 +5067,7 @@
       "label": "main()",
       "file_type": "code",
       "source_file": "androproject-gui/src-tauri/src/server/ios_worker.py",
-      "source_location": "L133",
+      "source_location": "L135",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_ios_worker_main",
       "community": 125,
@@ -5570,7 +5570,7 @@
       "source_location": "L119",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_paths_silent_cmd",
-      "community": 91,
+      "community": 63,
       "norm_label": "silent_cmd()"
     },
     {
@@ -5580,7 +5580,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_paths_rs_asref",
-      "community": 91,
+      "community": 63,
       "norm_label": "asref"
     },
     {
@@ -5590,7 +5590,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_paths_rs_osstr",
-      "community": 91,
+      "community": 63,
       "norm_label": "osstr"
     },
     {
@@ -25233,7 +25233,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "androproject-gui/src-tauri/src/server/ios_worker.py",
-      "source_location": "L133",
+      "source_location": "L135",
       "weight": 1.0,
       "source": "androproject_gui_src_tauri_src_server_ios_worker",
       "target": "androproject_gui_src_tauri_src_server_ios_worker_main",
@@ -25264,7 +25264,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "androproject-gui/src-tauri/src/server/ios_worker.py",
-      "source_location": "L142",
+      "source_location": "L144",
       "weight": 1.0,
       "source": "androproject_gui_src_tauri_src_server_ios_worker_main",
       "target": "androproject_gui_src_tauri_src_server_ios_worker_emit",
@@ -25275,7 +25275,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "androproject-gui/src-tauri/src/server/ios_worker.py",
-      "source_location": "L114",
+      "source_location": "L116",
       "weight": 1.0,
       "source": "androproject_gui_src_tauri_src_server_ios_worker_run_one",
       "target": "androproject_gui_src_tauri_src_server_ios_worker_emit",
@@ -25297,7 +25297,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "androproject-gui/src-tauri/src/server/ios_worker.py",
-      "source_location": "L122",
+      "source_location": "L124",
       "weight": 1.0,
       "source": "androproject_gui_src_tauri_src_server_ios_worker_run_one",
       "target": "androproject_gui_src_tauri_src_server_ios_worker_do_hid",
@@ -25315,22 +25315,22 @@
       "confidence_score": 1.0
     },
     {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
       "source_file": "androproject-gui/src-tauri/src/server/ios_worker.py",
-      "source_location": "L113",
+      "source_location": "L114",
       "weight": 1.0,
       "source": "androproject_gui_src_tauri_src_server_ios_worker_run_one",
       "target": "androproject_gui_src_tauri_src_server_ios_worker_encode_frame",
-      "confidence_score": 1.0
+      "confidence_score": 0.5
     },
     {
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "androproject-gui/src-tauri/src/server/ios_worker.py",
-      "source_location": "L155",
+      "source_location": "L157",
       "weight": 1.0,
       "source": "androproject_gui_src_tauri_src_server_ios_worker_main",
       "target": "androproject_gui_src_tauri_src_server_ios_worker_run_one",
@@ -49731,5 +49731,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "558309a2126dd007a4b1eff0fe6c8f9e6de50acc"
+  "built_at_commit": "1bcc55b1b6faf086ef1497153cc2fc833114d6d0"
 }

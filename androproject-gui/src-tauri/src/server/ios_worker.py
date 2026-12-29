@@ -95,10 +95,10 @@ def encode_frame(data, out, use_jpeg):
         out.write_bytes(data)
         return w, h, len(data), "image/png"
     im = Image.open(io.BytesIO(data)).convert("RGB")
-    if im.width > 480:
-        im = im.resize((480, max(1, int(im.height * 480 / im.width))), Image.NEAREST)
+    if im.width > 390:
+        im = im.resize((390, max(1, int(im.height * 390 / im.width))), Image.NEAREST)
     buf = io.BytesIO()
-    im.save(buf, format="JPEG", quality=62, optimize=False)
+    im.save(buf, format="JPEG", quality=58, optimize=False)
     out.write_bytes(buf.getvalue())
     return w, h, buf.tell(), "image/jpeg"
 
@@ -110,7 +110,9 @@ async def run_one(req, cap, did, hid, rsd, cap_lock, hid_lock):
         if cmd == "frame":
             async with cap_lock:
                 resp = await grab_png(cap, did)
-                w, h, nbytes, mime = encode_frame(resp["image"], Path(req["out"]), bool(req.get("jpeg")))
+                w, h, nbytes, mime = await asyncio.to_thread(
+                    encode_frame, resp["image"], Path(req["out"]), bool(req.get("jpeg"))
+                )
                 emit({"id": rid, "ok": True, "w": w, "h": h, "bytes": nbytes, "mime": mime})
             return
         async with hid_lock:

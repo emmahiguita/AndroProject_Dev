@@ -1,16 +1,16 @@
 # Graph Report - AndroProject_Dev  (2026-12-29)
 
 ## Corpus Check
-- 251 files · ~407,754 words
+- 251 files · ~407,790 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1633 nodes · 3140 edges · 151 communities (133 shown, 18 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 137 edges (avg confidence: 0.79)
+- 1633 nodes · 3140 edges · 152 communities (134 shown, 18 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 138 edges (avg confidence: 0.79)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `558309a2`
+- Built from commit: `1bcc55b1`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -129,6 +129,7 @@
 - Header.tsx
 - AppShell.tsx
 - useAdbConnection.ts
+- windows-schema.json
 - useSystemLogs.ts
 - tauri-bridge.ts
 - A30WifiRadio.tsx
@@ -167,7 +168,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (151 total, 18 thin omitted)
+## Communities (152 total, 18 thin omitted)
 
 ### Community 0 - "types.ts"
 Cohesion: 0.11
@@ -214,8 +215,8 @@ Cohesion: 0.10
 Nodes (38): Badge(), Button(), ButtonProps, ButtonSize, ButtonVariant, sizeClasses, variantClasses, Card() (+30 more)
 
 ### Community 11 - "main.js"
-Cohesion: 0.13
-Nodes (14): anyOf, definitions, Number, Target, Value, description, anyOf, description (+6 more)
+Cohesion: 0.15
+Nodes (13): definitions, Number, PermissionEntry, Target, Value, anyOf, description, anyOf (+5 more)
 
 ### Community 12 - "route.ts"
 Cohesion: 0.21
@@ -326,8 +327,8 @@ Cohesion: 0.14
 Nodes (22): AnimScales, DeviceData, DeviceListItem, DiagnosticsData, DiagnosticsStorage, GpuTweaks, AppsFilter, AppsSlice (+14 more)
 
 ### Community 63 - "🔧 Solución de Problemas"
-Cohesion: 0.47
-Nodes (5): DriverRequest, Json, String, Value, run()
+Cohesion: 0.21
+Nodes (11): DriverRequest, Json, String, Value, run(), info(), Value, run() (+3 more)
 
 ### Community 64 - "Header.tsx"
 Cohesion: 0.42
@@ -410,8 +411,8 @@ Cohesion: 0.15
 Nodes (13): BadgeProps, BadgeSize, BadgeTone, sizeClasses, toneClasses, Input(), InputProps, DriverScanReport (+5 more)
 
 ### Community 86 - "🔧 Solución de Problemas"
-Cohesion: 0.17
-Nodes (13): control(), disconnect(), discover(), enumerate(), String, Value, extract(), Extraction (+5 more)
+Cohesion: 0.43
+Nodes (7): control(), disconnect(), discover(), enumerate(), String, Value, run_adb()
 
 ### Community 87 - "scrcpy-engine.ts"
 Cohesion: 0.25
@@ -422,8 +423,8 @@ Cohesion: 0.25
 Nodes (8): description, properties, required, type, CapabilityRemote, urls, description, type
 
 ### Community 91 - "DashboardView.tsx"
-Cohesion: 0.21
-Nodes (13): info(), Value, run(), AsRef, OsStr, silent_cmd(), attend_boot(), launch_direct() (+5 more)
+Cohesion: 0.43
+Nodes (7): attend_boot(), launch_direct(), plist_value(), Path, Result, String, stop_fast()
 
 ### Community 94 - "useRescueSync.ts"
 Cohesion: 0.27
@@ -478,8 +479,8 @@ Cohesion: 0.20
 Nodes (8): Code signing policy, Compilación de Windows del 23 de noviembre de 2026, Demos en Video (Transmisión Móvil & Suite Dark/Light), Demos en Vivo (Reproducción Automática en GitHub), Documentación Completa, Explicación de Funciones por Módulo (100% Rust Nativo), Mapa de Arquitectura y Flujos (100% Rust Backend · Cero Node.js / Cero Python), Modo Oscuro 2026 vs Modo Claro
 
 ### Community 118 - "apps_catalog.rs"
-Cohesion: 0.67
-Nodes (3): PermissionEntry, anyOf, description
+Cohesion: 0.25
+Nodes (6): extract(), Extraction, Drop, PathBuf, Value, Vec
 
 ### Community 120 - "NavSection"
 Cohesion: 0.19
@@ -557,6 +558,10 @@ Nodes (11): AppShell(), AutoDetectionToast(), AutoDetectionToastProps, useStream
 Cohesion: 0.54
 Nodes (6): AdbDevice, AdbStatusResponse, loadRegisteredDevices(), postAdbAction(), saveRegisteredDevices(), useAdbConnection()
 
+### Community 141 - "windows-schema.json"
+Cohesion: 0.40
+Nodes (4): anyOf, description, $schema, title
+
 ### Community 142 - "useSystemLogs.ts"
 Cohesion: 0.38
 Nodes (6): AppShellProps, SystemLogs, createSystemLogEntry(), SystemLogType, useSystemLogs(), UseSystemLogsResult
@@ -601,7 +606,7 @@ Nodes (4): description, required, type, Capability
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `silent_cmd()` connect `DashboardView.tsx` to `start-desktop.sh`, `useAdbConnection.ts`, `📱 Crear Accesos Directos en Android`, `config.ts`, `CommandResult`, `create_shortcut.ps1`, `run_adb`, `validation.ts`, `action_named`, `query`, `📋 Requisitos Previos`, `route.ts`, `route.ts`, `🔧 Solución de Problemas`, `apps_catalog.rs`, `Value`, `🔧 Solución de Problemas`?**
+- **Why does `silent_cmd()` connect `🔧 Solución de Problemas` to `start-desktop.sh`, `useAdbConnection.ts`, `📱 Crear Accesos Directos en Android`, `config.ts`, `CommandResult`, `create_shortcut.ps1`, `run_adb`, `validation.ts`, `query`, `action_named`, `📋 Requisitos Previos`, `route.ts`, `route.ts`, `🔧 Solución de Problemas`, `apps_catalog.rs`, `DashboardView.tsx`, `Value`?**
   _High betweenness centrality (0.024) - this node is a cross-community bridge._
 - **Why does `dependencies` connect `Button.tsx` to `ProjectionToolbar.tsx`?**
   _High betweenness centrality (0.019) - this node is a cross-community bridge._

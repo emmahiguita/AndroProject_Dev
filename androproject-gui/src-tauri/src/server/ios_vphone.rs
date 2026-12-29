@@ -117,7 +117,7 @@ pub async fn handle(action: &str, body: &Value) -> Value {
         ];
         if let Some(vm) = resolve_vm_folder() { args.extend(["-VM".into(), vm.to_string_lossy().to_string()]); }
         let mut cmd = silent_cmd("powershell");
-        cmd.env("VPHONE_TB_RECYCLE", "1").env("VPHONE_CPUS", "tiered")
+        cmd.env("VPHONE_CPUS", "tiered").env("VPHONE_LONG_TB", "3").env("VPHONE_RET_PREFETCH", "0")
             .args(&args).current_dir(&dir).stdin(std::process::Stdio::null()).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null());
         return match cmd.spawn() {
             Ok(_) => json!({ "success": true, "output": format!("vphone-windows iniciado (SMP {smp}, RAM {mem})") }),
