@@ -36,6 +36,7 @@ export const IosStudioPanel: React.FC<{ onLog?: (msg: string, type?: 'info' | 's
   const [airName, setAirName] = useState('ANDRO-IOS-PC');
   const [tapXY, setTapXY] = useState({ x: '0.5', y: '0.5' });
   const [gps, setGps] = useState({ lat: '6.2442', lon: '-75.5812' });
+  const [vphoneMem, setVphoneMem] = useState<'4G' | '6G' | '8G'>('4G');
 
   const refresh = useCallback(async () => {
     setBusy(true);
@@ -73,7 +74,7 @@ export const IosStudioPanel: React.FC<{ onLog?: (msg: string, type?: 'info' | 's
   const airEngine = state?.airplay?.engine || 'AirPlay';
 
   return (
-    <div className={`rounded-xl border p-3.5 space-y-3 ${cardCls}`}>
+    <div className={`rounded-xl border p-2.5 space-y-2 ${cardCls}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
           <div className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 ${subCls}`}><Smartphone size={15} /></div>
@@ -90,8 +91,8 @@ export const IosStudioPanel: React.FC<{ onLog?: (msg: string, type?: 'info' | 's
       </div>
 
       {/* 1. iPhone USB (pymobiledevice3) + 2. AirPlay (uxplay-windows) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-        <div className={`rounded-lg border p-2.5 space-y-2 ${subCls}`}>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+        <div className={`rounded-lg border p-2 space-y-1.5 ${subCls}`}>
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold flex items-center gap-1.5"><Smartphone size={13} /> iPhone Físico USB (pymobiledevice3)</span>
             <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${state?.iphone?.connected ? 'bg-emerald-500/20 text-emerald-400' : state?.pymobiledevice3 ? 'bg-sky-500/20 text-sky-400' : 'bg-zinc-500/20 text-zinc-400'}`}>
@@ -119,7 +120,7 @@ export const IosStudioPanel: React.FC<{ onLog?: (msg: string, type?: 'info' | 's
           </div>
         </div>
 
-        <div className={`rounded-lg border p-2.5 space-y-2 ${subCls}`}>
+        <div className={`rounded-lg border p-2 space-y-1.5 ${subCls}`}>
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold flex items-center gap-1.5"><Cast size={13} /> Proyección AirPlay ({airEngine})</span>
             <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${airRunning ? 'bg-emerald-500/20 text-emerald-400' : 'bg-zinc-500/20 text-zinc-400'}`}>
@@ -137,23 +138,28 @@ export const IosStudioPanel: React.FC<{ onLog?: (msg: string, type?: 'info' | 's
       </div>
 
       {/* 3. Emulador Virtual vphone-windows + Instalador IPA */}
-      <div className={`rounded-lg border p-2.5 space-y-2 ${subCls}`}>
+      <div className={`rounded-lg border p-2 space-y-1.5 ${subCls}`}>
         <div className="flex items-center justify-between">
           <span className="text-[11px] font-bold flex items-center gap-1.5"><Cpu size={13} /> Emulador iOS Virtual (vphone-windows)</span>
           <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${state?.vphone?.available ? 'bg-emerald-500/20 text-emerald-400' : 'bg-zinc-500/20 text-zinc-400'}`}>
             {state?.vphone?.available ? `v${state.vphone.version || '?'} · ${state.vphone.vmReady ? 'VM OK' : 'Sin Disk.img'}` : 'No hallado'}
           </span>
         </div>
-        <div className="flex flex-wrap gap-1.5">
-          <Button size="sm" variant="secondary" icon={<Play size={12} />} disabled={busy || !state?.vphone?.available} onClick={() => runIos('vphone', 'start')}>Start</Button>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <select value={vphoneMem} onChange={(e) => setVphoneMem(e.target.value as '4G' | '6G' | '8G')} aria-label="RAM vphone" className={inpCls}>
+            <option value="4G">4G Eco</option>
+            <option value="6G">6G Bal</option>
+            <option value="8G">8G Max</option>
+          </select>
+          <Button size="sm" variant="secondary" icon={<Play size={12} />} disabled={busy || !state?.vphone?.available} onClick={() => runIos('vphone', 'start', { mem: vphoneMem })}>Start</Button>
           <Button size="sm" variant="secondary" icon={<Square size={12} />} disabled={busy || !state?.vphone?.available} onClick={() => runIos('vphone', 'stop')}>Stop</Button>
+          <Button size="sm" variant="primary" disabled={busy || !state?.vphone?.available} onClick={() => runIos('vphone', 'turbo')}>Turbo RAM+CPU</Button>
           <Button size="sm" variant="secondary" icon={<Unlock size={12} />} disabled={busy || !state?.vphone?.available} onClick={() => runIos('vphone', 'unlock')}>Unlock</Button>
           <Button size="sm" variant="secondary" disabled={busy || !state?.vphone?.available} onClick={() => runIos('vphone', 'health')}>Health</Button>
-          <Button size="sm" variant="secondary" disabled={busy || !state?.vphone?.available} onClick={() => runIos('vphone', 'clock')}>Clock</Button>
+          <Button size="sm" variant="secondary" disabled={busy || !state?.vphone?.available} onClick={() => runIos('vphone', 'memory')}>RAM</Button>
           <Button size="sm" variant="secondary" disabled={busy || !state?.vphone?.available} onClick={() => runIos('vphone', 'apps')}>Apps</Button>
           <Button size="sm" variant="secondary" disabled={busy || !state?.vphone?.available} onClick={() => runIos('vphone', 'top')}>Top</Button>
           <Button size="sm" variant="secondary" disabled={busy || !state?.vphone?.available} onClick={() => runIos('vphone', 'services_trim')}>Trim Svcs</Button>
-          <Button size="sm" variant="secondary" disabled={busy || !state?.vphone?.available} onClick={() => runIos('vphone', 'methods')}>RPCs</Button>
           <Button size="sm" variant="secondary" icon={<Camera size={12} />} disabled={busy || !state?.vphone?.available} onClick={() => runIos('vphone', 'screenshot')}>Captura</Button>
         </div>
         <div className="flex flex-wrap items-center gap-1.5">

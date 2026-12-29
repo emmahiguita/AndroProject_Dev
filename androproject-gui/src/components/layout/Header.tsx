@@ -18,6 +18,7 @@ import {
 import { DeviceInfo } from '../../features/types';
 import { useAppTheme } from '../ThemeProvider';
 import { DeviceManagerDropdown } from './DeviceManagerDropdown';
+import { A30WifiRadio } from './A30WifiRadio';
 import type { RegisteredDevice } from '../../hooks/useAdbConnection';
 import type { RescueSyncConfig, RescueSyncStatus } from '../../hooks/useRescueSync';
 
@@ -115,6 +116,9 @@ export const Header: React.FC<HeaderProps> = ({
       <button type="button" onClick={onNavigateProjection} aria-label="Abrir proyección en vivo" title="Abrir proyección en vivo" className={projectionActive ? `grid size-9 shrink-0 place-items-center rounded-md border transition-colors ${btnActive}` : iconBtn}>
         <PanelRightOpen size={15} />
       </button>
+
+      {/* Radio ON/OFF Samsung A30s Wi-Fi UltraEstable (sin pantalla, visor embebido cero CMD) */}
+      <A30WifiRadio devices={devices} onSelectSerial={onSelectSerial} onRefresh={onRefresh} onNavigateProjection={onNavigateProjection} />
 
       {/* Wi-Fi */}
       <button type="button" onClick={onOpenConnectModal} aria-label="Conectar dispositivo vía IP Wi-Fi" title="Conectar vía IP Wi-Fi" className={`flex h-9 shrink-0 items-center gap-1.5 rounded-md border px-2.5 text-xs font-semibold transition-colors ${btnNeutral}`}>

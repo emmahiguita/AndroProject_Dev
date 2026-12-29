@@ -320,13 +320,13 @@
     "semantic_hash": ""
   },
   "androproject-gui/src/hooks/useDeviceStream.ts": {
-    "mtime": 1796679571.6848116,
-    "ast_hash": "eaf37bbe16f094ebd159077168672f88",
+    "mtime": 1798521498.93277,
+    "ast_hash": "1ceeb519dcc0778ddfa5afffa16d0eaa",
     "semantic_hash": ""
   },
   "androproject-gui/src/components/projection/DeviceInfoPanel.tsx": {
-    "mtime": 1795637639.0577843,
-    "ast_hash": "5a082781fce924f5e28375e7de84f0d4",
+    "mtime": 1798520616.7818017,
+    "ast_hash": "efe6da4bc405fb11ebd9169946a98707",
     "semantic_hash": ""
   },
   "androproject-gui/src/components/projection/EmptyState.tsx": {
@@ -365,8 +365,8 @@
     "semantic_hash": ""
   },
   "androproject-gui/src/components/projection/ProjectionCanvas.tsx": {
-    "mtime": 1796680126.249118,
-    "ast_hash": "4d2c2291453a40b9fba451f6f6ae5864",
+    "mtime": 1798520616.4575243,
+    "ast_hash": "73c2fa481a793f95efce8895dabe9f8c",
     "semantic_hash": ""
   },
   "androproject-gui/public/logo.png": {
@@ -415,8 +415,8 @@
     "semantic_hash": ""
   },
   "androproject-gui/src/app/ios-mirror/page.tsx": {
-    "mtime": 1796682331.0148857,
-    "ast_hash": "b04f7d50a263d2f2da65aaaffe6d32f6",
+    "mtime": 1798520855.1981544,
+    "ast_hash": "bfa38a7aa8eeaea8b65a2b78ef4d2eb1",
     "semantic_hash": ""
   },
   "package.json": {
@@ -870,8 +870,8 @@
     "semantic_hash": ""
   },
   "androproject-gui/src/components/projection/projection-math.ts": {
-    "mtime": 1795367137.5830646,
-    "ast_hash": "9b24e652dc753f9a65c859128da38c5d",
+    "mtime": 1798520616.5238476,
+    "ast_hash": "57c1869a22653c04604280c5abf93839",
     "semantic_hash": ""
   },
   "androproject-gui/src/components/projection/useProjectionDrop.ts": {
@@ -880,8 +880,8 @@
     "semantic_hash": ""
   },
   "androproject-gui/src/components/projection/useProjectionGestures.ts": {
-    "mtime": 1795406329.4266353,
-    "ast_hash": "83afa44ebece3c7718ce013f1c7d28dc",
+    "mtime": 1798520616.5927129,
+    "ast_hash": "9e0848486b598cd3568f6381e65c96bb",
     "semantic_hash": ""
   },
   ".github/workflows/ios-build.yml": {
@@ -940,13 +940,13 @@
     "semantic_hash": ""
   },
   "androproject-gui/src/components/projection/DeviceInfoPrimitives.tsx": {
-    "mtime": 1795367137.5536582,
-    "ast_hash": "42015014fe24056259beb3a61ed73629",
+    "mtime": 1798520855.2961433,
+    "ast_hash": "0cef2e68e66361050aa49e29fdb9b67f",
     "semantic_hash": ""
   },
   "androproject-gui/src/components/projection/ProjectionToolsCard.tsx": {
-    "mtime": 1795367137.5742574,
-    "ast_hash": "61f1dc086da8924023eb1cb8a60eabb3",
+    "mtime": 1798520855.2496908,
+    "ast_hash": "942e72a373f3ae221afaf77f3c65aaba",
     "semantic_hash": ""
   },
   "androproject-gui/src/components/projection/VisionNanoStudioCard.tsx": {
@@ -1355,13 +1355,13 @@
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/device_api.rs": {
-    "mtime": 1796680650.1923149,
-    "ast_hash": "4b529511ddb3ce721a2191c615e9592c",
+    "mtime": 1798520313.3433342,
+    "ast_hash": "b7f148337f8953c181d44d5c3be248e6",
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/mod.rs": {
-    "mtime": 1796687716.3721147,
-    "ast_hash": "64b131d6a06af45c5cdc66513a59a3fb",
+    "mtime": 1798557317.4499924,
+    "ast_hash": "1afd49b54868e0e8f238a5fb3cc4d8af",
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/paths.rs": {
@@ -1470,8 +1470,8 @@
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/airplay_process.rs": {
-    "mtime": 1796695167.1286328,
-    "ast_hash": "c4da90c22657952793a6eb9132d6f9f9",
+    "mtime": 1798521522.0267246,
+    "ast_hash": "5183a9522786ddc710afcd2c49663d4d",
     "semantic_hash": ""
   },
   "androproject-gui/src/lib/api-url.ts": {
@@ -1615,18 +1615,18 @@
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/ios_studio.rs": {
-    "mtime": 1796690018.9776976,
-    "ast_hash": "d99938fc814276bfca5b3caac4483877",
+    "mtime": 1796696502.7378833,
+    "ast_hash": "6de954485b6992e0a3f7b018fdac75af",
     "semantic_hash": ""
   },
   "androproject-gui/src/features/tools/IosStudioPanel.tsx": {
-    "mtime": 1796690019.00804,
-    "ast_hash": "e390a0fb028e6af55fa6f7200c569c52",
+    "mtime": 1798520625.8828692,
+    "ast_hash": "2df129920c44982509f86d7a8cbbfa32",
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/ios_vphone.rs": {
-    "mtime": 1796690293.441715,
-    "ast_hash": "96920905a9884c96804a6ede1db42f58",
+    "mtime": 1798557317.4671612,
+    "ast_hash": "a94e1fa184ddaf816f0b1d11953df99d",
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/ios_device.rs": {
@@ -1635,13 +1635,13 @@
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/ios_live_session.rs": {
-    "mtime": 1796684479.8367512,
-    "ast_hash": "4a2f34b9478736b07e5140b1a3609fb8",
+    "mtime": 1798520313.2601173,
+    "ast_hash": "333b7a17b4b7393d78c88cf68861e3b4",
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/ios_worker.py": {
-    "mtime": 1796680649.9918358,
-    "ast_hash": "148a7e8c1cd96df6a4ff8dbdefe8dd87",
+    "mtime": 1798521521.8882878,
+    "ast_hash": "0ffa7817bff866a04766ee1b45164e40",
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/ios_devtools.rs": {
@@ -1650,8 +1650,18 @@
     "semantic_hash": ""
   },
   "docs/audit/2026-12-07-auditoria-ios-airplay.md": {
-    "mtime": 1796695211.660223,
-    "ast_hash": "52449cbfff4c53af88697bf610f20ff0",
+    "mtime": 1796696827.8400779,
+    "ast_hash": "465b7573801ccf043944f3ecd6c40967",
+    "semantic_hash": ""
+  },
+  "androproject-gui/src-tauri/src/server/vphone_vsock.rs": {
+    "mtime": 1798557317.4318848,
+    "ast_hash": "eb413d5acb4f8aed2ce732ff780ab256",
+    "semantic_hash": ""
+  },
+  "androproject-gui/src-tauri/src/server/vphone_ops.rs": {
+    "mtime": 1798557317.4138653,
+    "ast_hash": "6f5708dba3c5ff387092b9d6a31a13e8",
     "semantic_hash": ""
   }
 }

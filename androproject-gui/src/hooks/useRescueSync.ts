@@ -141,12 +141,7 @@ export function useRescueSync(devices: DeviceInfo[], onRefresh?: () => void) {
           await postAction({ action: 'apply_rescue_hardening', serial: matched.serial, enabled: true }).catch(() => {});
         }
 
-        const scr = await postAction({ action: 'check_screen', serial: matched.serial }).catch(() => null);
-        if (!scr?.alive && alive) {
-          const opened = await postAction({ action: 'open_screen', serial: matched.serial, stayAwake: true, turnScreenOff: cfg.turnScreenOff }).catch(() => null);
-          if (!opened?.success) { if (alive) setLastSyncMsg(opened?.error || 'No se pudo abrir la proyección'); return; }
-        }
-
+        // No relanza `open_screen` externo en segundo plano para evitar ventanas CMD/conhost de scrcpy.
         if (alive) { setStatus('connected'); setLastSyncMsg(`Activo · ${matched.model || matched.serial}`); }
       } finally {
         isSyncingRef.current = false;

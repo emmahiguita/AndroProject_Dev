@@ -114,7 +114,7 @@ export const ProjectionCanvas: React.FC<ProjectionCanvasProps> = ({
         onPointerCancel={gestures.onPointerCancel}
         onContextMenu={handleContextBack}
         className={`relative w-full h-full rounded-[24px] overflow-hidden bg-black select-none touch-none shadow-inner flex items-center justify-center ${
-          showLiveStream ? (zoomed ? 'cursor-grab active:cursor-grabbing' : 'cursor-crosshair') : 'cursor-default'
+          showLiveStream ? (zoomed ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer') : 'cursor-default'
         }`}
       >
         {useWebCodecs && (

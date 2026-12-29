@@ -76,7 +76,7 @@ export function ToolButton({
     <button
       type="button"
       onClick={onClick}
-      className={`flex items-center gap-2 px-2.5 py-2 rounded-lg text-left transition-colors text-xs font-medium border cursor-pointer ${
+      className={`flex items-center gap-2 px-2 py-1.5 rounded-lg text-left transition-colors text-xs font-medium border cursor-pointer ${
         danger
           ? dark
             ? 'text-rose-400 bg-zinc-900/50 hover:bg-zinc-800/80 border-zinc-800/80'

@@ -77,7 +77,7 @@ export const ProjectionToolsCard: React.FC<ProjectionToolsCardProps> = ({
 
   return (
     <>
-      <div className={`rounded-xl border p-3.5 ${cardStyle} space-y-2`}>
+      <div className={`rounded-xl border p-2.5 ${cardStyle} space-y-1.5`}>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Video size={14} className={isRecording ? 'text-rose-500 animate-pulse' : (dark ? 'text-zinc-400' : 'text-slate-600')} />
@@ -98,7 +98,7 @@ export const ProjectionToolsCard: React.FC<ProjectionToolsCardProps> = ({
           type="button"
           onClick={handleRecordClick}
           disabled={isBusy}
-          className={`w-full flex items-center justify-center gap-2 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60 ${
+          className={`w-full flex items-center justify-center gap-2 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60 ${
             isRecording
               ? (dark ? 'bg-zinc-900 border border-zinc-700 text-rose-300 hover:bg-zinc-800' : 'bg-rose-50 border border-rose-300 text-rose-700 hover:bg-rose-100')
               : (dark ? 'bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700' : 'bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-300')
@@ -115,13 +115,13 @@ export const ProjectionToolsCard: React.FC<ProjectionToolsCardProps> = ({
         )}
       </div>
 
-      <div className={`rounded-xl border p-3.5 ${cardStyle} space-y-2.5`}>
+      <div className={`rounded-xl border p-2.5 ${cardStyle} space-y-1.5`}>
         <h3 className={`text-[10px] font-semibold uppercase tracking-wider ${dark ? 'text-zinc-400' : 'text-slate-500'}`}>
           Herramientas y Sistema
         </h3>
 
         <div>
-          <span className={`text-[10px] block font-medium mb-1.5 ${dark ? 'text-zinc-400' : 'text-slate-500'}`}>
+          <span className={`text-[10px] block font-medium mb-1 ${dark ? 'text-zinc-400' : 'text-slate-500'}`}>
             Orientación de Pantalla
           </span>
           <div className="grid grid-cols-3 gap-1.5">
@@ -131,7 +131,7 @@ export const ProjectionToolsCard: React.FC<ProjectionToolsCardProps> = ({
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-1.5 pt-1">
+        <div className="grid grid-cols-2 gap-1 pt-0.5">
           <ToolButton dark={dark} icon={<ClipboardPaste size={13} className="text-zinc-400" />} label="Pegar del PC" onClick={onPasteClipboard} />
           <ToolButton dark={dark} icon={<Camera size={13} className="text-zinc-400" />} label="Captura HD" onClick={onScreenshotClick} />
           {onGoBack && <ToolButton dark={dark} icon={<ArrowLeft size={13} className="text-zinc-400" />} label="Atrás" onClick={() => { onGoBack(); showToast('Tecla Atrás'); }} />}

@@ -104,21 +104,22 @@ export function buildWheelSwipePayload(
   deltaX: number,
   deltaY: number,
 ): Record<string, unknown> {
-  const steps = clamp(Math.round(Math.max(Math.abs(deltaX), Math.abs(deltaY)) / 60), 1, 6);
-  const amt = 90 * steps;
+  const steps = clamp(Math.round(Math.max(Math.abs(deltaX), Math.abs(deltaY)) / 45), 1, 5);
+  const baseAmt = clamp(Math.round(p.devH * 0.14), 110, 260);
+  const amt = clamp(baseAmt * steps, 110, 520);
   if (Math.abs(deltaY) >= Math.abs(deltaX)) {
     const d = deltaY > 0 ? 1 : -1;
     return {
       action: 'input_swipe', serial,
       x1: p.x, y1: clamp(p.y + d * amt, 0, p.devH),
-      x2: p.x, y2: clamp(p.y - d * amt, 0, p.devH), duration: 160,
+      x2: p.x, y2: clamp(p.y - d * amt, 0, p.devH), duration: 110,
     };
   }
   const d = deltaX > 0 ? 1 : -1;
   return {
     action: 'input_swipe', serial,
     x1: clamp(p.x - d * amt, 0, p.devW), y1: p.y,
-    x2: clamp(p.x + d * amt, 0, p.devW), y2: p.y, duration: 160,
+    x2: clamp(p.x + d * amt, 0, p.devW), y2: p.y, duration: 110,
   };
 }
 

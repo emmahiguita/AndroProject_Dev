@@ -28,14 +28,18 @@ pub async fn open(serial: &str) -> Result<Transport, String> {
 
 /// Si falla la cabecera, se termina el proceso propietario y open libera el túnel.
 async fn connect(serial: &str, scid: &str, port: u16) -> Result<Transport, String> {
+    let is_wifi = serial.contains(':');
+    let max_size = if is_wifi { "max_size=1024" } else { "max_size=1080" };
+    let max_fps = if is_wifi { "max_fps=30" } else { "max_fps=60" };
+    let bitrate = if is_wifi { "video_bit_rate=4000000" } else { "video_bit_rate=6000000" };
     let mut srv_cmd = silent_cmd(adb_bin());
     srv_cmd.kill_on_drop(true)
         .args([
             "-s", serial, "shell", &format!("CLASSPATH={}", REMOTE_JAR),
             "app_process", "/", "com.genymobile.scrcpy.Server", "4.1",
             &format!("scid={}", scid), "log_level=info", "tunnel_forward=true",
-            "audio=false", "control=true", "cleanup=false", "max_size=1080",
-            "max_fps=60", "video_bit_rate=6000000", "stay_awake=true",
+            "audio=false", "control=true", "cleanup=false", max_size,
+            max_fps, bitrate, "stay_awake=true",
         ])
         .stdin(Stdio::null())
         .stdout(Stdio::null())

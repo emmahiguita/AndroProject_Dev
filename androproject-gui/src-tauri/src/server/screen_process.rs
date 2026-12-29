@@ -3,6 +3,7 @@
 use std::collections::HashMap;
 use std::process::Stdio;
 use std::sync::OnceLock;
+use std::time::{Duration, Instant};
 use serde_json::{json, Value};
 use tokio::process::Child;
 use tokio::sync::Mutex;
@@ -10,9 +11,14 @@ use super::extra_actions::build_screen_args;
 use super::paths::{scrcpy_bin, silent_cmd};
 
 static SCREENS: OnceLock<Mutex<HashMap<String, Child>>> = OnceLock::new();
+static LAST_SPAWN: OnceLock<Mutex<HashMap<String, Instant>>> = OnceLock::new();
 
 fn screens() -> &'static Mutex<HashMap<String, Child>> {
     SCREENS.get_or_init(|| Mutex::new(HashMap::new()))
+}
+
+fn last_spawn() -> &'static Mutex<HashMap<String, Instant>> {
+    LAST_SPAWN.get_or_init(|| Mutex::new(HashMap::new()))
 }
 
 /// Comprueba el proceso y elimina su registro cuando ya terminó.
@@ -36,8 +42,22 @@ pub async fn start(serial: &str, body: &Value) -> Value {
         }
     }
     processes.remove(serial);
+    // Evita tormentas de relanzamiento/conhost si un enlace Wi-Fi cae repetidamente.
+    {
+        let mut spawns = last_spawn().lock().await;
+        if let Some(prev) = spawns.get(serial) {
+            if prev.elapsed() < Duration::from_secs(8) {
+                return json!({"success": true, "alive": false, "message": "Esperando enfriamiento de reconexión (8s)"});
+            }
+        }
+        spawns.insert(serial.to_owned(), Instant::now());
+    }
     let mut cmd = silent_cmd(scrcpy_bin());
-    cmd.kill_on_drop(true).args(build_screen_args(serial, body)).stdout(Stdio::null()).stderr(Stdio::null());
+    cmd.kill_on_drop(true)
+        .args(build_screen_args(serial, body))
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null());
     match cmd.spawn() {
         Ok(child) => {
             let pid = child.id();

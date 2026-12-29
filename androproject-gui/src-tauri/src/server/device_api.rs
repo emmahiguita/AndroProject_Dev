@@ -25,6 +25,7 @@ use super::telemetry::fetch_telemetry;
 #[derive(Deserialize)]
 pub struct SerialQuery {
     pub serial: Option<String>,
+    pub force: Option<bool>,
 }
 
 /// `GET /api/config` — Rutas verificadas del host y ajustes en vivo de Android.
@@ -148,7 +149,7 @@ pub async fn get_device_image(Query(q): Query<SerialQuery>) -> Response {
         return (StatusCode::BAD_REQUEST, "Selecciona un dispositivo").into_response();
     }
     if super::ios_device::is_ios_serial(&serial) {
-        if let Some(bytes) = super::ios_live_session::capture_frame().await {
+        if let Some(bytes) = super::ios_live_session::capture_frame(q.force.unwrap_or(false)).await {
             let mime = if bytes.starts_with(b"\xFF\xD8") { "image/jpeg" } else { "image/png" };
             return (StatusCode::OK, [(header::CONTENT_TYPE, mime), (header::CACHE_CONTROL, "no-store")], bytes).into_response();
         }

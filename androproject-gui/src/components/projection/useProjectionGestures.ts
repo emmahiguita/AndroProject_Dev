@@ -20,7 +20,7 @@ const TAP_MOVE_PX = 10;
 const TAP_MAX_MS = 500;
 const LONG_PRESS_MS = 600;
 const MIN_SWIPE_DEVICE_PX = 8;
-const WHEEL_DEBOUNCE_MS = 80;
+const WHEEL_DEBOUNCE_MS = 45;
 
 interface UseProjectionGesturesParams {
   serial: string;

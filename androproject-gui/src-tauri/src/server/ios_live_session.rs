@@ -115,11 +115,13 @@ async fn request(mut payload: Value, secs: u64) -> Result<Value, String> {
     }
 }
 
-/// Captura frame JPEG ligero (~45 KB) con single-flight (nunca apila cola de capturas).
-pub async fn capture_frame() -> Option<Vec<u8>> {
+/// Captura frame JPEG ligero (~30 KB) con single-flight (nunca apila cola de capturas).
+pub async fn capture_frame(force: bool) -> Option<Vec<u8>> {
     let mut cached = FRAME_GATE.get_or_init(|| Mutex::new(None)).lock().await;
-    if let Some((at, bytes)) = cached.as_ref() {
-        if at.elapsed() < Duration::from_millis(350) && !bytes.is_empty() { return Some(bytes.clone()); }
+    if !force {
+        if let Some((at, bytes)) = cached.as_ref() {
+            if at.elapsed() < Duration::from_millis(80) && !bytes.is_empty() { return Some(bytes.clone()); }
+        }
     }
     let file = captures_dir().join("iphone_stream_live.jpg");
     let val = request(json!({"cmd": "frame", "out": file.to_string_lossy(), "jpeg": true}), 12).await.ok()?;
@@ -169,7 +171,7 @@ pub async fn dispatch_action(action: &str, body: &Value) -> Option<Value> {
         "open_screen" => { let mut r = super::airplay_process::action("start").await; if r["success"] == true { r["alive"] = json!(true); } Some(r) }
         "stop_screen" => { let mut r = super::airplay_process::action("stop").await; r["alive"] = json!(false); Some(r) }
         "screenshot" => {
-            if let Some(bytes) = capture_frame().await {
+            if let Some(bytes) = capture_frame(true).await {
                 let ts = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_secs();
                 let file = captures_dir().join(format!("screenshot_ios_{ts}.jpg"));
                 if tokio::fs::write(&file, &bytes).await.is_ok() {

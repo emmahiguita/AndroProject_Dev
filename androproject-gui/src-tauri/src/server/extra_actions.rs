@@ -132,9 +132,13 @@ pub async fn post_config(Json(body): Json<Value>) -> Json<Value> {
 
 /// Construye argumentos reales de VisionNano / Cámara (Android 12+) para `open_screen`.
 pub fn build_screen_args(serial: &str, body: &Value) -> Vec<String> {
-    let fps = body["maxFps"].as_str().map(|s| s.to_string()).unwrap_or_else(|| body["maxFps"].as_u64().unwrap_or(60).to_string());
-    let size = body["maxSize"].as_str().map(|s| s.to_string()).unwrap_or_else(|| body["maxSize"].as_u64().unwrap_or(1080).to_string());
-    let rate = body["bitRate"].as_str().unwrap_or("16M").to_string();
+    let is_wifi = serial.contains(':');
+    let def_fps: u64 = if is_wifi { 30 } else { 60 };
+    let def_size: u64 = if is_wifi { 1024 } else { 1080 };
+    let def_rate = if is_wifi { "4M" } else { "16M" };
+    let fps = body["maxFps"].as_str().map(|s| s.to_string()).unwrap_or_else(|| body["maxFps"].as_u64().unwrap_or(def_fps).to_string());
+    let size = body["maxSize"].as_str().map(|s| s.to_string()).unwrap_or_else(|| body["maxSize"].as_u64().unwrap_or(def_size).to_string());
+    let rate = body["bitRate"].as_str().unwrap_or(def_rate).to_string();
     let is_cam = body["videoSource"].as_str() == Some("camera");
 
     let mut args = vec!["-s".into(), serial.into(), "--video-codec=h264".into(), "-b".into(), rate, "--video-buffer=0".into(), "--render-driver=direct3d11".into()];

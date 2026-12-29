@@ -33,6 +33,8 @@ pub mod ios_devtools;
 pub mod ios_live_session;
 pub mod ios_studio;
 pub mod ios_vphone;
+mod vphone_ops;
+mod vphone_vsock;
 pub mod optimizer_actions;
 pub mod origin_guard;
 pub mod paths;

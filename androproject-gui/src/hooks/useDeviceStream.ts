@@ -47,25 +47,15 @@ export function useDeviceStream(
   }, []);
 
   const triggerImmediateRef = useRef<(() => void) | null>(null);
+  const forceNextRef = useRef(false);
 
-  /** Force an immediate extra fetch (useful after a tap/swipe) */
+  /** Force an immediate single-flight fetch (never collides with active poll) */
   const refreshNow = useCallback(() => {
     if (!serial) return;
     lastEtagRef.current = null;
-    fetch(apiUrl(`/api/device-image?serial=${encodeURIComponent(serial)}&force=true`), { cache: 'no-store' })
-      .then(async res => {
-        if (res.ok) {
-          const blob = await res.blob();
-          if (blob.size > 500) {
-            const newUrl = URL.createObjectURL(blob);
-            revokePrev();
-            activeBlobRef.current = newUrl;
-            setFrameUrl(newUrl);
-          }
-        }
-      })
-      .catch(() => {});
-  }, [serial, revokePrev]);
+    forceNextRef.current = true;
+    triggerImmediateRef.current?.();
+  }, [serial]);
 
   useEffect(() => {
     if (!enabled || !serial) {
@@ -100,7 +90,9 @@ export function useDeviceStream(
         const headers: Record<string, string> = {};
         if (lastEtagRef.current) headers['If-None-Match'] = lastEtagRef.current;
 
-        const url = `/api/device-image?serial=${encodeURIComponent(serial!)}`;
+        const force = forceNextRef.current;
+        forceNextRef.current = false;
+        const url = `/api/device-image?serial=${encodeURIComponent(serial!)}${force ? '&force=true' : ''}`;
         const res = await fetch(apiUrl(url), { headers, cache: 'no-store' });
 
         if (!runningRef.current || aborted) {
@@ -112,7 +104,7 @@ export function useDeviceStream(
         if (res.status === 304) {
           setConnected(true);
           isPolling = false;
-          const interval = 200; // Snappy interval when screen is static
+          const interval = 120; // Snappy interval when screen is static
           timeoutId = setTimeout(poll, interval);
           return;
         }
@@ -149,7 +141,7 @@ export function useDeviceStream(
           }
 
           isPolling = false;
-          const nextDelay = serial?.startsWith('apple-') ? 150 : POLL_INTERVAL_MS;
+          const nextDelay = serial?.startsWith('apple-') ? 25 : POLL_INTERVAL_MS;
           timeoutId = setTimeout(poll, nextDelay);
         } else {
           isPolling = false;

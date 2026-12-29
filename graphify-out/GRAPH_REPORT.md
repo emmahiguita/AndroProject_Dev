@@ -1,16 +1,16 @@
-# Graph Report - AndroProject_Dev  (2026-12-07)
+# Graph Report - AndroProject_Dev  (2026-12-29)
 
 ## Corpus Check
-- 247 files · ~404,564 words
+- 249 files · ~406,903 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1586 nodes · 3037 edges · 142 communities (125 shown, 17 thin omitted)
-- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 137 edges (avg confidence: 0.79)
+- 1622 nodes · 3122 edges · 136 communities (119 shown, 17 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 136 edges (avg confidence: 0.79)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `eec011e5`
+- Built from commit: `e47ac019`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -90,14 +90,12 @@
 - 🔧 Solución de Problemas
 - samsung-watchdog.ps1
 - Capability
-- 🚀 Instalación Rápida
 - 🔧 Solución de Problemas
 - scrcpy-engine.ts
 - scrcpy-engine.ts
 - DashboardView.tsx
 - useRescueSync.ts
 - Value
-- SpywareAuditPanel.tsx
 - ViewShell.tsx
 - tauri-bridge.ts
 - stream.ts
@@ -106,33 +104,29 @@
 - 📋 Requisitos Previos
 - PermissionEntry
 - route.ts
-- useAdbConnection.ts
 - getLockFile
 - apps_catalog.rs
-- navigation.rs
 - 🔧 Solución de Problemas
-- extract
 - fetch_telemetry
 - ProjectionToolbar.tsx
-- Identifier
+- 📱 Crear Accesos Directos en Android
 - Value
 - Value
-- 🎮 Formas de Usar Kali Linux
 - run_adb
 - threat_forensics.rs
+- 🔧 Solución de Problemas
 - .resolve
-- dashboard-components.tsx
-- screen_process.rs
+- 🚀 Instalación Rápida
+- 🎮 Modos de Uso
 - action_named
 - query
 - telemetry.rs
-- desktop-schema.json
 - get_or_start_session
 - build_router
 - Capability
 
 ## God Nodes (most connected - your core abstractions)
-1. `apiUrl()` - 91 edges
+1. `apiUrl()` - 90 edges
 2. `DeviceInfo` - 53 edges
 3. `useTheme()` - 39 edges
 4. `useAppStore` - 36 edges
@@ -158,31 +152,31 @@
 ## Import Cycles
 - None detected.
 
-## Communities (142 total, 17 thin omitted)
+## Communities (136 total, 17 thin omitted)
 
 ### Community 0 - "types.ts"
 Cohesion: 0.11
 Nodes (17): app, security, windows, withGlobalTauri, build, beforeDevCommand, devUrl, frontendDist (+9 more)
 
 ### Community 1 - "safeExec"
-Cohesion: 0.08
-Nodes (30): Badge(), BadgeProps, BadgeSize, BadgeTone, sizeClasses, toneClasses, Button(), ButtonProps (+22 more)
+Cohesion: 0.20
+Nodes (9): IOSMirrorPage(), ANIM_VALUES, DeveloperOptionsPanelProps, PerfProfileId, PerfStatus, PROFILES, TurboBoostPanelProps, AirPlayServerStatus (+1 more)
 
 ### Community 2 - "devDependencies"
-Cohesion: 0.15
-Nodes (13): definitions, Number, PermissionEntry, Target, Value, anyOf, description, anyOf (+5 more)
+Cohesion: 0.13
+Nodes (14): anyOf, definitions, Number, PermissionEntry, Target, description, anyOf, description (+6 more)
 
 ### Community 3 - "config.ts"
 Cohesion: 0.19
 Nodes (10): fastboot(), Drop, Json, Multipart, PathBuf, String, Value, run() (+2 more)
 
 ### Community 4 - "CommandResult"
-Cohesion: 0.20
-Nodes (23): capture_frame(), dispatch_action(), ensure_worker(), keyevent(), LiveWorker, log_diag(), pmd3_python(), request() (+15 more)
+Cohesion: 0.19
+Nodes (24): capture_frame(), dispatch_action(), ensure_worker(), keyevent(), LiveWorker, log_diag(), pmd3_python(), request() (+16 more)
 
 ### Community 5 - "DashboardAppsPanel.tsx"
-Cohesion: 0.16
-Nodes (17): DeviceInfoPanelProps, ToggleRow(), ToolButton(), MobileProjection(), MobileProjectionProps, formatTime(), ProjectionToolsCard(), ProjectionToolsCardProps (+9 more)
+Cohesion: 0.06
+Nodes (39): DeviceFrame(), DeviceFrameProps, KEY_TO_ANDROID, DeviceFrameHeader(), DeviceFrameHeaderProps, fmtTime(), DeviceNavControls(), DeviceNavControlsProps (+31 more)
 
 ### Community 6 - "webrtc.py"
 Cohesion: 0.06
@@ -193,20 +187,20 @@ Cohesion: 0.07
 Nodes (29): agent, linux, instructions, model, permission, prompt, steps, bash (+21 more)
 
 ### Community 8 - "validation.ts"
-Cohesion: 0.29
-Nodes (12): extract(), Value, diagnose(), Value, adb_bin(), captures_dir(), fastboot_bin(), home_dir() (+4 more)
+Cohesion: 0.26
+Nodes (14): diagnose(), Value, info(), Value, run(), adb_bin(), captures_dir(), fastboot_bin() (+6 more)
 
 ### Community 9 - "compilerOptions"
 Cohesion: 0.10
 Nodes (19): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+11 more)
 
 ### Community 10 - "andro.ps1"
-Cohesion: 0.16
-Nodes (15): Card(), CardPadding, CardProps, paddingClasses, ANIM_VALUES, DeveloperOptionsPanelProps, GpuDriverPanel(), GpuDriverPanelProps (+7 more)
+Cohesion: 0.07
+Nodes (41): Badge(), BadgeProps, BadgeSize, BadgeTone, sizeClasses, toneClasses, Button(), ButtonProps (+33 more)
 
 ### Community 11 - "main.js"
-Cohesion: 0.15
-Nodes (13): definitions, Number, PermissionEntry, Target, Value, anyOf, description, anyOf (+5 more)
+Cohesion: 0.13
+Nodes (14): anyOf, definitions, Number, PermissionEntry, Target, description, anyOf, description (+6 more)
 
 ### Community 12 - "route.ts"
 Cohesion: 0.21
@@ -225,8 +219,8 @@ Cohesion: 0.13
 Nodes (29): CameraRefsBundle, captureVideoSnapshot(), disposeCameraResources(), listVideoInputs(), requestCameraStream(), resetCameraZoom(), startWebmRecording(), CameraActivityLogs() (+21 more)
 
 ### Community 17 - "IDeviceService"
-Cohesion: 0.11
-Nodes (17): 🔄 Actualización, ⌨️ Comandos Rápidos, 📱 Crear Accesos Directos en Android, En tu dispositivo Android:, 🎯 Flujo de Trabajo Recomendado, 🚀 Instalación Rápida (Un Solo Comando), 📱 Instrucciones de Uso - Kali Linux en Android, Método Automático: (+9 more)
+Cohesion: 0.07
+Nodes (27): 1. Interfaz Gráfica (Recomendado), 2. Línea de Comandos, 3. VNC (Conexión Remota), 🔄 Actualización, ⌨️ Comandos Rápidos, 📱 Crear Accesos Directos en Android, "Dependencias no instaladas", En tu dispositivo Android: (+19 more)
 
 ### Community 18 - "layout.tsx"
 Cohesion: 0.29
@@ -249,8 +243,8 @@ Cohesion: 0.15
 Nodes (13): Acceso Directo Manual, 🔄 Actualización, ⌨️ Comandos Rápidos (Aliases), 🤝 Contribuciones, 📱 Crear Accesos Directos en Android, Kali Linux en Termux - Instalación Automatizada, ⚖️ Licencia, ⚠️ Notas Importantes (+5 more)
 
 ### Community 29 - "AppShell.tsx"
-Cohesion: 0.12
-Nodes (18): A30WifiRadio(), A30WifiRadioProps, postAction(), RadioState, readSaved(), AutoDetectionToast(), AutoDetectionToastProps, DeviceScreenTile (+10 more)
+Cohesion: 0.22
+Nodes (12): FileListQuery, get_app_icon(), get_upload_file(), post_apps(), IntoResponse, Json, Option, Query (+4 more)
 
 ### Community 30 - "INSTALL-OPPO-DIRECTO.sh"
 Cohesion: 0.32
@@ -265,8 +259,8 @@ Cohesion: 0.17
 Nodes (19): is_dangerous_shell(), json_ok(), post_actions(), IntoResponse, Json, StatusCode, Value, build_screen_args() (+11 more)
 
 ### Community 34 - "transfer-to-phone.sh"
-Cohesion: 0.12
-Nodes (25): emit(), main(), press_btn(), run_one(), action(), finalized(), finished(), Recording (+17 more)
+Cohesion: 0.17
+Nodes (25): decode_b64(), install_ipa(), list_proc_map(), HashMap, Option, Path, Result, String (+17 more)
 
 ### Community 36 - "NavSection"
 Cohesion: 0.24
@@ -278,47 +272,47 @@ Nodes (13): get_config(), get_device(), get_device_image(), list_adb_devices(), 
 
 ### Community 38 - "hashcat.ps1"
 Cohesion: 0.15
-Nodes (12): react, DeviceFrame(), DeviceInfoPanel(), EmptyState(), EmptyStateProps, MultiScreenGrid(), SplitDivider(), SplitDividerProps (+4 more)
+Nodes (17): RealAppIcon(), RealAppIconProps, ViewShell(), ViewShellProps, APP_COLORS, AppsFilterDash, computeDeviceTelemetry(), DeviceTelemetrySummary (+9 more)
 
 ### Community 49 - "route.ts"
 Cohesion: 0.12
 Nodes (31): CachedList, CachedScreen, CachedTelemetry, capture_screen_png(), fetch_telemetry(), list_apps(), list_devices(), resolve_pmd3() (+23 more)
 
 ### Community 51 - "detect.ts"
-Cohesion: 0.16
-Nodes (14): AppShell(), AppShellProps, groups, NavItemDef, Sidebar(), SidebarProps, useStreamTracker(), UseStreamTrackerProps (+6 more)
+Cohesion: 0.06
+Nodes (48): metadata, A30WifiRadio(), A30WifiRadioProps, postAction(), RadioState, readSaved(), AppShell(), AppShellProps (+40 more)
 
 ### Community 53 - "AndroidProject 📱⚡"
 Cohesion: 0.29
 Nodes (6): AndroidProject 📱⚡, 🚀 Características Principales, ⚙️ Instalación (Entorno de Desarrollo), 🛡️ Seguridad y Arquitectura, 💻 Tecnologías Utilizadas, 📸 Vistazo al Dashboard
 
 ### Community 54 - "apps_catalog.rs"
-Cohesion: 0.23
-Nodes (13): DeviceManagerDropdown(), DeviceManagerDropdownProps, Header(), HeaderProps, useAppTheme(), RegisteredDevice, DEFAULT_CONFIG, extractIp() (+5 more)
+Cohesion: 0.28
+Nodes (11): action(), finalized(), finished(), Recording, request_close(), Child, Path, PathBuf (+3 more)
 
 ### Community 55 - "AndroProject - Instalador Oficial"
-Cohesion: 0.40
-Nodes (5): ANDRO-IOS para Windows · 23 de noviembre de 2026, Archivos de la edición, Cambios y comprobaciones, Código del proyecto, Firma de esta compilación
+Cohesion: 0.20
+Nodes (8): Archivos del constructor, Compilar desde el repositorio, Instalador de ANDRO-IOS para Windows, ANDRO-IOS para Windows · 23 de noviembre de 2026, Archivos de la edición, Cambios y comprobaciones, Código del proyecto, Firma de esta compilación
 
 ### Community 59 - "route.ts"
 Cohesion: 0.18
 Nodes (10): name, private, scripts, build, dev, electron, electron:build, electron:dev (+2 more)
 
 ### Community 60 - "paths.rs"
-Cohesion: 0.36
-Nodes (8): control(), disconnect(), discover(), enumerate(), String, Value, String, run_adb()
+Cohesion: 0.27
+Nodes (12): safe_serial(), inspect_ui(), parse_center(), parse_ui_nodes(), Json, Option, Query, StatusCode (+4 more)
 
 ### Community 61 - "Button.tsx"
 Cohesion: 0.04
 Nodes (46): dependencies, lucide-react, multicast-dns, next, react-dom, @yume-chan/adb, @yume-chan/adb-scrcpy, @yume-chan/adb-server-node-tcp (+38 more)
 
 ### Community 62 - "page.tsx"
-Cohesion: 0.23
-Nodes (11): AppsFilter, AppsSlice, AppsSubTab, AppsViewMode, createAppsSlice(), createFlasherSlice(), FlasherSlice, OptimizerTab (+3 more)
+Cohesion: 0.11
+Nodes (26): OptimizerNetworkAudioPanelProps, AnimScales, DeviceData, DeviceListItem, DiagnosticsData, DiagnosticsStorage, GpuTweaks, AppsFilter (+18 more)
 
 ### Community 63 - "🔧 Solución de Problemas"
-Cohesion: 0.23
-Nodes (23): Page(), ArchivosView(), CliInjectorView(), ConfigView(), ScreenshotPanel(), SpywareAuditPanel(), ThreatForensicsCard(), AntivirusPanel() (+15 more)
+Cohesion: 0.67
+Nodes (3): Value, anyOf, description
 
 ### Community 64 - "Header.tsx"
 Cohesion: 0.42
@@ -329,32 +323,32 @@ Cohesion: 0.36
 Nodes (8): connect(), open(), Child, Option, Result, String, TcpStream, Transport
 
 ### Community 66 - "📱 Crear Accesos Directos en Android"
-Cohesion: 0.36
-Nodes (12): exec_silent(), handle(), has_scripts(), recommended_smp(), resolve_vm_folder(), Option, PathBuf, String (+4 more)
+Cohesion: 0.19
+Nodes (20): DriverRequest, Json, String, Value, run(), exec_silent(), handle(), has_scripts() (+12 more)
 
 ### Community 67 - "stream-diagnostic.mjs"
 Cohesion: 0.33
 Nodes (12): install_apk_native(), launch_avd(), launch_scrcpy_native(), list_avds(), resolve_adb_bin(), resolve_emulator_bin(), resolve_scrcpy_bin(), Option (+4 more)
 
 ### Community 68 - "route.ts"
-Cohesion: 0.40
-Nodes (5): El script no se ejecuta, Error de conexión VNC, Espacio insuficiente, La interfaz gráfica no inicia, 🔧 Solución de Problemas
+Cohesion: 0.36
+Nodes (6): key_code(), Option, Result, String, send(), validate()
 
 ### Community 69 - "📋 Requisitos Previos"
-Cohesion: 0.50
-Nodes (4): 🚀 Instalación Rápida, Paso 1: Dar permisos de almacenamiento a Termux, Paso 2: Copiar el script de instalación, Paso 3: Ejecutar el script de instalación
+Cohesion: 0.67
+Nodes (3): Value, anyOf, description
 
 ### Community 72 - "AirPlayReceiverEngine"
 Cohesion: 0.20
 Nodes (10): properties, type, default, description, type, identifier, local, remote (+2 more)
 
 ### Community 73 - "index.ts"
-Cohesion: 0.08
-Nodes (33): Input(), InputProps, RealAppIcon(), RealAppIconProps, filterAndSortApps(), formatBytes(), formatDate(), getErrorMessage() (+25 more)
+Cohesion: 0.15
+Nodes (17): filterAndSortApps(), formatBytes(), formatDate(), getErrorMessage(), AppInstallerPanel(), AppInstallerPanelProps, AppCard(), AppItemProps (+9 more)
 
 ### Community 74 - "🚀 Instalación Rápida"
-Cohesion: 0.13
-Nodes (14): 10. Código duplicado / deuda, 11. Matriz SOLID (resumen), 12. Plan de corrección aplicado, 13. Cómo verificar en caliente, 1. Resumen ejecutivo, 2. Tabla maestra de hallazgos, 3. Arquitectura encontrada (real), 4. Flujo real de ejecución (+6 more)
+Cohesion: 0.12
+Nodes (15): 10. Código duplicado / deuda, 11. Matriz SOLID (resumen), 12. Plan de corrección aplicado, 13. Validación en vivo (iPhone 15 Pro · iOS 26.6 · USB) — 2026-12-07, 14. Validación final (binario release nuevo) — 2026-12-07 21:26, 1. Resumen ejecutivo, 2. Tabla maestra de hallazgos, 3. Arquitectura encontrada (real) (+7 more)
 
 ### Community 75 - "build"
 Cohesion: 0.20
@@ -373,8 +367,8 @@ Cohesion: 0.31
 Nodes (8): cleanup_zombie_andro_ios(), focus_existing_window(), main(), open_device_popout(), report_startup_error(), Result, String, AppHandle
 
 ### Community 79 - "DeviceInfo"
-Cohesion: 0.10
-Nodes (32): IOSMirrorPage(), PopoutContent(), AirPlayStudioCard(), buildDragSwipePayload(), buildWheelSwipePayload(), clamp(), clamp01(), DevicePoint (+24 more)
+Cohesion: 0.12
+Nodes (28): PopoutContent(), buildDragSwipePayload(), buildWheelSwipePayload(), clamp(), clamp01(), DevicePoint, mapClientToDeviceCoords(), TouchRipple (+20 more)
 
 ### Community 80 - "package.json"
 Cohesion: 0.20
@@ -396,13 +390,9 @@ Nodes (10): type, webviews, windows, items, description, items, type, descriptio
 Cohesion: 0.23
 Nodes (9): FlashPartitionSpec, PARTITIONS, FlasherBootloaderPanel(), FlasherBootloaderPanelProps, BOOTABLE_PARTITIONS, FlasherImagePanel(), FlasherImagePanelProps, FlasherLiveMonitor() (+1 more)
 
-### Community 85 - "🚀 Instalación Rápida"
-Cohesion: 0.50
-Nodes (4): 🎮 Modos de Uso, Opción 1: Interfaz Gráfica (termux-x11) - Recomendado, Opción 2: Interfaz Gráfica (VNC), Opción 3: Línea de Comandos
-
 ### Community 86 - "🔧 Solución de Problemas"
-Cohesion: 0.24
-Nodes (12): apply(), Value, status(), foreground(), read(), Value, apply(), apply_perf_profile() (+4 more)
+Cohesion: 0.15
+Nodes (19): control(), disconnect(), discover(), enumerate(), String, Value, extract(), Value (+11 more)
 
 ### Community 87 - "scrcpy-engine.ts"
 Cohesion: 0.25
@@ -417,24 +407,20 @@ Cohesion: 0.40
 Nodes (4): Extraction, Drop, PathBuf, Vec
 
 ### Community 94 - "useRescueSync.ts"
-Cohesion: 0.17
-Nodes (11): ViewShell(), DeviceFileBrowser(), DeviceFileBrowserProps, RemoteEntry, DEST_FOLDERS, ConfigRow(), QuickNavBtn(), DeviceSettingsPanel() (+3 more)
+Cohesion: 0.33
+Nodes (6): ConfigRow(), QuickNavBtn(), DeviceSettingsPanel(), DeviceSettingsPanelProps, LiveAndroidSettings, ConfigViewProps
 
 ### Community 95 - "Value"
-Cohesion: 0.27
-Nodes (7): DeviceFrameProps, KEY_TO_ANDROID, DeviceFrameHeader(), DeviceFrameHeaderProps, fmtTime(), DeviceNavControls(), DeviceNavControlsProps
-
-### Community 97 - "SpywareAuditPanel.tsx"
-Cohesion: 0.47
-Nodes (5): SystemLogs, createSystemLogEntry(), SystemLogType, useSystemLogs(), UseSystemLogsResult
+Cohesion: 0.32
+Nodes (12): check(), last_spawn(), Child, HashMap, Instant, Mutex, String, Value (+4 more)
 
 ### Community 98 - "ViewShell.tsx"
 Cohesion: 0.50
 Nodes (4): default, description, type, description
 
 ### Community 99 - "tauri-bridge.ts"
-Cohesion: 0.25
-Nodes (11): AnimScales, DeviceData, DeviceListItem, DiagnosticsData, DiagnosticsStorage, GpuTweaks, createDeviceSlice(), DeviceSlice (+3 more)
+Cohesion: 0.50
+Nodes (4): description, required, type, Capability
 
 ### Community 100 - "stream.ts"
 Cohesion: 0.67
@@ -449,52 +435,40 @@ Cohesion: 0.23
 Nodes (12): install(), receive(), Drop, Json, Multipart, PathBuf, Result, StatusCode (+4 more)
 
 ### Community 104 - "📋 Requisitos Previos"
-Cohesion: 0.21
-Nodes (11): DriverRequest, Json, String, Value, run(), info(), Value, run() (+3 more)
+Cohesion: 0.11
+Nodes (29): clamp_output(), discover(), execute(), Json, StatusCode, String, Value, cli_exists() (+21 more)
 
 ### Community 106 - "PermissionEntry"
-Cohesion: 0.26
-Nodes (10): metadata, applyTheme(), getServerTheme(), getTheme(), subscribeToTheme(), Theme, ThemeContext, ThemeContextValue (+2 more)
+Cohesion: 0.10
+Nodes (22): react, AutoDetectionToast(), AutoDetectionToastProps, UseStreamTrackerProps, DeviceScreenTile, DeviceScreenTileProps, MultiScreenGrid(), MultiScreenGridProps (+14 more)
 
 ### Community 115 - "route.ts"
 Cohesion: 0.20
 Nodes (9): 1. Vistas Reales Actualizadas (Hardware Físico), 2. Mapa de Flujo: Proyección Android 60 FPS + Multi-Pantalla, 3. Mapa de Flujo: Ecosistema iOS desde Windows, 4. Mapa de Flujo: Root, Bootloader y Seguridad de Apps (Android), 5. Grafo de Conocimiento del Repositorio, Flasheador Fastboot, Bootloader y Estado Root, Mapa de Arquitectura y Flujos — AndroProject, Multi-Pantalla en Vivo (`SM-A307G` + `CPH2557` a 60 FPS WebCodecs H.264) (+1 more)
 
-### Community 116 - "useAdbConnection.ts"
-Cohesion: 0.54
-Nodes (6): AdbDevice, AdbStatusResponse, loadRegisteredDevices(), postAdbAction(), saveRegisteredDevices(), useAdbConnection()
-
 ### Community 117 - "getLockFile"
-Cohesion: 0.14
-Nodes (11): Archivos del constructor, Compilar desde el repositorio, Instalador de ANDRO-IOS para Windows, Code signing policy, Compilación de Windows del 23 de noviembre de 2026, Demos en Video (Transmisión Móvil & Suite Dark/Light), Demos en Vivo (Reproducción Automática en GitHub), Documentación Completa (+3 more)
+Cohesion: 0.20
+Nodes (8): Code signing policy, Compilación de Windows del 23 de noviembre de 2026, Demos en Video (Transmisión Móvil & Suite Dark/Light), Demos en Vivo (Reproducción Automática en GitHub), Documentación Completa, Explicación de Funciones por Módulo (100% Rust Nativo), Mapa de Arquitectura y Flujos (100% Rust Backend · Cero Node.js / Cero Python), Modo Oscuro 2026 vs Modo Claro
 
 ### Community 118 - "apps_catalog.rs"
-Cohesion: 0.31
-Nodes (12): fetch_apk_stats(), friendly_name(), list_apps(), parse_launcher_set(), parse_overlay_set(), parse_pkg_paths(), parse_pkg_set(), HashMap (+4 more)
-
-### Community 120 - "navigation.rs"
-Cohesion: 0.36
-Nodes (6): key_code(), Option, Result, String, send(), validate()
+Cohesion: 0.21
+Nodes (15): fetch_apk_stats(), friendly_name(), list_apps(), parse_launcher_set(), parse_overlay_set(), parse_pkg_paths(), parse_pkg_set(), HashMap (+7 more)
 
 ### Community 121 - "🔧 Solución de Problemas"
-Cohesion: 0.33
-Nodes (6): "Dependencias no instaladas", "Espacio insuficiente", "Kali no se inicia", "No se detectó Termux", "Sin interfaz gráfica", 🔧 Solución de Problemas
-
-### Community 122 - "extract"
-Cohesion: 0.40
-Nodes (4): anyOf, description, $schema, title
+Cohesion: 0.39
+Nodes (7): detect_gpu_family(), get_gpu_info(), post_gpu_action(), Json, Query, StatusCode, Value
 
 ### Community 123 - "fetch_telemetry"
-Cohesion: 0.50
-Nodes (4): description, required, type, Capability
-
-### Community 124 - "ProjectionToolbar.tsx"
-Cohesion: 0.67
-Nodes (3): fmtTime(), ProjectionToolbar(), ProjectionToolbarProps
-
-### Community 125 - "Identifier"
 Cohesion: 0.67
 Nodes (3): Identifier, description, oneOf
+
+### Community 124 - "ProjectionToolbar.tsx"
+Cohesion: 0.20
+Nodes (25): Page(), ArchivosView(), CliInjectorView(), ConfigView(), ScreenshotDiagResult, ScreenshotPanel(), SpywareAuditPanel(), ThreatForensicsCard() (+17 more)
+
+### Community 125 - "📱 Crear Accesos Directos en Android"
+Cohesion: 0.50
+Nodes (7): do_hid(), emit(), encode_frame(), grab_png(), main(), press_btn(), run_one()
 
 ### Community 126 - "Value"
 Cohesion: 0.43
@@ -504,29 +478,29 @@ Nodes (6): clean_safe_whitespace(), collect_paths(), list_srp_symbols(), main(),
 Cohesion: 0.50
 Nodes (4): default, description, type, description
 
-### Community 128 - "🎮 Formas de Usar Kali Linux"
-Cohesion: 0.50
-Nodes (4): 1. Interfaz Gráfica (Recomendado), 2. Línea de Comandos, 3. VNC (Conexión Remota), 🎮 Formas de Usar Kali Linux
-
 ### Community 129 - "run_adb"
 Cohesion: 0.18
 Nodes (18): get_airplay(), get_drivers(), get_ios(), get_logcat(), get_security_scan(), post_airplay(), post_flash(), IntoResponse (+10 more)
 
 ### Community 130 - "threat_forensics.rs"
-Cohesion: 0.05
-Nodes (64): FileListQuery, get_app_icon(), get_upload_file(), post_apps(), IntoResponse, Json, Option, Query (+56 more)
+Cohesion: 0.28
+Nodes (14): collect_forensics(), explain_forensics_ai(), extract_field(), extract_line_val(), ForensicsQuery, get_forensics(), Json, Option (+6 more)
 
-### Community 134 - "dashboard-components.tsx"
-Cohesion: 0.29
-Nodes (7): APP_COLORS, computeDeviceTelemetry(), DeviceTelemetrySummary, parseTempNum(), TelemetryLevel, TelemetryModal(), TelemetryModalProps
+### Community 131 - "🔧 Solución de Problemas"
+Cohesion: 0.40
+Nodes (5): El script no se ejecuta, Error de conexión VNC, Espacio insuficiente, La interfaz gráfica no inicia, 🔧 Solución de Problemas
 
-### Community 135 - "screen_process.rs"
-Cohesion: 0.32
-Nodes (12): check(), last_spawn(), Child, HashMap, Instant, Mutex, String, Value (+4 more)
+### Community 134 - "🚀 Instalación Rápida"
+Cohesion: 0.50
+Nodes (4): 🚀 Instalación Rápida, Paso 1: Dar permisos de almacenamiento a Termux, Paso 2: Copiar el script de instalación, Paso 3: Ejecutar el script de instalación
+
+### Community 135 - "🎮 Modos de Uso"
+Cohesion: 0.50
+Nodes (4): 🎮 Modos de Uso, Opción 1: Interfaz Gráfica (termux-x11) - Recomendado, Opción 2: Interfaz Gráfica (VNC), Opción 3: Línea de Comandos
 
 ### Community 136 - "action_named"
-Cohesion: 0.35
-Nodes (11): action(), action_named(), cleanup_stale_uxplay(), fix_windows_network(), receiver_path(), Option, PathBuf, String (+3 more)
+Cohesion: 0.28
+Nodes (14): action(), action_named(), cleanup_stale_uxplay(), fix_windows_network(), receiver_path(), Option, PathBuf, String (+6 more)
 
 ### Community 137 - "query"
 Cohesion: 0.29
@@ -535,10 +509,6 @@ Nodes (9): ios_usb(), query(), AsRef, OsStr, Result, String, Value, Vec (+1 more
 ### Community 139 - "telemetry.rs"
 Cohesion: 0.33
 Nodes (4): cpu_percent(), fetch_telemetry(), Option, Value
-
-### Community 140 - "desktop-schema.json"
-Cohesion: 0.40
-Nodes (4): anyOf, description, $schema, title
 
 ### Community 145 - "get_or_start_session"
 Cohesion: 0.13
@@ -553,24 +523,24 @@ Cohesion: 0.50
 Nodes (4): description, required, type, Capability
 
 ## Knowledge Gaps
-- **374 isolated node(s):** `eslintConfig`, `nextConfig`, `name`, `version`, `description` (+369 more)
+- **375 isolated node(s):** `eslintConfig`, `nextConfig`, `name`, `version`, `description` (+370 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **17 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `silent_cmd()` connect `📋 Requisitos Previos` to `start-desktop.sh`, `useAdbConnection.ts`, `📱 Crear Accesos Directos en Android`, `config.ts`, `CommandResult`, `create_shortcut.ps1`, `threat_forensics.rs`, `transfer-to-phone.sh`, `validation.ts`, `query`, `action_named`, `screen_process.rs`, `run_adb`, `route.ts`, `route.ts`, `paths.rs`?**
-  _High betweenness centrality (0.024) - this node is a cross-community bridge._
-- **Why does `apiUrl()` connect `🔧 Solución de Problemas` to `safeExec`, `hashcat.ps1`, `index.ts`, `andro.ps1`, `route.ts`, `DeviceInfo`, `detect.ts`, `Capability`, `useAdbConnection.ts`, `route.ts`, `apps_catalog.rs`, `AppShell.tsx`, `useRescueSync.ts`?**
-  _High betweenness centrality (0.015) - this node is a cross-community bridge._
-- **Why does `run_adb()` connect `paths.rs` to `start-desktop.sh`, `useAdbConnection.ts`, `threat_forensics.rs`, `config.ts`, `NavSection`, `run_adb`, `navigation.rs`, `validation.ts`, `📋 Requisitos Previos`, `get_or_start_session`, `🔧 Solución de Problemas`, `navigation.rs`?**
-  _High betweenness centrality (0.015) - this node is a cross-community bridge._
+- **Why does `apiUrl()` connect `ProjectionToolbar.tsx` to `safeExec`, `DashboardAppsPanel.tsx`, `hashcat.ps1`, `index.ts`, `andro.ps1`, `route.ts`, `DeviceInfo`, `detect.ts`, `Capability`, `route.ts`, `page.tsx`, `useRescueSync.ts`?**
+  _High betweenness centrality (0.021) - this node is a cross-community bridge._
+- **Why does `dependencies` connect `Button.tsx` to `PermissionEntry`?**
+  _High betweenness centrality (0.020) - this node is a cross-community bridge._
+- **Why does `silent_cmd()` connect `action_named` to `start-desktop.sh`, `useAdbConnection.ts`, `📱 Crear Accesos Directos en Android`, `config.ts`, `CommandResult`, `create_shortcut.ps1`, `run_adb`, `validation.ts`, `query`, `📋 Requisitos Previos`, `route.ts`, `route.ts`, `🔧 Solución de Problemas`, `apps_catalog.rs`, `Value`?**
+  _High betweenness centrality (0.019) - this node is a cross-community bridge._
 - **Are the 24 inferred relationships involving `silent_cmd()` (e.g. with `post_actions()` and `action_named()`) actually correct?**
   _`silent_cmd()` has 24 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `eslintConfig`, `NOTE: This file should not be edited`, `nextConfig` to the rest of the system?**
-  _390 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _391 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `types.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
-- **Should `safeExec` be split into smaller, more focused modules?**
-  _Cohesion score 0.08130081300813008 - nodes in this community are weakly interconnected._
+- **Should `devDependencies` be split into smaller, more focused modules?**
+  _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._

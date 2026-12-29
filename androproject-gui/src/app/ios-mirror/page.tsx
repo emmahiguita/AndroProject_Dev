@@ -12,7 +12,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { RefreshCw, Home, ArrowLeft, Layers, Power } from 'lucide-react';
+import { RefreshCw, Home, ArrowLeft, Layers, Power, Camera, Volume2, Volume1, ClipboardPaste } from 'lucide-react';
 import { apiUrl } from '@/lib/api-url';
 import { Button } from '@/components/ui/Button';
 import { useAirPlayServer } from '@/hooks/useAirPlayServer';
@@ -70,20 +70,28 @@ export default function IOSMirrorPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [detectUsb]);
 
-  const sendKey = async (keycode: string) => {
+  const sendAction = async (payload: Record<string, unknown>) => {
     if (!iosDevice?.serial) return;
     await fetch(apiUrl('/api/actions'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'keyevent', serial: iosDevice.serial, keycode }),
+      body: JSON.stringify({ serial: iosDevice.serial, ...payload }),
     }).catch(() => {});
+  };
+
+  const pasteClipboard = async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      if (text) await sendAction({ action: 'input_text', text });
+      setUsbMessage(text ? 'Texto pegado al iPhone' : 'Portapapeles vacío');
+    } catch { setUsbMessage('Permiso de portapapeles denegado'); }
   };
 
   const serverReady = status.running;
 
   return (
     <main className="deviceStage">
-      <header className="z-30 flex w-full max-w-4xl shrink-0 flex-wrap items-center gap-2 rounded-lg border border-border bg-surface-card p-3 shadow-sm">
+      <header className="z-30 flex w-full max-w-4xl shrink-0 flex-wrap items-center gap-2 rounded-lg border border-border bg-surface-card px-3 py-2 shadow-sm">
         <a href="/?nav=projection" className="inline-flex min-h-9 items-center rounded-md border border-border-control px-3 text-xs font-semibold hover:bg-surface-overlay">
           Volver al estudio
         </a>
@@ -102,37 +110,43 @@ export default function IOSMirrorPage() {
       </header>
 
       {(usbMessage || error) && (
-        <div role={error ? 'alert' : 'status'} className={`max-w-4xl rounded-md border border-border bg-surface-card px-3 py-2 text-xs ${error ? 'text-semantic-danger' : 'text-text-secondary'}`}>
+        <div role={error ? 'alert' : 'status'} className={`shrink-0 max-w-4xl rounded-md border border-border bg-surface-card px-3 py-1.5 text-xs ${error ? 'text-semantic-danger' : 'text-text-secondary'}`}>
           {error || usbMessage}
         </div>
       )}
 
-      <section className="iphone">
-        <div className="screen">
-          {iosDevice ? (
-            <ProjectionCanvas
-              device={iosDevice}
-              useMjpegStream={false}
-              zoom={zoom}
-              setZoom={setZoom}
-              className="w-full h-full"
-            />
-          ) : (
-            <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '24px', textAlign: 'center', color: '#a1a1aa' }}>
-              <span style={{ fontSize: '13px', fontWeight: 700, color: '#f4f4f5' }}>Conecta tu iPhone por USB o AirPlay</span>
-              <span style={{ fontSize: '11px' }}>Al conectar por USB verás la pantalla interactiva aquí mismo. Para 60 FPS en iOS 26 usa AirPlay → ANDRO-IOS [PC].</span>
-            </div>
-          )}
-          <div className="dynamicIsland pointer-events-none"><div className="camera" /></div>
-        </div>
-      </section>
+      <div className="flex-1 min-h-0 w-full flex items-center justify-center">
+        <section className="iphone">
+          <div className="screen">
+            {iosDevice ? (
+              <ProjectionCanvas
+                device={iosDevice}
+                useMjpegStream={false}
+                zoom={zoom}
+                setZoom={setZoom}
+                className="w-full h-full"
+              />
+            ) : (
+              <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '24px', textAlign: 'center', color: '#a1a1aa' }}>
+                <span style={{ fontSize: '13px', fontWeight: 700, color: '#f4f4f5' }}>Conecta tu iPhone por USB o AirPlay</span>
+                <span style={{ fontSize: '11px' }}>Al conectar por USB verás la pantalla interactiva aquí mismo. Para 60 FPS en iOS 26 usa AirPlay → ANDRO-IOS [PC].</span>
+                <div className="dynamicIsland pointer-events-none"><div className="camera" /></div>
+              </div>
+            )}
+          </div>
+        </section>
+      </div>
 
       {iosDevice && (
-        <div className="flex items-center gap-2 rounded-lg border border-border bg-surface-card px-3 py-2 shadow-sm">
-          <Button size="sm" variant="secondary" icon={<ArrowLeft size={13} />} onClick={() => { void sendKey('KEYCODE_BACK'); }}>Atrás</Button>
-          <Button size="sm" variant="secondary" icon={<Home size={13} />} onClick={() => { void sendKey('KEYCODE_HOME'); }}>Inicio</Button>
-          <Button size="sm" variant="secondary" icon={<Layers size={13} />} onClick={() => { void sendKey('KEYCODE_APP_SWITCH'); }}>Apps</Button>
-          <Button size="sm" variant="secondary" icon={<Power size={13} />} onClick={() => { void sendKey('KEYCODE_POWER'); }}>Bloqueo</Button>
+        <div className="shrink-0 flex flex-wrap items-center justify-center gap-1.5 rounded-lg border border-border bg-surface-card px-2.5 py-1.5 shadow-sm">
+          <Button size="sm" variant="secondary" icon={<ArrowLeft size={13} />} onClick={() => { void sendAction({ action: 'keyevent', keycode: 'KEYCODE_BACK' }); }}>Atrás</Button>
+          <Button size="sm" variant="secondary" icon={<Home size={13} />} onClick={() => { void sendAction({ action: 'keyevent', keycode: 'KEYCODE_HOME' }); }}>Inicio</Button>
+          <Button size="sm" variant="secondary" icon={<Layers size={13} />} onClick={() => { void sendAction({ action: 'keyevent', keycode: 'KEYCODE_APP_SWITCH' }); }}>Apps</Button>
+          <Button size="sm" variant="secondary" icon={<Power size={13} />} onClick={() => { void sendAction({ action: 'keyevent', keycode: 'KEYCODE_POWER' }); }}>Bloqueo</Button>
+          <Button size="sm" variant="secondary" icon={<Volume1 size={13} />} onClick={() => { void sendAction({ action: 'keyevent', keycode: 'KEYCODE_VOLUME_DOWN' }); }}>Vol -</Button>
+          <Button size="sm" variant="secondary" icon={<Volume2 size={13} />} onClick={() => { void sendAction({ action: 'keyevent', keycode: 'KEYCODE_VOLUME_UP' }); }}>Vol +</Button>
+          <Button size="sm" variant="secondary" icon={<ClipboardPaste size={13} />} onClick={() => { void pasteClipboard(); }}>Pegar</Button>
+          <Button size="sm" variant="secondary" icon={<Camera size={13} />} onClick={() => { void sendAction({ action: 'screenshot' }); setUsbMessage('Captura guardada en Capturas'); }}>Captura</Button>
         </div>
       )}
     </main>

@@ -113,7 +113,7 @@ export const DeviceInfoPanel: React.FC<DeviceInfoPanelProps> = (props) => {
   const isIos = device.platform === 'ios' || device.serial?.startsWith('airplay-') || device.serial?.startsWith('apple-');
 
   return (
-    <div className="p-3 space-y-3 relative">
+    <div className="p-2 space-y-2 relative">
       {toast && (
         <div className="sticky top-2 z-30 flex items-center justify-center animate-in fade-in slide-in-from-top-1 duration-150">
           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900/95 border border-zinc-700 text-zinc-200 text-xs font-medium shadow-xl backdrop-blur-md">

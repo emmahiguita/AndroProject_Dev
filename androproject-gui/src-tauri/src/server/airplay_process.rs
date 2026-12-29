@@ -84,10 +84,17 @@ pub async fn action(action: &str) -> Value {
 async fn fix_windows_network() -> Value {
     #[cfg(target_os = "windows")]
     {
-        let ps = "Set-NetConnectionProfile -InterfaceAlias 'Wi-Fi' -NetworkCategory Private -ErrorAction SilentlyContinue; \
-                  New-NetFirewallRule -DisplayName 'ANDRO-IOS AirPlay mDNS' -Direction Inbound -Protocol UDP -LocalPort 5353 -Action Allow -Profile Private,Public -ErrorAction SilentlyContinue | Out-Null; \
-                  New-NetFirewallRule -DisplayName 'ANDRO-IOS AirPlay TCP 7000-7002' -Direction Inbound -Protocol TCP -LocalPort 7000-7002 -Action Allow -Profile Private,Public -ErrorAction SilentlyContinue | Out-Null; \
-                  New-NetFirewallRule -DisplayName 'ANDRO-IOS AirPlay UDP 7000-7002' -Direction Inbound -Protocol UDP -LocalPort 7000-7002 -Action Allow -Profile Private,Public -ErrorAction SilentlyContinue | Out-Null";
+        let ux_prog = receiver_path().map(|(p, _)| p.to_string_lossy().to_string()).unwrap_or_default();
+        let prog_rule = if ux_prog.is_empty() { String::new() } else {
+            format!("New-NetFirewallRule -DisplayName 'ANDRO-IOS UxPlay App' -Direction Inbound -Program '{ux_prog}' -Action Allow -Profile Private,Public -ErrorAction SilentlyContinue | Out-Null; ")
+        };
+        let ps = format!(
+            "Set-NetConnectionProfile -InterfaceAlias 'Wi-Fi' -NetworkCategory Private -ErrorAction SilentlyContinue; \
+             {prog_rule}\
+             New-NetFirewallRule -DisplayName 'ANDRO-IOS AirPlay mDNS' -Direction Inbound -Protocol UDP -LocalPort 5353 -Action Allow -Profile Private,Public -ErrorAction SilentlyContinue | Out-Null; \
+             New-NetFirewallRule -DisplayName 'ANDRO-IOS AirPlay TCP' -Direction Inbound -Protocol TCP -LocalPort 7000-7010 -Action Allow -Profile Private,Public -ErrorAction SilentlyContinue | Out-Null; \
+             New-NetFirewallRule -DisplayName 'ANDRO-IOS AirPlay UDP' -Direction Inbound -Protocol UDP -LocalPort 6000-7010 -Action Allow -Profile Private,Public -ErrorAction SilentlyContinue | Out-Null"
+        );
         let launch = format!("Start-Process powershell.exe -Verb RunAs -WindowStyle Hidden -ArgumentList '-NoProfile','-Command',\"{}\"", ps.replace('"', "`\""));
         let mut cmd = silent_cmd("powershell.exe");
         cmd.args(["-NoProfile", "-NonInteractive", "-Command", &launch])
@@ -154,7 +161,7 @@ pub async fn action_named(action: &str, custom_name: Option<&str>) -> Value {
     let display_name = sanitize_name(raw_name);
     *CUSTOM_NAME.get_or_init(|| Mutex::new(None)).lock().await = Some(display_name.clone());
     let pin = CUSTOM_PIN.get_or_init(|| Mutex::new(None)).lock().await.clone().unwrap_or_default();
-    let mut ux_args = format!("-n {display_name} -nh -fps 30 -vs d3d11videosink -vsync no -p 7000");
+    let mut ux_args = format!("-n {display_name} -nh -fps 60 -vs d3d11videosink -vsync no -p 7000");
     if !pin.is_empty() { ux_args.push_str(&format!(" -pin {pin}")); }
     if engine == "uxplay-windows" {
         // uxplay-windows (Qt6) lee opciones separadas por espacios desde arguments.txt (sin comillas).
@@ -172,7 +179,7 @@ pub async fn action_named(action: &str, custom_name: Option<&str>) -> Value {
             match child.try_wait() {
                 Ok(None) => {
                     *guard = Some(child);
-                    json!({"success": true, "engine": engine, "fps": 30, "message": format!("AirPlay 30 FPS estable ({engine}) activo · En tu iPhone: Centro de Control → Duplicar pantalla → {display_name}")})
+                    json!({"success": true, "engine": engine, "fps": 60, "message": format!("AirPlay 60 FPS estable ({engine}) activo · En tu iPhone: Centro de Control → Duplicar pantalla → {display_name}")})
                 }
                 Ok(Some(exit)) => json!({"success": false, "error": format!("El receptor ({engine}) terminó al iniciar: {exit}")}),
                 Err(error) => json!({"success": false, "error": error.to_string()}),
