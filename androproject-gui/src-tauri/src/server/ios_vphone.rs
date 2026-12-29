@@ -76,6 +76,7 @@ pub fn status() -> Value {
         "version": ver,
         "vmReady": vm.is_some(),
         "vmPath": vm.map(|p| p.to_string_lossy().to_string()).unwrap_or_default(),
+        "running": std::net::TcpStream::connect_timeout(&std::net::SocketAddr::from(([127, 0, 0, 1], 4455)), std::time::Duration::from_millis(30)).is_ok(),
         "smpRecommended": recommended_smp(),
         "memDefault": "4G"
     })
@@ -127,6 +128,10 @@ pub async fn handle(action: &str, body: &Value) -> Value {
     match action {
         "health" => return rpc_json(vphone_vsock::http_json("GET", "/v1/health", None, 12_000).await),
         "unlock" => return rpc_json(vphone_vsock::rpc("screen.unlock", json!({}), 12_000).await),
+        "button" => {
+            let name = body["name"].as_str().unwrap_or("home").trim();
+            return rpc_json(vphone_vsock::rpc("input.button", json!({ "name": name }), 8_000).await);
+        }
         "clock" => {
             let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs_f64()).unwrap_or(0.0);
             return rpc_json(vphone_vsock::rpc("time.clock", json!({ "time": now }), 12_000).await);

@@ -745,8 +745,8 @@
     "semantic_hash": ""
   },
   "androproject-gui/src/lib/services/webcodecs-h264-player.ts": {
-    "mtime": 1795811525.7736511,
-    "ast_hash": "d2310b2a08883e22d52f75fb6a046c5b",
+    "mtime": 1798558933.2314441,
+    "ast_hash": "26ca715614292c79d0dcfc8ec467a4b7",
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/apps_native.rs": {
@@ -1370,8 +1370,8 @@
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/scrcpy_api.rs": {
-    "mtime": 1795810382.8206856,
-    "ast_hash": "879f0c0f8a7c30c734ae627e102ee431",
+    "mtime": 1798558932.3147426,
+    "ast_hash": "2a7732e0da4c9319def9ff20c44cf420",
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/scrcpy_hub.rs": {
@@ -1520,8 +1520,8 @@
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/scrcpy_transport.rs": {
-    "mtime": 1796533623.6629093,
-    "ast_hash": "7dada17678e850494573346ea2b864df",
+    "mtime": 1798558932.7433648,
+    "ast_hash": "4dc1b0675f4a1ad70929c3c023514563",
     "semantic_hash": ""
   },
   "androproject-gui/src/features/config/ConfigRows.tsx": {
@@ -1620,13 +1620,13 @@
     "semantic_hash": ""
   },
   "androproject-gui/src/features/tools/IosStudioPanel.tsx": {
-    "mtime": 1798520625.8828692,
-    "ast_hash": "2df129920c44982509f86d7a8cbbfa32",
+    "mtime": 1798558686.2538638,
+    "ast_hash": "a1d0b3dea643e21b502ca73220236a74",
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/ios_vphone.rs": {
-    "mtime": 1798557818.1327605,
-    "ast_hash": "fca1311fb98985c481260b36a62cc73b",
+    "mtime": 1798558686.1704483,
+    "ast_hash": "79c3727aa0b428094195dbef277bafb6",
     "semantic_hash": ""
   },
   "androproject-gui/src-tauri/src/server/ios_device.rs": {
@@ -1667,6 +1667,11 @@
   "androproject-gui/src-tauri/src/server/vphone_boot.rs": {
     "mtime": 1798557854.928996,
     "ast_hash": "65e4fa6111809f827e1dfe8fde6deeed",
+    "semantic_hash": ""
+  },
+  "androproject-gui/src/features/tools/VphoneQuickControls.tsx": {
+    "mtime": 1798558686.2013898,
+    "ast_hash": "0e33f5fd6fc42c3d0118d5f3dee9e03f",
     "semantic_hash": ""
   }
 }

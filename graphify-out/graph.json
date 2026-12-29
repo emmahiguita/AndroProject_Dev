@@ -2850,7 +2850,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apk_extract",
-      "community": 86,
+      "community": 141,
       "norm_label": "apk_extract.rs"
     },
     {
@@ -2860,7 +2860,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apk_extract_extraction",
-      "community": 86,
+      "community": 141,
       "norm_label": "extraction"
     },
     {
@@ -2870,7 +2870,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apk_extract_rs_pathbuf",
-      "community": 86,
+      "community": 141,
       "norm_label": "pathbuf"
     },
     {
@@ -2880,7 +2880,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apk_extract_rs_vec",
-      "community": 86,
+      "community": 141,
       "norm_label": "vec"
     },
     {
@@ -2890,7 +2890,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apk_extract_rs_drop",
-      "community": 86,
+      "community": 141,
       "norm_label": "drop"
     },
     {
@@ -2900,7 +2900,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apk_extract_extraction_drop",
-      "community": 86,
+      "community": 141,
       "norm_label": ".drop()"
     },
     {
@@ -2910,7 +2910,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apk_extract_extract",
-      "community": 86,
+      "community": 141,
       "norm_label": "extract()"
     },
     {
@@ -2920,7 +2920,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apk_extract_rs_value",
-      "community": 86,
+      "community": 141,
       "norm_label": "value"
     },
     {
@@ -3060,7 +3060,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apps_catalog",
-      "community": 36,
+      "community": 122,
       "norm_label": "apps_catalog.rs"
     },
     {
@@ -3070,7 +3070,7 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apps_catalog_friendly_name",
-      "community": 36,
+      "community": 122,
       "norm_label": "friendly_name()"
     },
     {
@@ -3080,7 +3080,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apps_catalog_rs_string",
-      "community": 36,
+      "community": 122,
       "norm_label": "string"
     },
     {
@@ -3090,7 +3090,7 @@
       "source_location": "L36",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apps_catalog_parse_pkg_set",
-      "community": 36,
+      "community": 122,
       "norm_label": "parse_pkg_set()"
     },
     {
@@ -3100,7 +3100,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apps_catalog_rs_hashset",
-      "community": 36,
+      "community": 122,
       "norm_label": "hashset"
     },
     {
@@ -3110,7 +3110,7 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apps_catalog_parse_pkg_paths",
-      "community": 36,
+      "community": 122,
       "norm_label": "parse_pkg_paths()"
     },
     {
@@ -3120,7 +3120,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apps_catalog_rs_vec",
-      "community": 36,
+      "community": 122,
       "norm_label": "vec"
     },
     {
@@ -3130,7 +3130,7 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apps_catalog_parse_launcher_set",
-      "community": 36,
+      "community": 122,
       "norm_label": "parse_launcher_set()"
     },
     {
@@ -3140,7 +3140,7 @@
       "source_location": "L67",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apps_catalog_parse_overlay_set",
-      "community": 36,
+      "community": 122,
       "norm_label": "parse_overlay_set()"
     },
     {
@@ -3150,7 +3150,7 @@
       "source_location": "L76",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apps_catalog_fetch_apk_stats",
-      "community": 36,
+      "community": 122,
       "norm_label": "fetch_apk_stats()"
     },
     {
@@ -3160,7 +3160,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apps_catalog_rs_hashmap",
-      "community": 36,
+      "community": 122,
       "norm_label": "hashmap"
     },
     {
@@ -3170,7 +3170,7 @@
       "source_location": "L103",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apps_catalog_list_apps",
-      "community": 36,
+      "community": 122,
       "norm_label": "list_apps()"
     },
     {
@@ -3180,7 +3180,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_apps_catalog_rs_value",
-      "community": 36,
+      "community": 122,
       "norm_label": "value"
     },
     {
@@ -3220,7 +3220,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_cli_api",
-      "community": 85,
+      "community": 69,
       "norm_label": "cli_api.rs"
     },
     {
@@ -3230,7 +3230,7 @@
       "source_location": "L39",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_cli_api_clamp_output",
-      "community": 85,
+      "community": 69,
       "norm_label": "clamp_output()"
     },
     {
@@ -3240,7 +3240,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_cli_api_rs_string",
-      "community": 85,
+      "community": 69,
       "norm_label": "string"
     },
     {
@@ -3250,7 +3250,7 @@
       "source_location": "L49",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_cli_api_discover",
-      "community": 85,
+      "community": 69,
       "norm_label": "discover()"
     },
     {
@@ -3260,7 +3260,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_cli_api_rs_json",
-      "community": 85,
+      "community": 69,
       "norm_label": "json"
     },
     {
@@ -3270,7 +3270,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_cli_api_rs_value",
-      "community": 85,
+      "community": 69,
       "norm_label": "value"
     },
     {
@@ -3280,7 +3280,7 @@
       "source_location": "L65",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_cli_api_execute",
-      "community": 85,
+      "community": 69,
       "norm_label": "execute()"
     },
     {
@@ -3290,7 +3290,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_cli_api_rs_statuscode",
-      "community": 85,
+      "community": 69,
       "norm_label": "statuscode"
     },
     {
@@ -3300,7 +3300,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_developer_actions",
-      "community": 36,
+      "community": 116,
       "norm_label": "developer_actions.rs"
     },
     {
@@ -3310,7 +3310,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_developer_actions_status",
-      "community": 36,
+      "community": 116,
       "norm_label": "status()"
     },
     {
@@ -3320,7 +3320,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_developer_actions_rs_value",
-      "community": 36,
+      "community": 116,
       "norm_label": "value"
     },
     {
@@ -3330,7 +3330,7 @@
       "source_location": "L65",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_developer_actions_apply",
-      "community": 36,
+      "community": 116,
       "norm_label": "apply()"
     },
     {
@@ -3480,7 +3480,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_diagnostics",
-      "community": 36,
+      "community": 116,
       "norm_label": "diagnostics.rs"
     },
     {
@@ -3490,7 +3490,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_diagnostics_read",
-      "community": 36,
+      "community": 116,
       "norm_label": "read()"
     },
     {
@@ -3500,7 +3500,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_diagnostics_rs_value",
-      "community": 36,
+      "community": 116,
       "norm_label": "value"
     },
     {
@@ -3510,7 +3510,7 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_diagnostics_foreground",
-      "community": 36,
+      "community": 116,
       "norm_label": "foreground()"
     },
     {
@@ -4120,7 +4120,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_flasher_actions",
-      "community": 63,
+      "community": 91,
       "norm_label": "flasher_actions.rs"
     },
     {
@@ -4130,7 +4130,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_flasher_actions_info",
-      "community": 63,
+      "community": 91,
       "norm_label": "info()"
     },
     {
@@ -4140,7 +4140,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_flasher_actions_rs_value",
-      "community": 63,
+      "community": 91,
       "norm_label": "value"
     },
     {
@@ -4150,7 +4150,7 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_flasher_actions_run",
-      "community": 63,
+      "community": 91,
       "norm_label": "run()"
     },
     {
@@ -4957,7 +4957,7 @@
       "label": "rpc_json()",
       "file_type": "code",
       "source_file": "androproject-gui/src-tauri/src/server/ios_vphone.rs",
-      "source_location": "L84",
+      "source_location": "L85",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_ios_vphone_rpc_json",
       "community": 66,
@@ -4987,7 +4987,7 @@
       "label": "handle()",
       "file_type": "code",
       "source_file": "androproject-gui/src-tauri/src/server/ios_vphone.rs",
-      "source_location": "L92",
+      "source_location": "L93",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_ios_vphone_handle",
       "community": 66,
@@ -5340,7 +5340,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_optimizer_actions",
-      "community": 36,
+      "community": 116,
       "norm_label": "optimizer_actions.rs"
     },
     {
@@ -5350,7 +5350,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_optimizer_actions_read",
-      "community": 36,
+      "community": 116,
       "norm_label": "read()"
     },
     {
@@ -5360,7 +5360,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_optimizer_actions_rs_value",
-      "community": 36,
+      "community": 116,
       "norm_label": "value"
     },
     {
@@ -5370,7 +5370,7 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_optimizer_actions_run_maintenance",
-      "community": 36,
+      "community": 116,
       "norm_label": "run_maintenance()"
     },
     {
@@ -5380,7 +5380,7 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_optimizer_actions_apply_perf_profile",
-      "community": 36,
+      "community": 116,
       "norm_label": "apply_perf_profile()"
     },
     {
@@ -5390,7 +5390,7 @@
       "source_location": "L88",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_optimizer_actions_apply",
-      "community": 36,
+      "community": 116,
       "norm_label": "apply()"
     },
     {
@@ -5570,7 +5570,7 @@
       "source_location": "L119",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_paths_silent_cmd",
-      "community": 63,
+      "community": 91,
       "norm_label": "silent_cmd()"
     },
     {
@@ -5580,7 +5580,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_paths_rs_asref",
-      "community": 63,
+      "community": 91,
       "norm_label": "asref"
     },
     {
@@ -5590,7 +5590,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_paths_rs_osstr",
-      "community": 63,
+      "community": 91,
       "norm_label": "osstr"
     },
     {
@@ -5620,7 +5620,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_paths_rs_string",
-      "community": 86,
+      "community": 29,
       "norm_label": "string"
     },
     {
@@ -5630,7 +5630,7 @@
       "source_location": "L143",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_paths_adb_shell",
-      "community": 36,
+      "community": 116,
       "norm_label": "adb_shell()"
     },
     {
@@ -6790,7 +6790,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_telemetry",
-      "community": 36,
+      "community": 148,
       "norm_label": "telemetry.rs"
     },
     {
@@ -6800,7 +6800,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_telemetry_fetch_telemetry",
-      "community": 36,
+      "community": 148,
       "norm_label": "fetch_telemetry()"
     },
     {
@@ -6810,7 +6810,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_telemetry_rs_value",
-      "community": 36,
+      "community": 148,
       "norm_label": "value"
     },
     {
@@ -6820,7 +6820,7 @@
       "source_location": "L87",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_telemetry_cpu_percent",
-      "community": 36,
+      "community": 148,
       "norm_label": "cpu_percent()"
     },
     {
@@ -6830,7 +6830,7 @@
       "source_location": "",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_telemetry_rs_option",
-      "community": 36,
+      "community": 148,
       "norm_label": "option"
     },
     {
@@ -6840,7 +6840,7 @@
       "source_location": "L106",
       "_origin": "ast",
       "id": "androproject_gui_src_tauri_src_server_telemetry_cpu_uses_measured_ticks_and_preserves_missing_samples",
-      "community": 36,
+      "community": 148,
       "norm_label": "cpu_uses_measured_ticks_and_preserves_missing_samples()"
     },
     {
@@ -8180,7 +8180,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_app_ios_mirror_page",
-      "community": 1,
+      "community": 79,
       "norm_label": "page.tsx"
     },
     {
@@ -8190,7 +8190,7 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "androproject_gui_src_app_ios_mirror_page_iosmirrorpage",
-      "community": 1,
+      "community": 79,
       "norm_label": "iosmirrorpage()"
     },
     {
@@ -8330,7 +8330,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "androproject_gui_src_components_themeprovider_useapptheme",
-      "community": 51,
+      "community": 138,
       "norm_label": "useapptheme()"
     },
     {
@@ -8400,7 +8400,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_components_viewshell",
-      "community": 38,
+      "community": 94,
       "norm_label": "viewshell.tsx"
     },
     {
@@ -8410,7 +8410,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "androproject_gui_src_components_viewshell_viewshellprops",
-      "community": 38,
+      "community": 120,
       "norm_label": "viewshellprops"
     },
     {
@@ -8420,7 +8420,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "androproject_gui_src_components_viewshell_viewshell",
-      "community": 38,
+      "community": 94,
       "norm_label": "viewshell()"
     },
     {
@@ -8430,7 +8430,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_a30wifiradio",
-      "community": 51,
+      "community": 144,
       "norm_label": "a30wifiradio.tsx"
     },
     {
@@ -8440,7 +8440,7 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_a30wifiradio_radiostate",
-      "community": 51,
+      "community": 144,
       "norm_label": "radiostate"
     },
     {
@@ -8450,7 +8450,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_a30wifiradio_a30wifiradioprops",
-      "community": 51,
+      "community": 144,
       "norm_label": "a30wifiradioprops"
     },
     {
@@ -8460,7 +8460,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_a30wifiradio_postaction",
-      "community": 51,
+      "community": 144,
       "norm_label": "postaction()"
     },
     {
@@ -8470,7 +8470,7 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_a30wifiradio_readsaved",
-      "community": 51,
+      "community": 144,
       "norm_label": "readsaved()"
     },
     {
@@ -8480,7 +8480,7 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_a30wifiradio_a30wifiradio",
-      "community": 51,
+      "community": 144,
       "norm_label": "a30wifiradio()"
     },
     {
@@ -8490,7 +8490,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_appshell",
-      "community": 51,
+      "community": 139,
       "norm_label": "appshell.tsx"
     },
     {
@@ -8500,7 +8500,7 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_appshell_appshellprops",
-      "community": 51,
+      "community": 142,
       "norm_label": "appshellprops"
     },
     {
@@ -8510,7 +8510,7 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_appshell_appshell",
-      "community": 51,
+      "community": 139,
       "norm_label": "appshell()"
     },
     {
@@ -8520,7 +8520,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_autodetectiontoast",
-      "community": 106,
+      "community": 139,
       "norm_label": "autodetectiontoast.tsx"
     },
     {
@@ -8530,7 +8530,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_autodetectiontoast_autodetectiontoastprops",
-      "community": 106,
+      "community": 139,
       "norm_label": "autodetectiontoastprops"
     },
     {
@@ -8540,7 +8540,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_autodetectiontoast_autodetectiontoast",
-      "community": 106,
+      "community": 139,
       "norm_label": "autodetectiontoast()"
     },
     {
@@ -8550,7 +8550,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_deviceframe",
-      "community": 79,
+      "community": 128,
       "norm_label": "deviceframe.tsx"
     },
     {
@@ -8560,7 +8560,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_deviceframe_key_to_android",
-      "community": 79,
+      "community": 128,
       "norm_label": "key_to_android"
     },
     {
@@ -8570,7 +8570,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_deviceframe_deviceframeprops",
-      "community": 79,
+      "community": 128,
       "norm_label": "deviceframeprops"
     },
     {
@@ -8590,7 +8590,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_deviceframeheader",
-      "community": 79,
+      "community": 128,
       "norm_label": "deviceframeheader.tsx"
     },
     {
@@ -8600,7 +8600,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_deviceframeheader_deviceframeheaderprops",
-      "community": 79,
+      "community": 128,
       "norm_label": "deviceframeheaderprops"
     },
     {
@@ -8610,7 +8610,7 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_deviceframeheader_fmttime",
-      "community": 79,
+      "community": 128,
       "norm_label": "fmttime()"
     },
     {
@@ -8620,7 +8620,7 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_deviceframeheader_deviceframeheader",
-      "community": 79,
+      "community": 128,
       "norm_label": "deviceframeheader()"
     },
     {
@@ -8630,7 +8630,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_devicemanagerdropdown",
-      "community": 51,
+      "community": 138,
       "norm_label": "devicemanagerdropdown.tsx"
     },
     {
@@ -8640,7 +8640,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_devicemanagerdropdown_devicemanagerdropdownprops",
-      "community": 51,
+      "community": 138,
       "norm_label": "devicemanagerdropdownprops"
     },
     {
@@ -8650,7 +8650,7 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_devicemanagerdropdown_devicemanagerdropdown",
-      "community": 51,
+      "community": 138,
       "norm_label": "devicemanagerdropdown()"
     },
     {
@@ -8660,7 +8660,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_devicenavcontrols",
-      "community": 79,
+      "community": 128,
       "norm_label": "devicenavcontrols.tsx"
     },
     {
@@ -8670,7 +8670,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_devicenavcontrols_devicenavcontrolsprops",
-      "community": 79,
+      "community": 128,
       "norm_label": "devicenavcontrolsprops"
     },
     {
@@ -8680,7 +8680,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_devicenavcontrols_devicenavcontrols",
-      "community": 79,
+      "community": 128,
       "norm_label": "devicenavcontrols()"
     },
     {
@@ -8690,7 +8690,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_header",
-      "community": 51,
+      "community": 138,
       "norm_label": "header.tsx"
     },
     {
@@ -8700,7 +8700,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_header_headerprops",
-      "community": 51,
+      "community": 138,
       "norm_label": "headerprops"
     },
     {
@@ -8710,7 +8710,7 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_header_header",
-      "community": 51,
+      "community": 138,
       "norm_label": "header()"
     },
     {
@@ -8720,7 +8720,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_sidebar",
-      "community": 51,
+      "community": 120,
       "norm_label": "sidebar.tsx"
     },
     {
@@ -8730,7 +8730,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_sidebar_sidebarprops",
-      "community": 51,
+      "community": 120,
       "norm_label": "sidebarprops"
     },
     {
@@ -8740,7 +8740,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_sidebar_navitemdef",
-      "community": 51,
+      "community": 120,
       "norm_label": "navitemdef"
     },
     {
@@ -8750,7 +8750,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_sidebar_groups",
-      "community": 51,
+      "community": 120,
       "norm_label": "groups"
     },
     {
@@ -8760,7 +8760,7 @@
       "source_location": "L62",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_sidebar_sidebar",
-      "community": 51,
+      "community": 120,
       "norm_label": "sidebar()"
     },
     {
@@ -8770,7 +8770,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_wirelessconnectmodal",
-      "community": 51,
+      "community": 139,
       "norm_label": "wirelessconnectmodal.tsx"
     },
     {
@@ -8780,7 +8780,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_wirelessconnectmodal_wirelessconnectmodalprops",
-      "community": 51,
+      "community": 139,
       "norm_label": "wirelessconnectmodalprops"
     },
     {
@@ -8790,7 +8790,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_wirelessconnectmodal_wirelessconnectmodal",
-      "community": 51,
+      "community": 139,
       "norm_label": "wirelessconnectmodal()"
     },
     {
@@ -8800,7 +8800,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_usestreamtracker",
-      "community": 51,
+      "community": 120,
       "norm_label": "usestreamtracker.ts"
     },
     {
@@ -8810,7 +8810,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_usestreamtracker_usestreamtrackerprops",
-      "community": 106,
+      "community": 120,
       "norm_label": "usestreamtrackerprops"
     },
     {
@@ -8820,7 +8820,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "androproject_gui_src_components_layout_usestreamtracker_usestreamtracker",
-      "community": 51,
+      "community": 139,
       "norm_label": "usestreamtracker()"
     },
     {
@@ -8830,7 +8830,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_components_projection_airplaystudiocard",
-      "community": 1,
+      "community": 79,
       "norm_label": "airplaystudiocard.tsx"
     },
     {
@@ -8840,7 +8840,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "androproject_gui_src_components_projection_airplaystudiocard_airplaystudiocard",
-      "community": 1,
+      "community": 79,
       "norm_label": "airplaystudiocard()"
     },
     {
@@ -8850,7 +8850,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_components_projection_deviceinfopanel",
-      "community": 5,
+      "community": 1,
       "norm_label": "deviceinfopanel.tsx"
     },
     {
@@ -8860,7 +8860,7 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "androproject_gui_src_components_projection_deviceinfopanel_deviceinfopanelprops",
-      "community": 5,
+      "community": 1,
       "norm_label": "deviceinfopanelprops"
     },
     {
@@ -8870,7 +8870,7 @@
       "source_location": "L61",
       "_origin": "ast",
       "id": "androproject_gui_src_components_projection_deviceinfopanel_deviceinfopanel",
-      "community": 5,
+      "community": 1,
       "norm_label": "deviceinfopanel()"
     },
     {
@@ -8880,7 +8880,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_components_projection_deviceinfoprimitives",
-      "community": 5,
+      "community": 1,
       "norm_label": "deviceinfoprimitives.tsx"
     },
     {
@@ -8890,7 +8890,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "androproject_gui_src_components_projection_deviceinfoprimitives_togglerow",
-      "community": 5,
+      "community": 1,
       "norm_label": "togglerow()"
     },
     {
@@ -8900,7 +8900,7 @@
       "source_location": "L62",
       "_origin": "ast",
       "id": "androproject_gui_src_components_projection_deviceinfoprimitives_toolbutton",
-      "community": 5,
+      "community": 1,
       "norm_label": "toolbutton()"
     },
     {
@@ -9200,7 +9200,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_components_projection_projectiontoolbar",
-      "community": 5,
+      "community": 149,
       "norm_label": "projectiontoolbar.tsx"
     },
     {
@@ -9210,7 +9210,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "androproject_gui_src_components_projection_projectiontoolbar_projectiontoolbarprops",
-      "community": 5,
+      "community": 149,
       "norm_label": "projectiontoolbarprops"
     },
     {
@@ -9220,7 +9220,7 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "androproject_gui_src_components_projection_projectiontoolbar_fmttime",
-      "community": 5,
+      "community": 149,
       "norm_label": "fmttime()"
     },
     {
@@ -9230,7 +9230,7 @@
       "source_location": "L42",
       "_origin": "ast",
       "id": "androproject_gui_src_components_projection_projectiontoolbar_projectiontoolbar",
-      "community": 5,
+      "community": 149,
       "norm_label": "projectiontoolbar()"
     },
     {
@@ -9240,7 +9240,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_components_projection_projectiontoolscard",
-      "community": 5,
+      "community": 1,
       "norm_label": "projectiontoolscard.tsx"
     },
     {
@@ -9250,7 +9250,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "androproject_gui_src_components_projection_projectiontoolscard_projectiontoolscardprops",
-      "community": 5,
+      "community": 1,
       "norm_label": "projectiontoolscardprops"
     },
     {
@@ -9260,7 +9260,7 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "androproject_gui_src_components_projection_projectiontoolscard_formattime",
-      "community": 5,
+      "community": 1,
       "norm_label": "formattime()"
     },
     {
@@ -9270,7 +9270,7 @@
       "source_location": "L58",
       "_origin": "ast",
       "id": "androproject_gui_src_components_projection_projectiontoolscard_projectiontoolscard",
-      "community": 5,
+      "community": 1,
       "norm_label": "projectiontoolscard()"
     },
     {
@@ -9310,7 +9310,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_components_projection_visionnanostudiocard",
-      "community": 5,
+      "community": 1,
       "norm_label": "visionnanostudiocard.tsx"
     },
     {
@@ -9320,7 +9320,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "androproject_gui_src_components_projection_visionnanostudiocard_visionnanostudiocardprops",
-      "community": 5,
+      "community": 1,
       "norm_label": "visionnanostudiocardprops"
     },
     {
@@ -9330,7 +9330,7 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "androproject_gui_src_components_projection_visionnanostudiocard_visionnanostudiocard",
-      "community": 5,
+      "community": 1,
       "norm_label": "visionnanostudiocard()"
     },
     {
@@ -9610,7 +9610,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_components_ui_badge",
-      "community": 10,
+      "community": 85,
       "norm_label": "badge.tsx"
     },
     {
@@ -9620,7 +9620,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "androproject_gui_src_components_ui_badge_badgetone",
-      "community": 10,
+      "community": 85,
       "norm_label": "badgetone"
     },
     {
@@ -9630,7 +9630,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "androproject_gui_src_components_ui_badge_badgesize",
-      "community": 10,
+      "community": 85,
       "norm_label": "badgesize"
     },
     {
@@ -9640,7 +9640,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "androproject_gui_src_components_ui_badge_badgeprops",
-      "community": 10,
+      "community": 85,
       "norm_label": "badgeprops"
     },
     {
@@ -9650,7 +9650,7 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "androproject_gui_src_components_ui_badge_toneclasses",
-      "community": 10,
+      "community": 85,
       "norm_label": "toneclasses"
     },
     {
@@ -9660,7 +9660,7 @@
       "source_location": "L36",
       "_origin": "ast",
       "id": "androproject_gui_src_components_ui_badge_sizeclasses",
-      "community": 10,
+      "community": 85,
       "norm_label": "sizeclasses"
     },
     {
@@ -9890,7 +9890,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_components_ui_input",
-      "community": 10,
+      "community": 85,
       "norm_label": "input.tsx"
     },
     {
@@ -9900,7 +9900,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "androproject_gui_src_components_ui_input_inputprops",
-      "community": 10,
+      "community": 85,
       "norm_label": "inputprops"
     },
     {
@@ -9910,7 +9910,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "androproject_gui_src_components_ui_input_input",
-      "community": 10,
+      "community": 85,
       "norm_label": "input()"
     },
     {
@@ -9950,7 +9950,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_components_ui_dashboard_components",
-      "community": 116,
+      "community": 124,
       "norm_label": "dashboard-components.tsx"
     },
     {
@@ -9960,7 +9960,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "androproject_gui_src_components_ui_dashboard_components_themeprops",
-      "community": 116,
+      "community": 124,
       "norm_label": "themeprops"
     },
     {
@@ -9970,7 +9970,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "androproject_gui_src_components_ui_dashboard_components_quickactionprops",
-      "community": 116,
+      "community": 124,
       "norm_label": "quickactionprops"
     },
     {
@@ -9980,7 +9980,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "androproject_gui_src_components_ui_dashboard_components_quickaction",
-      "community": 116,
+      "community": 124,
       "norm_label": "quickaction()"
     },
     {
@@ -10150,7 +10150,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "androproject_gui_src_features_dashboardview_dashboardviewprops",
-      "community": 38,
+      "community": 120,
       "norm_label": "dashboardviewprops"
     },
     {
@@ -10170,7 +10170,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_features_flasherview",
-      "community": 106,
+      "community": 84,
       "norm_label": "flasherview.tsx"
     },
     {
@@ -10200,7 +10200,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_features_optimizerview",
-      "community": 124,
+      "community": 10,
       "norm_label": "optimizerview.tsx"
     },
     {
@@ -10280,7 +10280,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_features_apps_appinstallerpanel",
-      "community": 124,
+      "community": 73,
       "norm_label": "appinstallerpanel.tsx"
     },
     {
@@ -10290,7 +10290,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "androproject_gui_src_features_apps_appinstallerpanel_appinstallerpanelprops",
-      "community": 124,
+      "community": 73,
       "norm_label": "appinstallerpanelprops"
     },
     {
@@ -10300,7 +10300,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "androproject_gui_src_features_apps_appinstallerpanel_appinstallerpanel",
-      "community": 124,
+      "community": 73,
       "norm_label": "appinstallerpanel()"
     },
     {
@@ -11060,7 +11060,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_features_flasher_flasherbootloaderpanel",
-      "community": 106,
+      "community": 84,
       "norm_label": "flasherbootloaderpanel.tsx"
     },
     {
@@ -11070,7 +11070,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "androproject_gui_src_features_flasher_flasherbootloaderpanel_flasherbootloaderpanelprops",
-      "community": 106,
+      "community": 84,
       "norm_label": "flasherbootloaderpanelprops"
     },
     {
@@ -11080,7 +11080,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "androproject_gui_src_features_flasher_flasherbootloaderpanel_flasherbootloaderpanel",
-      "community": 106,
+      "community": 84,
       "norm_label": "flasherbootloaderpanel()"
     },
     {
@@ -11130,7 +11130,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_features_flasher_flasherlivemonitor",
-      "community": 10,
+      "community": 84,
       "norm_label": "flasherlivemonitor.tsx"
     },
     {
@@ -11140,7 +11140,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "androproject_gui_src_features_flasher_flasherlivemonitor_flasherlivemonitorprops",
-      "community": 10,
+      "community": 84,
       "norm_label": "flasherlivemonitorprops"
     },
     {
@@ -11150,7 +11150,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "androproject_gui_src_features_flasher_flasherlivemonitor_flasherlivemonitor",
-      "community": 106,
+      "community": 84,
       "norm_label": "flasherlivemonitor()"
     },
     {
@@ -11240,7 +11240,7 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "androproject_gui_src_features_optimizer_developeroptionspanel_developeroptionspanel",
-      "community": 124,
+      "community": 10,
       "norm_label": "developeroptionspanel()"
     },
     {
@@ -11280,7 +11280,7 @@
       "source_location": "L39",
       "_origin": "ast",
       "id": "androproject_gui_src_features_optimizer_gpudriverpanel_gpudriverpanel",
-      "community": 124,
+      "community": 10,
       "norm_label": "gpudriverpanel()"
     },
     {
@@ -11290,7 +11290,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_features_optimizer_optimizernetworkaudiopanel",
-      "community": 124,
+      "community": 10,
       "norm_label": "optimizernetworkaudiopanel.tsx"
     },
     {
@@ -11300,7 +11300,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "androproject_gui_src_features_optimizer_optimizernetworkaudiopanel_optimizernetworkaudiopanelprops",
-      "community": 124,
+      "community": 10,
       "norm_label": "optimizernetworkaudiopanelprops"
     },
     {
@@ -11310,7 +11310,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "androproject_gui_src_features_optimizer_optimizernetworkaudiopanel_optimizernetworkaudiopanel",
-      "community": 124,
+      "community": 10,
       "norm_label": "optimizernetworkaudiopanel()"
     },
     {
@@ -11380,7 +11380,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_features_security_types",
-      "community": 73,
+      "community": 85,
       "norm_label": "security-types.ts"
     },
     {
@@ -11390,7 +11390,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "androproject_gui_src_features_security_types_windowsusbentry",
-      "community": 73,
+      "community": 85,
       "norm_label": "windowsusbentry"
     },
     {
@@ -11400,7 +11400,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "androproject_gui_src_features_security_types_driverscanreport",
-      "community": 73,
+      "community": 85,
       "norm_label": "driverscanreport"
     },
     {
@@ -11410,7 +11410,7 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "androproject_gui_src_features_security_types_spywarefinding",
-      "community": 73,
+      "community": 85,
       "norm_label": "spywarefinding"
     },
     {
@@ -11420,7 +11420,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_features_tools_drivermanagerpanel",
-      "community": 10,
+      "community": 85,
       "norm_label": "drivermanagerpanel.tsx"
     },
     {
@@ -11430,7 +11430,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "androproject_gui_src_features_tools_drivermanagerpanel_drivermanagerpanelprops",
-      "community": 10,
+      "community": 85,
       "norm_label": "drivermanagerpanelprops"
     },
     {
@@ -11450,28 +11450,68 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_features_tools_iosstudiopanel",
-      "community": 124,
+      "community": 146,
       "norm_label": "iosstudiopanel.tsx"
     },
     {
       "label": "IosStudioState",
       "file_type": "code",
       "source_file": "androproject-gui/src/features/tools/IosStudioPanel.tsx",
-      "source_location": "L21",
+      "source_location": "L22",
       "_origin": "ast",
       "id": "androproject_gui_src_features_tools_iosstudiopanel_iosstudiostate",
-      "community": 124,
+      "community": 146,
       "norm_label": "iosstudiostate"
     },
     {
       "label": "IosStudioPanel()",
       "file_type": "code",
       "source_file": "androproject-gui/src/features/tools/IosStudioPanel.tsx",
-      "source_location": "L29",
+      "source_location": "L30",
       "_origin": "ast",
       "id": "androproject_gui_src_features_tools_iosstudiopanel_iosstudiopanel",
       "community": 124,
       "norm_label": "iosstudiopanel()"
+    },
+    {
+      "label": "VphoneQuickControls.tsx",
+      "file_type": "code",
+      "source_file": "androproject-gui/src/features/tools/VphoneQuickControls.tsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "androproject_gui_src_features_tools_vphonequickcontrols",
+      "community": 146,
+      "norm_label": "vphonequickcontrols.tsx"
+    },
+    {
+      "label": "VphoneState",
+      "file_type": "code",
+      "source_file": "androproject-gui/src/features/tools/VphoneQuickControls.tsx",
+      "source_location": "L17",
+      "_origin": "ast",
+      "id": "androproject_gui_src_features_tools_vphonequickcontrols_vphonestate",
+      "community": 146,
+      "norm_label": "vphonestate"
+    },
+    {
+      "label": "Props",
+      "file_type": "code",
+      "source_file": "androproject-gui/src/features/tools/VphoneQuickControls.tsx",
+      "source_location": "L24",
+      "_origin": "ast",
+      "id": "androproject_gui_src_features_tools_vphonequickcontrols_props",
+      "community": 146,
+      "norm_label": "props"
+    },
+    {
+      "label": "VphoneQuickControls()",
+      "file_type": "code",
+      "source_file": "androproject-gui/src/features/tools/VphoneQuickControls.tsx",
+      "source_location": "L38",
+      "_origin": "ast",
+      "id": "androproject_gui_src_features_tools_vphonequickcontrols_vphonequickcontrols",
+      "community": 146,
+      "norm_label": "vphonequickcontrols()"
     },
     {
       "label": "types.ts",
@@ -11510,7 +11550,7 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "androproject_gui_src_features_types_airplayserverstatus",
-      "community": 1,
+      "community": 79,
       "norm_label": "airplayserverstatus"
     },
     {
@@ -11520,7 +11560,7 @@
       "source_location": "L70",
       "_origin": "ast",
       "id": "androproject_gui_src_features_types_systemlogs",
-      "community": 51,
+      "community": 142,
       "norm_label": "systemlogs"
     },
     {
@@ -11530,7 +11570,7 @@
       "source_location": "L77",
       "_origin": "ast",
       "id": "androproject_gui_src_features_types_navsection",
-      "community": 38,
+      "community": 120,
       "norm_label": "navsection"
     },
     {
@@ -11630,7 +11670,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_adbstorage",
-      "community": 51,
+      "community": 140,
       "norm_label": "adbstorage.ts"
     },
     {
@@ -11640,7 +11680,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_adbstorage_registereddevice",
-      "community": 51,
+      "community": 138,
       "norm_label": "registereddevice"
     },
     {
@@ -11650,7 +11690,7 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_adbstorage_adbdevice",
-      "community": 51,
+      "community": 140,
       "norm_label": "adbdevice"
     },
     {
@@ -11660,7 +11700,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_adbstorage_adbstatusresponse",
-      "community": 51,
+      "community": 140,
       "norm_label": "adbstatusresponse"
     },
     {
@@ -11670,7 +11710,7 @@
       "source_location": "L39",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_adbstorage_loadregistereddevices",
-      "community": 51,
+      "community": 140,
       "norm_label": "loadregistereddevices()"
     },
     {
@@ -11680,7 +11720,7 @@
       "source_location": "L49",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_adbstorage_saveregistereddevices",
-      "community": 51,
+      "community": 140,
       "norm_label": "saveregistereddevices()"
     },
     {
@@ -11690,7 +11730,7 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_adbstorage_postadbaction",
-      "community": 51,
+      "community": 140,
       "norm_label": "postadbaction()"
     },
     {
@@ -11820,7 +11860,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_useadbconnection",
-      "community": 51,
+      "community": 140,
       "norm_label": "useadbconnection.ts"
     },
     {
@@ -11830,7 +11870,7 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_useadbconnection_useadbconnection",
-      "community": 51,
+      "community": 140,
       "norm_label": "useadbconnection()"
     },
     {
@@ -11840,7 +11880,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_useairplayserver",
-      "community": 1,
+      "community": 79,
       "norm_label": "useairplayserver.ts"
     },
     {
@@ -11850,7 +11890,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_useairplayserver_useairplayserver",
-      "community": 1,
+      "community": 79,
       "norm_label": "useairplayserver()"
     },
     {
@@ -11980,7 +12020,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_useprojection",
-      "community": 5,
+      "community": 1,
       "norm_label": "useprojection.ts"
     },
     {
@@ -12000,7 +12040,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_useprojectionactions",
-      "community": 5,
+      "community": 150,
       "norm_label": "useprojectionactions.ts"
     },
     {
@@ -12010,7 +12050,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_useprojectionactions_runfn",
-      "community": 5,
+      "community": 150,
       "norm_label": "runfn"
     },
     {
@@ -12020,7 +12060,7 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_useprojectionactions_useprojectionactions",
-      "community": 5,
+      "community": 150,
       "norm_label": "useprojectionactions()"
     },
     {
@@ -12030,7 +12070,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_useprojectiontypes",
-      "community": 5,
+      "community": 1,
       "norm_label": "useprojectiontypes.ts"
     },
     {
@@ -12040,7 +12080,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_useprojectiontypes_scrcpyoptions",
-      "community": 5,
+      "community": 1,
       "norm_label": "scrcpyoptions"
     },
     {
@@ -12050,7 +12090,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_useprojectiontypes_recordactionresult",
-      "community": 5,
+      "community": 1,
       "norm_label": "recordactionresult"
     },
     {
@@ -12060,7 +12100,7 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_useprojectiontypes_useprojectionreturn",
-      "community": 5,
+      "community": 1,
       "norm_label": "useprojectionreturn"
     },
     {
@@ -12070,7 +12110,7 @@
       "source_location": "L72",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_useprojectiontypes_default_scrcpy_options",
-      "community": 5,
+      "community": 1,
       "norm_label": "default_scrcpy_options"
     },
     {
@@ -12080,7 +12120,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_userescuesync",
-      "community": 51,
+      "community": 147,
       "norm_label": "userescuesync.ts"
     },
     {
@@ -12090,7 +12130,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_userescuesync_rescuesyncconfig",
-      "community": 51,
+      "community": 138,
       "norm_label": "rescuesyncconfig"
     },
     {
@@ -12100,7 +12140,7 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_userescuesync_rescuesyncstatus",
-      "community": 51,
+      "community": 138,
       "norm_label": "rescuesyncstatus"
     },
     {
@@ -12110,7 +12150,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_userescuesync_default_config",
-      "community": 51,
+      "community": 147,
       "norm_label": "default_config"
     },
     {
@@ -12120,7 +12160,7 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_userescuesync_postaction",
-      "community": 51,
+      "community": 147,
       "norm_label": "postaction()"
     },
     {
@@ -12130,7 +12170,7 @@
       "source_location": "L36",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_userescuesync_extractip",
-      "community": 51,
+      "community": 147,
       "norm_label": "extractip()"
     },
     {
@@ -12140,7 +12180,7 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_userescuesync_loadconfig",
-      "community": 51,
+      "community": 147,
       "norm_label": "loadconfig()"
     },
     {
@@ -12150,7 +12190,7 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_userescuesync_userescuesync",
-      "community": 51,
+      "community": 147,
       "norm_label": "userescuesync()"
     },
     {
@@ -12200,7 +12240,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_usesystemlogs",
-      "community": 51,
+      "community": 142,
       "norm_label": "usesystemlogs.ts"
     },
     {
@@ -12210,7 +12250,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_usesystemlogs_systemlogtype",
-      "community": 51,
+      "community": 142,
       "norm_label": "systemlogtype"
     },
     {
@@ -12220,7 +12260,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_usesystemlogs_usesystemlogsresult",
-      "community": 51,
+      "community": 142,
       "norm_label": "usesystemlogsresult"
     },
     {
@@ -12230,7 +12270,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_usesystemlogs_createsystemlogentry",
-      "community": 51,
+      "community": 142,
       "norm_label": "createsystemlogentry()"
     },
     {
@@ -12240,7 +12280,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_usesystemlogs_usesystemlogs",
-      "community": 51,
+      "community": 142,
       "norm_label": "usesystemlogs()"
     },
     {
@@ -12270,7 +12310,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "androproject_gui_src_hooks_usetheme_usetheme",
-      "community": 124,
+      "community": 10,
       "norm_label": "usetheme()"
     },
     {
@@ -12280,7 +12320,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_lib_api_url",
-      "community": 124,
+      "community": 10,
       "norm_label": "api-url.ts"
     },
     {
@@ -12300,7 +12340,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_lib_cn",
-      "community": 10,
+      "community": 85,
       "norm_label": "cn.ts"
     },
     {
@@ -12310,7 +12350,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "androproject_gui_src_lib_cn_classvalue",
-      "community": 10,
+      "community": 85,
       "norm_label": "classvalue"
     },
     {
@@ -12320,7 +12360,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "androproject_gui_src_lib_cn_cn",
-      "community": 10,
+      "community": 85,
       "norm_label": "cn()"
     },
     {
@@ -12330,7 +12370,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_lib_services_tauri_bridge",
-      "community": 106,
+      "community": 143,
       "norm_label": "tauri-bridge.ts"
     },
     {
@@ -12340,7 +12380,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "androproject_gui_src_lib_services_tauri_bridge_tauriinternals",
-      "community": 106,
+      "community": 143,
       "norm_label": "tauriinternals"
     },
     {
@@ -12350,7 +12390,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "androproject_gui_src_lib_services_tauri_bridge_gettauri",
-      "community": 106,
+      "community": 143,
       "norm_label": "gettauri()"
     },
     {
@@ -12360,7 +12400,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "androproject_gui_src_lib_services_tauri_bridge_istauridesktop",
-      "community": 106,
+      "community": 143,
       "norm_label": "istauridesktop()"
     },
     {
@@ -12370,7 +12410,7 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "androproject_gui_src_lib_services_tauri_bridge_invokerust",
-      "community": 106,
+      "community": 143,
       "norm_label": "invokerust()"
     },
     {
@@ -12380,7 +12420,7 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "androproject_gui_src_lib_services_tauri_bridge_nativeappinfo",
-      "community": 106,
+      "community": 143,
       "norm_label": "nativeappinfo"
     },
     {
@@ -12390,7 +12430,7 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "androproject_gui_src_lib_services_tauri_bridge_nativedevicemetrics",
-      "community": 106,
+      "community": 143,
       "norm_label": "nativedevicemetrics"
     },
     {
@@ -12640,7 +12680,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "androproject_gui_src_stores_optimizerslice_adguardprofile",
-      "community": 62,
+      "community": 10,
       "norm_label": "adguardprofile"
     },
     {
@@ -12710,7 +12750,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "androproject_gui_src_stores_uislice",
-      "community": 62,
+      "community": 120,
       "norm_label": "uislice.ts"
     },
     {
@@ -12720,7 +12760,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "androproject_gui_src_stores_uislice_uislice",
-      "community": 62,
+      "community": 120,
       "norm_label": "uislice"
     },
     {
@@ -12730,7 +12770,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "androproject_gui_src_stores_uislice_createuislice",
-      "community": 62,
+      "community": 120,
       "norm_label": "createuislice()"
     },
     {
@@ -24766,7 +24806,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "androproject-gui/src-tauri/src/server/ios_vphone.rs",
-      "source_location": "L92",
+      "source_location": "L93",
       "weight": 1.0,
       "source": "androproject_gui_src_tauri_src_server_ios_vphone",
       "target": "androproject_gui_src_tauri_src_server_ios_vphone_handle",
@@ -24806,7 +24846,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "androproject-gui/src-tauri/src/server/ios_vphone.rs",
-      "source_location": "L84",
+      "source_location": "L85",
       "weight": 1.0,
       "source": "androproject_gui_src_tauri_src_server_ios_vphone",
       "target": "androproject_gui_src_tauri_src_server_ios_vphone_rpc_json",
@@ -24879,7 +24919,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "androproject-gui/src-tauri/src/server/ios_vphone.rs",
-      "source_location": "L95",
+      "source_location": "L96",
       "weight": 1.0,
       "source": "androproject_gui_src_tauri_src_server_ios_vphone_handle",
       "target": "androproject_gui_src_tauri_src_server_ios_vphone_has_scripts",
@@ -24956,7 +24996,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "androproject-gui/src-tauri/src/server/ios_vphone.rs",
-      "source_location": "L93",
+      "source_location": "L94",
       "weight": 1.0,
       "source": "androproject_gui_src_tauri_src_server_ios_vphone_handle",
       "target": "androproject_gui_src_tauri_src_server_ios_vphone_vphone_root",
@@ -24978,7 +25018,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "androproject-gui/src-tauri/src/server/ios_vphone.rs",
-      "source_location": "L94",
+      "source_location": "L95",
       "weight": 1.0,
       "source": "androproject_gui_src_tauri_src_server_ios_vphone_handle",
       "target": "androproject_gui_src_tauri_src_server_ios_vphone_scripts_dir",
@@ -25000,7 +25040,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "androproject-gui/src-tauri/src/server/ios_vphone.rs",
-      "source_location": "L107",
+      "source_location": "L108",
       "weight": 1.0,
       "source": "androproject_gui_src_tauri_src_server_ios_vphone_handle",
       "target": "androproject_gui_src_tauri_src_server_ios_vphone_resolve_vm_folder",
@@ -25044,7 +25084,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "androproject-gui/src-tauri/src/server/ios_vphone.rs",
-      "source_location": "L105",
+      "source_location": "L106",
       "weight": 1.0,
       "source": "androproject_gui_src_tauri_src_server_ios_vphone_handle",
       "target": "androproject_gui_src_tauri_src_server_ios_vphone_recommended_smp",
@@ -25055,7 +25095,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "androproject-gui/src-tauri/src/server/ios_vphone.rs",
-      "source_location": "L106",
+      "source_location": "L107",
       "weight": 1.0,
       "source": "androproject_gui_src_tauri_src_server_ios_vphone_handle",
       "target": "androproject_gui_src_tauri_src_server_ios_vphone_sanitize_mem",
@@ -25076,7 +25116,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "androproject-gui/src-tauri/src/server/ios_vphone.rs",
-      "source_location": "L92",
+      "source_location": "L93",
       "weight": 1.0,
       "context": "return_type",
       "source": "androproject_gui_src_tauri_src_server_ios_vphone_handle",
@@ -25087,7 +25127,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "androproject-gui/src-tauri/src/server/ios_vphone.rs",
-      "source_location": "L84",
+      "source_location": "L85",
       "weight": 1.0,
       "context": "return_type",
       "source": "androproject_gui_src_tauri_src_server_ios_vphone_rpc_json",
@@ -25099,7 +25139,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "androproject-gui/src-tauri/src/server/ios_vphone.rs",
-      "source_location": "L128",
+      "source_location": "L129",
       "weight": 1.0,
       "source": "androproject_gui_src_tauri_src_server_ios_vphone_handle",
       "target": "androproject_gui_src_tauri_src_server_ios_vphone_rpc_json",
@@ -25109,7 +25149,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "androproject-gui/src-tauri/src/server/ios_vphone.rs",
-      "source_location": "L84",
+      "source_location": "L85",
       "weight": 1.0,
       "context": "parameter_type",
       "source": "androproject_gui_src_tauri_src_server_ios_vphone_rpc_json",
@@ -25120,7 +25160,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "androproject-gui/src-tauri/src/server/ios_vphone.rs",
-      "source_location": "L84",
+      "source_location": "L85",
       "weight": 1.0,
       "context": "generic_arg",
       "source": "androproject_gui_src_tauri_src_server_ios_vphone_rpc_json",
@@ -25133,7 +25173,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "androproject-gui/src-tauri/src/server/ios_vphone.rs",
-      "source_location": "L141",
+      "source_location": "L146",
       "weight": 1.0,
       "source": "androproject_gui_src_tauri_src_server_ios_vphone_handle",
       "target": "androproject_gui_src_tauri_src_server_paths_captures_dir"
@@ -25144,7 +25184,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "androproject-gui/src-tauri/src/server/ios_vphone.rs",
-      "source_location": "L118",
+      "source_location": "L119",
       "weight": 1.0,
       "source": "androproject_gui_src_tauri_src_server_ios_vphone_handle",
       "target": "androproject_gui_src_tauri_src_server_paths_silent_cmd"
@@ -37218,6 +37258,17 @@
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "androproject-gui/src/features/tools/VphoneQuickControls.tsx",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "androproject_gui_src_features_tools_vphonequickcontrols",
+      "target": "androproject_gui_src_components_ui_button",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "androproject-gui/src/features/ToolsView.tsx",
       "source_location": "L20",
       "weight": 1.0,
@@ -37464,6 +37515,17 @@
       "source_location": "L19",
       "weight": 1.0,
       "source": "androproject_gui_src_features_tools_iosstudiopanel",
+      "target": "androproject_gui_src_components_ui_button_button",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "androproject-gui/src/features/tools/VphoneQuickControls.tsx",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "androproject_gui_src_features_tools_vphonequickcontrols",
       "target": "androproject_gui_src_components_ui_button_button",
       "confidence_score": 1.0
     },
@@ -37844,17 +37906,6 @@
       "source": "androproject_gui_src_components_ui_featureerrorboundary",
       "target": "androproject_gui_src_components_ui_featureerrorboundary_state",
       "confidence_score": 1.0
-    },
-    {
-      "relation": "references",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "androproject-gui/src/components/ui/FeatureErrorBoundary.tsx",
-      "source_location": "L38",
-      "weight": 1.0,
-      "source": "androproject_gui_src_components_ui_featureerrorboundary_featureerrorboundary_componentdidcatch",
-      "target": "androproject_gui_src_components_ui_featureerrorboundary_props"
     },
     {
       "relation": "method",
@@ -43175,7 +43226,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "androproject-gui/src/features/tools/IosStudioPanel.tsx",
-      "source_location": "L29",
+      "source_location": "L30",
       "weight": 1.0,
       "source": "androproject_gui_src_features_tools_iosstudiopanel",
       "target": "androproject_gui_src_features_tools_iosstudiopanel_iosstudiopanel",
@@ -43185,10 +43236,43 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "androproject-gui/src/features/tools/IosStudioPanel.tsx",
-      "source_location": "L21",
+      "source_location": "L22",
       "weight": 1.0,
       "source": "androproject_gui_src_features_tools_iosstudiopanel",
       "target": "androproject_gui_src_features_tools_iosstudiopanel_iosstudiostate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "androproject-gui/src/features/tools/IosStudioPanel.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "source": "androproject_gui_src_features_tools_iosstudiopanel",
+      "target": "androproject_gui_src_features_tools_vphonequickcontrols",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "androproject-gui/src/features/tools/IosStudioPanel.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "source": "androproject_gui_src_features_tools_iosstudiopanel",
+      "target": "androproject_gui_src_features_tools_vphonequickcontrols_vphonequickcontrols",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "androproject-gui/src/features/tools/IosStudioPanel.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "source": "androproject_gui_src_features_tools_iosstudiopanel",
+      "target": "androproject_gui_src_features_tools_vphonequickcontrols_vphonestate",
       "confidence_score": 1.0
     },
     {
@@ -43236,12 +43320,23 @@
       "confidence_score": 1.0
     },
     {
+      "relation": "references",
+      "context": "field",
+      "confidence": "EXTRACTED",
+      "source_file": "androproject-gui/src/features/tools/IosStudioPanel.tsx",
+      "source_location": "L26",
+      "weight": 1.0,
+      "source": "androproject_gui_src_features_tools_iosstudiopanel_iosstudiostate",
+      "target": "androproject_gui_src_features_tools_vphonequickcontrols_vphonestate",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "androproject-gui/src/features/tools/IosStudioPanel.tsx",
-      "source_location": "L30",
+      "source_location": "L31",
       "weight": 1.0,
       "source": "androproject_gui_src_features_tools_iosstudiopanel_iosstudiopanel",
       "target": "androproject_gui_src_hooks_usetheme_usetheme"
@@ -43256,6 +43351,36 @@
       "weight": 1.0,
       "source": "androproject_gui_src_features_tools_iosstudiopanel_iosstudiopanel",
       "target": "androproject_gui_src_lib_api_url_apiurl"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "androproject-gui/src/features/tools/VphoneQuickControls.tsx",
+      "source_location": "L24",
+      "weight": 1.0,
+      "source": "androproject_gui_src_features_tools_vphonequickcontrols",
+      "target": "androproject_gui_src_features_tools_vphonequickcontrols_props",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "androproject-gui/src/features/tools/VphoneQuickControls.tsx",
+      "source_location": "L38",
+      "weight": 1.0,
+      "source": "androproject_gui_src_features_tools_vphonequickcontrols",
+      "target": "androproject_gui_src_features_tools_vphonequickcontrols_vphonequickcontrols",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "androproject-gui/src/features/tools/VphoneQuickControls.tsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "androproject_gui_src_features_tools_vphonequickcontrols",
+      "target": "androproject_gui_src_features_tools_vphonequickcontrols_vphonestate",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -49606,5 +49731,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "968b85907964028d9198ab086d2f4e85876e5478"
+  "built_at_commit": "db5deb84b239379cc98ecaaeb16704350d1df247"
 }

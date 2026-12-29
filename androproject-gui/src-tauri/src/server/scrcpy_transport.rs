@@ -39,7 +39,7 @@ async fn connect(serial: &str, scid: &str, port: u16) -> Result<Transport, Strin
             "app_process", "/", "com.genymobile.scrcpy.Server", "4.1",
             &format!("scid={}", scid), "log_level=info", "tunnel_forward=true",
             "audio=false", "control=true", "cleanup=false", max_size,
-            max_fps, bitrate, "stay_awake=true",
+            max_fps, bitrate, "video_codec_options=i-frame-interval=1,low-latency=1", "stay_awake=true",
         ])
         .stdin(Stdio::null())
         .stdout(Stdio::null())

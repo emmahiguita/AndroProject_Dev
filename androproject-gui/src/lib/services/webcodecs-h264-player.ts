@@ -160,8 +160,8 @@ export function startWebCodecsH264Player(
 
             if (!configured || decoder.state === 'closed') continue;
             if (waitingForKey && !isKey) continue;
-            // Solo resincroniza si hay congestión severa (>16 frames en cola)
-            if (!isKey && decoder.decodeQueueSize > 16) { waitingForKey = true; continue; }
+            // Resincroniza de inmediato si hay >4 frames en cola para evitar 1s de retraso
+            if (!isKey && decoder.decodeQueueSize > 4) { waitingForKey = true; continue; }
 
             const chunkData = isKey && spsPps ? concatBytes(spsPps, payload) : payload;
             waitingForKey = false;

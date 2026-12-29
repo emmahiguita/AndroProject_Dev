@@ -44,7 +44,7 @@ pub async fn stream_video(Query(q): Query<SerialQuery>) -> Response {
         Err(e) => return (StatusCode::INTERNAL_SERVER_ERROR, format!("Error H.264: {}", e)).into_response(),
     };
 
-    let (tx, rx) = tokio::sync::mpsc::channel::<Result<Vec<u8>, std::io::Error>>(48);
+    let (tx, rx) = tokio::sync::mpsc::channel::<Result<Vec<u8>, std::io::Error>>(6);
     let mut bcast = session.tx.subscribe();
 
     let mut hdr = Vec::with_capacity(12);
