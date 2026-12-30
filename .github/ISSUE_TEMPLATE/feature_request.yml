@@ -1,0 +1,16 @@
+name: Solicitud de Mejora (Feature Request)
+description: Propón una nueva función o mejora de interfaz/rendimiento
+title: "[Feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Descripción de la mejora
+      description: Qué funcionalidad te gustaría agregar y qué problema resuelve.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Detalles técnicos o de diseño (opcional)

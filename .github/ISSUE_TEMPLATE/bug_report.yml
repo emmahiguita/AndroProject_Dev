@@ -1,0 +1,37 @@
+name: Reporte de Error (Bug Report)
+description: Reporta un fallo en Android, iOS/AirPlay, Espejo o Flasheador
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: module
+    attributes:
+      label: Módulo afectado
+      options:
+        - Espejo iOS / AirPlay 60 FPS
+        - Proyección Android (scrcpy 4.1)
+        - Apps / Archivos / Logcat
+        - Flasheador / Fastboot / Root
+        - Instalador Windows
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Qué ocurrió
+      description: Describe el problema de forma clara y concisa.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducirlo
+      placeholder: |
+        1. Abrir ANDRO-IOS.exe
+        2. Conectar dispositivo por USB/Wi-Fi
+        3. ...
+  - type: input
+    id: environment
+    attributes:
+      label: Dispositivo y versión
+      placeholder: "Ej: Windows 11, iPhone 14 Pro (iOS 26.6) / Galaxy A30s"
