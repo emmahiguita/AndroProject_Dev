@@ -94,9 +94,6 @@ flowchart LR
 
 ## Comparativa Visual (Modo Oscuro 2026 vs Modo Claro)
 
-<details>
-<summary><strong>Ver capturas por módulo (Modo Oscuro 2026 y Modo Claro)</strong></summary>
-
 | Módulo | Modo Oscuro 2026 | Modo Claro |
 |---|---|---|
 | **Aplicaciones (407 apps)** | ![Apps Dark](./docs/images/apps-manager-live.png) | ![Apps Light](./docs/images/apps-manager-light.png) |
@@ -104,8 +101,6 @@ flowchart LR
 | **Seguridad &amp; Capturas** | ![Security Dark](./docs/images/security-audit.png) | ![Security Light](./docs/images/security-audit-light.png) |
 | **Herramientas &amp; Drivers USB** | ![Tools Dark](./docs/images/tools-drivers.png) | ![Tools Light](./docs/images/tools-drivers-light.png) |
 | **Flasheador &amp; Bootloader** | ![Flasher Dark](./docs/images/flasher-root.png) | ![Flasher Light](./docs/images/flasher-root-light.png) |
-
-</details>
 
 ### Capturas Destacadas
 
