@@ -7,9 +7,15 @@
     <a href="https://github.com/emmahiguita/AndroProject_Dev/releases/latest">
       <img src="https://img.shields.io/github/v/release/emmahiguita/AndroProject_Dev?style=for-the-badge&color=10b981&label=Release" alt="Latest Release" />
     </a>
-    <img src="https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6?style=for-the-badge&logo=windows" alt="Windows" />
-    <img src="https://img.shields.io/badge/Backend-Rust%20%2B%20Tauri%20v2%20%2B%20Axum-f97316?style=for-the-badge&logo=rust" alt="Rust Tauri" />
-    <img src="https://img.shields.io/badge/Frontend-Next.js%2016%20%2B%20WebCodecs-111827?style=for-the-badge&logo=nextdotjs" alt="Next.js" />
+    <a href="#instalación-rápida-en-windows">
+      <img src="https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6?style=for-the-badge&logo=windows" alt="Windows" />
+    </a>
+    <a href="#arquitectura-del-sistema-100-rust-nativo">
+      <img src="https://img.shields.io/badge/Backend-Rust%20%2B%20Tauri%20v2%20%2B%20Axum-f97316?style=for-the-badge&logo=rust" alt="Rust Tauri" />
+    </a>
+    <a href="#módulos-principales">
+      <img src="https://img.shields.io/badge/Frontend-Next.js%2016%20%2B%20WebCodecs-111827?style=for-the-badge&logo=nextdotjs" alt="Next.js" />
+    </a>
     <a href="./LICENSE">
       <img src="https://img.shields.io/badge/License-MIT-3b82f6?style=for-the-badge" alt="License MIT" />
     </a>
@@ -51,9 +57,9 @@
 
 ## Demos en Vivo
 
-| Recorrido Completo (Modo Oscuro 2026 + Modo Claro) | Transmisión Real Móvil (`scrcpy 4.1` en Vivo) |
+| Recorrido Completo (Oscuro &amp; Claro) | Transmisión Móvil (`scrcpy 4.1`) |
 |---|---|
-| ![Recorrido Completo Modo Oscuro y Claro](./docs/images/androproject-walkthrough.gif) | ![Grabación Real de Transmisión Móvil](./docs/images/mobile-transmission-record.gif) |
+| <img src="./docs/images/androproject-walkthrough.gif" alt="Recorrido Completo Modo Oscuro y Claro" height="320" /> | <img src="./docs/images/mobile-transmission-record.gif" alt="Grabación Real de Transmisión Móvil" height="320" /> |
 | [Descargar MP4 HD (`androproject-walkthrough.mp4`)](./docs/images/androproject-walkthrough.mp4) | [Descargar MP4 HD (`mobile-transmission-record.mp4`)](./docs/images/mobile-transmission-record.mp4) |
 
 ---
@@ -93,11 +99,11 @@ flowchart LR
 
 | Módulo | Modo Oscuro 2026 | Modo Claro |
 |---|---|---|
-| **Aplicaciones (407 apps)** | ![Apps Dark](./docs/images/apps-manager-dark.png) | ![Apps Light](./docs/images/apps-manager-light.png) |
-| **Optimizador &amp; Modo Desarrollador** | ![Optimizer Dark](./docs/images/optimizer-developer-dark.png) | ![Optimizer Light](./docs/images/optimizer-developer-light.png) |
-| **Seguridad &amp; Capturas** | ![Security Dark](./docs/images/security-audit-dark.png) | ![Security Light](./docs/images/security-audit-light.png) |
-| **Herramientas &amp; Drivers USB** | ![Tools Dark](./docs/images/tools-drivers-dark.png) | ![Tools Light](./docs/images/tools-drivers-light.png) |
-| **Flasheador &amp; Bootloader** | ![Flasher Dark](./docs/images/flasher-root-dark.png) | ![Flasher Light](./docs/images/flasher-root-light.png) |
+| **Aplicaciones (407 apps)** | ![Apps Dark](./docs/images/apps-manager-live.png) | ![Apps Light](./docs/images/apps-manager-light.png) |
+| **Optimizador &amp; Modo Desarrollador** | ![Optimizer Dark](./docs/images/optimizer-developer-mode.png) | ![Optimizer Light](./docs/images/optimizer-developer-light.png) |
+| **Seguridad &amp; Capturas** | ![Security Dark](./docs/images/security-audit.png) | ![Security Light](./docs/images/security-audit-light.png) |
+| **Herramientas &amp; Drivers USB** | ![Tools Dark](./docs/images/tools-drivers.png) | ![Tools Light](./docs/images/tools-drivers-light.png) |
+| **Flasheador &amp; Bootloader** | ![Flasher Dark](./docs/images/flasher-root.png) | ![Flasher Light](./docs/images/flasher-root-light.png) |
 
 </details>
 
