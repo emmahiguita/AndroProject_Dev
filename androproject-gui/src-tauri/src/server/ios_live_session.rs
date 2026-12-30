@@ -9,15 +9,8 @@
 // ============================================================================
 
 use serde_json::{json, Value};
-use std::collections::HashMap;
-use std::path::PathBuf;
-use std::process::Stdio;
-use std::sync::atomic::{AtomicU32, AtomicU64, Ordering};
-use std::sync::{Arc, OnceLock};
-use std::time::{Duration, Instant};
-use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
-use tokio::process::{Child, ChildStdin};
-use tokio::sync::{oneshot, Mutex};
+use std::{collections::HashMap, path::PathBuf, process::Stdio, sync::{atomic::{AtomicU32, AtomicU64, Ordering}, Arc, OnceLock}, time::{Duration, Instant}};
+use tokio::{io::{AsyncBufReadExt, AsyncWriteExt, BufReader}, process::{Child, ChildStdin}, sync::{oneshot, Mutex}};
 
 use super::paths::{captures_dir, silent_cmd};
 
@@ -43,21 +36,14 @@ fn log_diag(msg: &str) {
 fn worker_slot() -> &'static Mutex<Option<Arc<LiveWorker>>> { WORKER.get_or_init(|| Mutex::new(None)) }
 
 fn pmd3_python() -> String {
-    if let Some(home) = std::env::var_os("USERPROFILE") {
-        for rel in [r"AppData\Roaming\uv\tools\pymobiledevice3\Scripts\python.exe", r"AppData\Local\uv\tools\pymobiledevice3\Scripts\python.exe"] {
-            let p = PathBuf::from(&home).join(rel);
-            if p.is_file() { return p.to_string_lossy().to_string(); }
-        }
-    }
-    "python".into()
+    let home = std::env::var_os("USERPROFILE").map(PathBuf::from);
+    let rels = [r"AppData\Roaming\uv\tools\pymobiledevice3\Scripts\python.exe", r"AppData\Local\uv\tools\pymobiledevice3\Scripts\python.exe"];
+    home.and_then(|h| rels.into_iter().map(|r| h.join(r)).find(|p| p.is_file())).map(|p| p.to_string_lossy().into()).unwrap_or_else(|| "python".into())
 }
 
-async fn ensure_worker() -> Result<Arc<LiveWorker>, String> {
-    let mut slot = worker_slot().lock().await;
-    if let Some(existing) = slot.as_ref() {
-        if matches!(existing.child.lock().await.try_wait(), Ok(None)) { return Ok(Arc::clone(existing)); }
-        *slot = None;
-    }
+static DDI_GATE: OnceLock<Mutex<Option<Instant>>> = OnceLock::new();
+
+async fn spawn_worker_once() -> Result<Arc<LiveWorker>, String> {
     let mut cmd = silent_cmd(pmd3_python());
     cmd.args(["-u", "-c", WORKER_SCRIPT]).kill_on_drop(true).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null());
     let mut child = cmd.spawn().map_err(|e| format!("Error iniciando worker iOS: {e}"))?;
@@ -74,19 +60,34 @@ async fn ensure_worker() -> Result<Arc<LiveWorker>, String> {
         let mut line = String::new();
         while matches!(stdout.read_line(&mut line).await, Ok(n) if n > 0) {
             if let Ok(val) = serde_json::from_str::<Value>(line.trim()) {
-                if let (Some(w), Some(h)) = (val["w"].as_u64(), val["h"].as_u64()) {
-                    LAST_W.store(w.max(1) as u32, Ordering::Relaxed);
-                    LAST_H.store(h.max(1) as u32, Ordering::Relaxed);
-                }
-                if let Some(id) = val["id"].as_u64() {
-                    if let Some(tx) = pending_rx.lock().await.remove(&id) { let _ = tx.send(val); }
-                }
+                if let (Some(w), Some(h)) = (val["w"].as_u64(), val["h"].as_u64()) { LAST_W.store(w.max(1) as u32, Ordering::Relaxed); LAST_H.store(h.max(1) as u32, Ordering::Relaxed); }
+                if let Some(id) = val["id"].as_u64() { if let Some(tx) = pending_rx.lock().await.remove(&id) { let _ = tx.send(val); } }
             }
             line.clear();
         }
         pending_rx.lock().await.clear();
     });
-    let w = Arc::new(LiveWorker { child: Mutex::new(child), stdin: Mutex::new(stdin), pending });
+    Ok(Arc::new(LiveWorker { child: Mutex::new(child), stdin: Mutex::new(stdin), pending }))
+}
+
+async fn ensure_worker() -> Result<Arc<LiveWorker>, String> {
+    let mut slot = worker_slot().lock().await;
+    if let Some(existing) = slot.as_ref() {
+        if matches!(existing.child.lock().await.try_wait(), Ok(None)) { return Ok(Arc::clone(existing)); }
+        *slot = None;
+    }
+    let w = match spawn_worker_once().await {
+        Ok(w) => w,
+        Err(e) => {
+            let mut ddi = DDI_GATE.get_or_init(|| Mutex::new(None)).lock().await;
+            if ddi.map(|t| t.elapsed() >= Duration::from_secs(60)).unwrap_or(true) {
+                *ddi = Some(Instant::now());
+                log_diag("AUTO_MOUNT_DDI");
+                let _ = super::ios_device::run_pmd3(&["mounter", "auto-mount"], 25).await;
+                spawn_worker_once().await?
+            } else { return Err(e); }
+        }
+    };
     *slot = Some(Arc::clone(&w));
     Ok(w)
 }
@@ -107,7 +108,6 @@ async fn request(mut payload: Value, secs: u64) -> Result<Value, String> {
         Ok(Ok(val)) => { if val["ok"] != true { log_diag(&format!("CMD_ERR id={id} {}", val["error"].as_str().unwrap_or(""))); } Ok(val) }
         _ => {
             w.pending.lock().await.remove(&id);
-            // Ante timeout, reinicia el worker para no dejar comandos bloqueados en serie.
             if let Some(old) = worker_slot().lock().await.take() { let _ = old.child.lock().await.kill().await; }
             log_diag(&format!("CMD_TIMEOUT_RESET id={id}"));
             Err("Timeout iPhone USB (sesión reiniciada)".into())
@@ -126,8 +126,6 @@ pub async fn capture_frame(force: bool) -> Option<Vec<u8>> {
     let file = captures_dir().join("iphone_stream_live.jpg");
     let val = request(json!({"cmd": "frame", "out": file.to_string_lossy(), "jpeg": true}), 12).await.ok()?;
     if val["ok"] != true {
-        // Si la captura del worker falla, no sirvas frames obsoletos por siempre:
-        // tras 10s se devuelve None y el llamador cae a la captura CLI (túnel fresco).
         return cached.as_ref().filter(|(at, _)| at.elapsed() < Duration::from_secs(10)).map(|(_, b)| b.clone());
     }
     let bytes = tokio::fs::read(&file).await.ok()?;
@@ -151,8 +149,11 @@ pub async fn tap_norm(x: f64, y: f64) -> (bool, String) {
 
 pub async fn swipe(x1: f64, y1: f64, x2: f64, y2: f64, dur_ms: u64) -> (bool, String) {
     let (w, h) = (LAST_W.load(Ordering::Relaxed) as f64, LAST_H.load(Ordering::Relaxed) as f64);
-    send_hid(json!({"cmd": "drag", "x1": (x1 / w).clamp(0.0, 1.0), "y1": (y1 / h).clamp(0.0, 1.0), "x2": (x2 / w).clamp(0.0, 1.0), "y2": (y2 / h).clamp(0.0, 1.0), "dur": (dur_ms as f64 / 1000.0).clamp(0.1, 1.2)})).await
-}
+    send_hid(json!({"cmd": "drag", "x1": (x1 / w).clamp(0.0, 1.0), "y1": (y1 / h).clamp(0.0, 1.0), "x2": (x2 / w).clamp(0.0, 1.0), "y2": (y2 / h).clamp(0.0, 1.0), "dur": (dur_ms as f64 / 1000.0).clamp(0.1, 1.2)})).await }
+pub async fn swipe_norm(x1: f64, y1: f64, x2: f64, y2: f64, dur_ms: u64) -> (bool, String) {
+    send_hid(json!({"cmd": "drag", "x1": x1.clamp(0.0, 1.0), "y1": y1.clamp(0.0, 1.0), "x2": x2.clamp(0.0, 1.0), "y2": y2.clamp(0.0, 1.0), "dur": (dur_ms as f64 / 1000.0).clamp(0.08, 1.2)})).await }
+pub async fn type_text(text: &str) -> (bool, String) { send_hid(json!({"cmd": "type", "text": text})).await }
+pub fn last_dimensions() -> (u32, u32) { (LAST_W.load(Ordering::Relaxed), LAST_H.load(Ordering::Relaxed)) }
 
 pub async fn keyevent(keycode: &str) -> (bool, String) {
     let btn = match keycode {

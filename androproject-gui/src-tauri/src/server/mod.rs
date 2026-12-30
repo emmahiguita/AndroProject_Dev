@@ -12,6 +12,7 @@ pub mod navigation;
 pub mod recording;
 pub mod adb_service;
 pub mod diagnostics;
+pub mod airplay_input;
 pub mod airplay_process;
 pub mod apps_api;
 pub mod apps_catalog;

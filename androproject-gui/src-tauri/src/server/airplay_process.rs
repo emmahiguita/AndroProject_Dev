@@ -138,6 +138,7 @@ pub async fn action_named(action: &str, custom_name: Option<&str>) -> Value {
         }
     }
     if action == "stop" {
+        super::airplay_input::stop();
         if let Some(mut child) = guard.take() {
             let _ = child.kill().await;
         }
@@ -178,8 +179,9 @@ pub async fn action_named(action: &str, custom_name: Option<&str>) -> Value {
             tokio::time::sleep(std::time::Duration::from_millis(500)).await;
             match child.try_wait() {
                 Ok(None) => {
+                    if let Some(pid) = child.id() { super::airplay_input::start(pid); }
                     *guard = Some(child);
-                    json!({"success": true, "engine": engine, "fps": 60, "message": format!("AirPlay 60 FPS estable ({engine}) activo · En tu iPhone: Centro de Control → Duplicar pantalla → {display_name}")})
+                    json!({"success": true, "engine": engine, "fps": 60, "interactive": true, "message": format!("AirPlay 60 FPS interactivo ({engine}) activo · En tu iPhone: Centro de Control → Duplicar pantalla → {display_name} · Clic/arrastre/rueda/Esc/Ctrl+V controlan el iPhone")})
                 }
                 Ok(Some(exit)) => json!({"success": false, "error": format!("El receptor ({engine}) terminó al iniciar: {exit}")}),
                 Err(error) => json!({"success": false, "error": error.to_string()}),

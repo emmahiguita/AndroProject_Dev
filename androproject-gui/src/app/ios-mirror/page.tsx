@@ -12,7 +12,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { RefreshCw, Home, ArrowLeft, Layers, Power, Camera, Volume2, Volume1, ClipboardPaste } from 'lucide-react';
+import { RefreshCw, Home, ArrowLeft, Layers, Power, Camera, Volume2, Volume1, VolumeX, ClipboardPaste, ChevronUp, ChevronDown, ChevronLeft, ChevronRight, SlidersHorizontal, Bell, Search } from 'lucide-react';
 import { apiUrl } from '@/lib/api-url';
 import { Button } from '@/components/ui/Button';
 import { useAirPlayServer } from '@/hooks/useAirPlayServer';
@@ -71,12 +71,19 @@ export default function IOSMirrorPage() {
   }, [detectUsb]);
 
   const sendAction = async (payload: Record<string, unknown>) => {
-    if (!iosDevice?.serial) return;
+    const serial = iosDevice?.serial || 'apple-usb';
     await fetch(apiUrl('/api/actions'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ serial: iosDevice.serial, ...payload }),
+      body: JSON.stringify({ serial, ...payload }),
     }).catch(() => {});
+  };
+
+  const swipeNorm = (nx1: number, ny1: number, nx2: number, ny2: number, duration = 180) => {
+    const [rw, rh] = (iosDevice?.resolution || '1179x2556').split(/[×x]/).map((v) => parseInt(v.trim(), 10));
+    const w = rw > 100 ? rw : 1179;
+    const h = rh > 100 ? rh : 2556;
+    void sendAction({ action: 'swipe', x1: Math.round(nx1 * w), y1: Math.round(ny1 * h), x2: Math.round(nx2 * w), y2: Math.round(ny2 * h), duration });
   };
 
   const pasteClipboard = async () => {
@@ -115,7 +122,7 @@ export default function IOSMirrorPage() {
         </div>
       )}
 
-      <div className="flex-1 min-h-0 w-full flex items-center justify-center">
+      <div className="flex-1 min-h-0 w-full flex items-center justify-center gap-3 overflow-hidden">
         <section className="iphone">
           <div className="screen">
             {iosDevice ? (
@@ -129,26 +136,34 @@ export default function IOSMirrorPage() {
             ) : (
               <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '24px', textAlign: 'center', color: '#a1a1aa' }}>
                 <span style={{ fontSize: '13px', fontWeight: 700, color: '#f4f4f5' }}>Conecta tu iPhone por USB o AirPlay</span>
-                <span style={{ fontSize: '11px' }}>Al conectar por USB verás la pantalla interactiva aquí mismo. Para 60 FPS en iOS 26 usa AirPlay → ANDRO-IOS [PC].</span>
+                <span style={{ fontSize: '11px' }}>Al conectar por USB verás la pantalla interactiva aquí y también podrás controlar al 100% la ventana AirPlay 60 FPS (clic = toque, arrastrar = swipe, rueda = scroll, clic derecho = atrás, Esc = inicio, Ctrl+V = pegar).</span>
                 <div className="dynamicIsland pointer-events-none"><div className="camera" /></div>
               </div>
             )}
           </div>
         </section>
-      </div>
 
-      {iosDevice && (
-        <div className="shrink-0 flex flex-wrap items-center justify-center gap-1.5 rounded-lg border border-border bg-surface-card px-2.5 py-1.5 shadow-sm">
-          <Button size="sm" variant="secondary" icon={<ArrowLeft size={13} />} onClick={() => { void sendAction({ action: 'keyevent', keycode: 'KEYCODE_BACK' }); }}>Atrás</Button>
-          <Button size="sm" variant="secondary" icon={<Home size={13} />} onClick={() => { void sendAction({ action: 'keyevent', keycode: 'KEYCODE_HOME' }); }}>Inicio</Button>
-          <Button size="sm" variant="secondary" icon={<Layers size={13} />} onClick={() => { void sendAction({ action: 'keyevent', keycode: 'KEYCODE_APP_SWITCH' }); }}>Apps</Button>
-          <Button size="sm" variant="secondary" icon={<Power size={13} />} onClick={() => { void sendAction({ action: 'keyevent', keycode: 'KEYCODE_POWER' }); }}>Bloqueo</Button>
-          <Button size="sm" variant="secondary" icon={<Volume1 size={13} />} onClick={() => { void sendAction({ action: 'keyevent', keycode: 'KEYCODE_VOLUME_DOWN' }); }}>Vol -</Button>
-          <Button size="sm" variant="secondary" icon={<Volume2 size={13} />} onClick={() => { void sendAction({ action: 'keyevent', keycode: 'KEYCODE_VOLUME_UP' }); }}>Vol +</Button>
-          <Button size="sm" variant="secondary" icon={<ClipboardPaste size={13} />} onClick={() => { void pasteClipboard(); }}>Pegar</Button>
-          <Button size="sm" variant="secondary" icon={<Camera size={13} />} onClick={() => { void sendAction({ action: 'screenshot' }); setUsbMessage('Captura guardada en Capturas'); }}>Captura</Button>
-        </div>
-      )}
+        {(iosDevice || serverReady) && (
+          <aside className="shrink-0 grid grid-cols-2 gap-1.5 rounded-xl border border-border bg-surface-card p-2 shadow-sm">
+            <Button size="sm" variant="secondary" icon={<ArrowLeft size={13} />} onClick={() => { void sendAction({ action: 'keyevent', keycode: 'KEYCODE_BACK' }); }}>Atrás</Button>
+            <Button size="sm" variant="secondary" icon={<Home size={13} />} onClick={() => { void sendAction({ action: 'keyevent', keycode: 'KEYCODE_HOME' }); }}>Inicio</Button>
+            <Button size="sm" variant="secondary" icon={<Layers size={13} />} onClick={() => { void sendAction({ action: 'keyevent', keycode: 'KEYCODE_APP_SWITCH' }); }}>Apps</Button>
+            <Button size="sm" variant="secondary" icon={<Power size={13} />} onClick={() => { void sendAction({ action: 'keyevent', keycode: 'KEYCODE_POWER' }); }}>Bloqueo</Button>
+            <Button size="sm" variant="secondary" icon={<ChevronUp size={13} />} onClick={() => { swipeNorm(0.5, 0.35, 0.5, 0.72, 160); }}>Subir</Button>
+            <Button size="sm" variant="secondary" icon={<ChevronDown size={13} />} onClick={() => { swipeNorm(0.5, 0.72, 0.5, 0.35, 160); }}>Bajar</Button>
+            <Button size="sm" variant="secondary" icon={<ChevronLeft size={13} />} onClick={() => { swipeNorm(0.15, 0.5, 0.85, 0.5, 160); }}>Izq</Button>
+            <Button size="sm" variant="secondary" icon={<ChevronRight size={13} />} onClick={() => { swipeNorm(0.85, 0.5, 0.15, 0.5, 160); }}>Der</Button>
+            <Button size="sm" variant="secondary" icon={<SlidersHorizontal size={13} />} onClick={() => { swipeNorm(0.85, 0.02, 0.85, 0.45, 180); }}>Control</Button>
+            <Button size="sm" variant="secondary" icon={<Bell size={13} />} onClick={() => { swipeNorm(0.45, 0.02, 0.45, 0.65, 200); }}>Notif</Button>
+            <Button size="sm" variant="secondary" icon={<Search size={13} />} onClick={() => { swipeNorm(0.5, 0.35, 0.5, 0.62, 160); }}>Buscar</Button>
+            <Button size="sm" variant="secondary" icon={<VolumeX size={13} />} onClick={() => { void sendAction({ action: 'keyevent', keycode: 'KEYCODE_VOLUME_MUTE' }); }}>Silencio</Button>
+            <Button size="sm" variant="secondary" icon={<Volume1 size={13} />} onClick={() => { void sendAction({ action: 'keyevent', keycode: 'KEYCODE_VOLUME_DOWN' }); }}>Vol -</Button>
+            <Button size="sm" variant="secondary" icon={<Volume2 size={13} />} onClick={() => { void sendAction({ action: 'keyevent', keycode: 'KEYCODE_VOLUME_UP' }); }}>Vol +</Button>
+            <Button size="sm" variant="secondary" icon={<ClipboardPaste size={13} />} onClick={() => { void pasteClipboard(); }}>Pegar</Button>
+            <Button size="sm" variant="secondary" icon={<Camera size={13} />} onClick={() => { void sendAction({ action: 'screenshot' }); setUsbMessage('Captura guardada en Capturas'); }}>Captura</Button>
+          </aside>
+        )}
+      </div>
     </main>
   );
 }
